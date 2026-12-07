@@ -33,6 +33,6 @@ Private project drafts are maintained outside this checkout. Add private work to
 
 - PinGODOT explorer and playable sample from [PinGODOT-Showcase](https://github.com/Davidlopes99/PinGODOT-Showcase).
 - Sessão Aberta from the published [catalog](https://davidlopes99.github.io/Desenvolvimento_Web/).
-- Geometric Modeler from the [repository's browser capture](https://github.com/Davidlopes99/Modelador_Geometrico/blob/main/images/browser.png).
+- Geometric Modeler from the [original desktop renderer capture](https://github.com/Davidlopes99/Modelador_Geometrico/blob/main/modelador-capture.png).
 - NetAudit from its published [desktop capture](https://github.com/Davidlopes99/NetAudit/blob/main/screenshots/viewer-desktop.png).
 - The benchmark and invoice graphics are rendered from public project evidence in semantic HTML. Project ownership and credit are recorded in each case study.

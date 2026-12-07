@@ -12,6 +12,7 @@ export const projects = [
     evidence: { url: merged, pt: "Contribuição incorporada pela UFF", en: "Merged UFF contribution" },
     pt: {
       category: "Pesquisa aplicada · UFF", alt: "Cena do exemplo jogável de coleta de moedas no Godot",
+      note: "O addon Godot é a contribuição de pesquisa. O explorador Web é uma vitrine assistida por IA.",
       intro: "Uma ferramenta de pesquisa para investigar como ações, objetos e mudanças de estado se relacionam durante uma partida.",
       problem: "Um registro cronológico informa que o jogador coletou uma moeda. A proveniência conecta o evento ao objeto, ao sinal e ao método envolvidos. Isso ajuda a investigar o resultado de uma sessão e a conferir a cobertura da instrumentação.",
       flow: ["Cena Godot", "Coleta configurável", "Grafo tipado", "JSON e inspeção"],
@@ -21,6 +22,7 @@ export const projects = [
     },
     en: {
       category: "Applied research · UFF", alt: "Playable Godot sample showing the coin-collection scene",
+      note: "The Godot addon is the research contribution. The Web explorer is an AI-assisted showcase.",
       intro: "A research tool for tracing how actions, game objects, and state changes relate during a gameplay session.",
       problem: "A chronological log can show that a player collected a coin. Provenance links the event to its object, signal, and method, helping researchers investigate the session and inspect what their instrumentation covers.",
       flow: ["Godot scene", "Configured capture", "Typed graph", "JSON and inspection"],
@@ -57,7 +59,8 @@ export const projects = [
     repo: git + "Modelador_Geometrico", demo: pages + "Modelador_Geometrico/", image: "model", tags: ["Python", "PyQt5", "OpenGL"],
     evidence: { url: git + "Modelador_Geometrico/commit/8133b80", pt: "Versão acadêmica do modelador", en: "Original academic modeler" },
     pt: {
-      category: "Geometria computacional", alt: "Explorador Web do modelador exibindo uma malha planar",
+      category: "Geometria computacional", alt: "Captura do renderizador desktop original com um contorno quadrado e nós de uma malha planar",
+      note: "A captura vem do renderizador desktop. A versão Web é uma adaptação assistida por IA.",
       intro: "Editor de polígonos e malhas planares com interface Python/OpenGL e uma adaptação interativa para o navegador.",
       problem: "Visualizar como um contorno se transforma em uma malha torna mais fácil inspecionar a topologia e verificar a geometria exportada.",
       flow: ["Contorno", "Malha planar", "PyQt5 e OpenGL", "Exportação JSON"],
@@ -66,7 +69,8 @@ export const projects = [
       result: "Sete cenários compararam a geometria Python com a versão JavaScript. Também foram exercitados zoom, rotação, entradas inválidas e exportação. A geometria continua planar. A demo Web está disponível."
     },
     en: {
-      category: "Computational geometry", alt: "Browser modeler displaying a planar mesh",
+      category: "Computational geometry", alt: "Original desktop renderer showing a square outline and planar mesh nodes",
+      note: "The capture is from the desktop renderer. The Web version is an AI-assisted adaptation.",
       intro: "A polygon and planar mesh editor with a Python/OpenGL interface and an interactive browser adaptation.",
       problem: "Seeing how an outline becomes a mesh makes it easier to inspect topology and verify the exported geometry.",
       flow: ["Outline", "Planar mesh", "PyQt5 and OpenGL", "JSON export"],
@@ -80,6 +84,7 @@ export const projects = [
     evidence: { url: git + "NetAudit/commit/d9764eb", pt: "Primeira implementação da CLI", en: "Initial CLI implementation" },
     pt: {
       category: "Python e redes", alt: "Visualizador NetAudit com gráficos de portas e classificações de risco",
+      note: "A CLI é o projeto original em equipe. O visualizador Web é um complemento assistido por IA.",
       intro: "CLI Python para inventário TCP autorizado e visualizador passivo que importa relatórios localmente.",
       problem: "Uma revisão de serviços precisa registrar o escopo, os resultados de conexão e a diferença entre uma resposta observada e um resultado inconclusivo.",
       flow: ["CLI Python", "Observações TCP", "Relatório TXT", "Visualizador passivo"],
@@ -89,6 +94,7 @@ export const projects = [
     },
     en: {
       category: "Python and networking", alt: "NetAudit viewer showing port and rule-based risk breakdowns",
+      note: "The CLI is the original team project. The Web viewer is an AI-assisted companion.",
       intro: "A Python CLI for authorized TCP inventory and a passive viewer that imports reports locally.",
       problem: "A service review needs to document the scope, connection outcomes, and the difference between an observed response and an inconclusive result.",
       flow: ["Python CLI", "TCP observations", "TXT report", "Passive viewer"],

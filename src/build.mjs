@@ -12,7 +12,7 @@ const copy = {
     skip: "Ir para o conteúdo", role: "Ciência da Computação na UFF",
     intro: "Trabalho com ferramentas de pesquisa e desenvolvimento de software. Estou em busca de oportunidades de estágio e desenvolvimento júnior em engenharia de software, backend e full-stack.",
     explore: "Explorar projetos", screenshot: "Grafo de proveniência do PinGODOT com uma relação selecionada na interface do explorador.",
-    caption: "PinGODOT · grafo de uma captura real", title: "David Lopes — Portfólio de software",
+    caption: "PinGODOT · captura real no explorador Web complementar", title: "David Lopes — Portfólio de software",
     description: "Portfólio de David Lopes, estudante de Ciência da Computação na UFF. Pesquisa, projetos de software e estudos de caso.",
     work: "Projetos selecionados", research: "Pesquisa na UFF", about: "Sobre mim", skills: "Competências em prática",
     details: "Estudo de caso", source: "Código-fonte", demo: "Abrir demonstração", interactive: "Demo interativa",
@@ -32,7 +32,7 @@ const copy = {
     skip: "Skip to content", role: "Computer Science at UFF",
     intro: "I work on research tools and software projects. I’m seeking internships and junior roles in software engineering, backend, and full-stack development.",
     explore: "Explore projects", screenshot: "PinGODOT provenance graph with a selected relationship in the explorer.",
-    caption: "PinGODOT · graph from a real capture", title: "David Lopes — Software Portfolio",
+    caption: "PinGODOT · real capture in the companion Web explorer", title: "David Lopes — Software Portfolio",
     description: "Portfolio of David Lopes, a Computer Science student at UFF. Research, software projects, and technical case studies.",
     work: "Selected projects", research: "Research at UFF", about: "About me", skills: "Technical skills in practice",
     details: "Case study", source: "Source code", demo: "Open demo", interactive: "Interactive demo",
@@ -111,7 +111,7 @@ function projectCard(project, lang) {
   return `<article class="project-card">
 <div class="project-visual">${illustration(project, lang)}</div>
 <div class="project-info"><div class="project-meta"><p>${escape(project[lang].category)}</p>${project.demo ? `<p class="demo-note">${t.interactive}</p>` : ""}</div>
-<h3>${link(name, caseUrl(project, lang))}</h3><p>${escape(project[lang].intro)}</p>${tagList(project)}
+<h3>${link(name, caseUrl(project, lang))}</h3><p>${escape(project[lang].intro)}</p>${project[lang].note ? `<p><small>${escape(project[lang].note)}</small></p>` : ""}${tagList(project)}
 <div class="project-links">${link(t.details, caseUrl(project, lang), "", `aria-label="${escape(t.details + " · " + name)}"`)}
 ${project.demo ? link(t.demo + " ↗", project.demo, "", `aria-label="${escape(t.demo + " · " + name)}"`) : ""}
 ${link(t.source + " ↗", project.repo, "", `aria-label="${escape(t.source + " · " + name)}"`)}</div></div></article>`;
