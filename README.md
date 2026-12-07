@@ -1,6 +1,6 @@
 # David Lopes | Software portfolio
 
-Bilingual portfolio for David Lopes, Computer Science student and undergraduate research contributor at Universidade Federal Fluminense.
+Bilingual portfolio for David Lopes, a software developer and recent Computer Science graduate from Universidade Federal Fluminense (UFF), featuring his undergraduate research and software projects.
 
 [Open the portfolio](https://davidlopes99.github.io/) · [English](https://davidlopes99.github.io/en/) · [CI and Pages](https://github.com/Davidlopes99/Davidlopes99.github.io/actions)
 
