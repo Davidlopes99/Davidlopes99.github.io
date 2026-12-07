@@ -119,8 +119,8 @@ ${link(t.source + " ↗", project.repo, "", `aria-label="${escape(t.source + " �
 
 function skillList(lang) {
   const groups = lang === "pt"
-    ? [["Backend e dados", "SQL, PostgreSQL e PL/pgSQL", 5], ["Frontend e testes", "React, Next.js, TypeScript, Playwright e axe", 1], ["Sistemas", "Python, C, OpenMP e MPI", 4], ["Ferramentas de pesquisa", "Godot, GDScript, JSON e grafos", 0]]
-    : [["Backend and data", "SQL, PostgreSQL, and PL/pgSQL", 5], ["Frontend and testing", "React, Next.js, TypeScript, Playwright, and axe", 1], ["Systems", "Python, C, OpenMP, and MPI", 4], ["Research tools", "Godot, GDScript, JSON, and graphs", 0]];
+    ? [["Backend e dados", "SQL, PostgreSQL e PL/pgSQL", 5], ["Frontend e testes", "JavaScript, HTML, CSS e Playwright", 3], ["Sistemas", "Python, C, OpenMP e MPI", 4], ["Ferramentas de pesquisa", "Godot, GDScript, JSON e grafos", 0]]
+    : [["Backend and data", "SQL, PostgreSQL, and PL/pgSQL", 5], ["Frontend and testing", "JavaScript, HTML, CSS, and Playwright", 3], ["Systems", "Python, C, OpenMP, and MPI", 4], ["Research tools", "Godot, GDScript, JSON, and graphs", 0]];
   return `<dl class="skills">${groups.map(([title, tech, index]) =>
     `<div><dt>${escape(title)}</dt><dd>${link(tech, caseUrl(projects[index], lang))}</dd></div>`).join("")}</dl>`;
 }
@@ -132,7 +132,7 @@ function landing(lang) {
 <p class="lead">${t.intro}</p><div class="actions">${link(t.explore + " ↓", "#work", "button primary")}${link("GitHub ↗", github, "button secondary")}${link("LinkedIn ↗", linkedin, "button secondary")}</div></div>
 <figure class="hero-media"><div class="hero-visual">${image("research", t.screenshot, 1300, 860, true)}</div>
 <figcaption><span>${t.caption}</span>${link("↗", projects[0].demo, "figure-link", `aria-label="${t.demo} · PinGODOT"`)}</figcaption></figure></section>
-<section class="wrap work" id="work" aria-labelledby="work-title"><h2 id="work-title">${t.work}</h2><div class="project-grid">${projects.map((project) => projectCard(project, lang)).join("")}</div></section>
+<section class="wrap work" id="work" aria-labelledby="work-title"><h2 id="work-title">${t.work}</h2><div class="project-grid">${projects.filter((project) => project.featured !== false).map((project) => projectCard(project, lang)).join("")}</div></section>
 <section class="wrap research" id="research" aria-labelledby="research-title"><div><p class="eyebrow">Universidade Federal Fluminense</p><h2 id="research-title">${t.research}</h2></div>
 <div><p>${t.university}</p><p>${t.researchText}</p><ul class="text-links">
 <li>${link(t.institution + " ↗", institutional)}</li><li>${link(t.merged + " ↗", merged)}</li><li>${link(t.paper + " ↗", paper)}</li></ul></div></section>

@@ -18,6 +18,7 @@ test("all localized pages have valid links, metadata and loaded assets", context
   const page = await browser.newPage();
   const errors = [];
   const internal = new Set();
+  const featured = projects.filter((project) => project.featured !== false);
   const external = new Set();
   page.on("pageerror", (error) => errors.push(error.message));
   page.on("console", (message) => { if (message.type() === "error") errors.push(message.text()); });
@@ -28,6 +29,10 @@ test("all localized pages have valid links, metadata and loaded assets", context
     const lang = route.startsWith("/en/") ? "en" : "pt-BR";
     assert.equal(await page.locator("html").getAttribute("lang"), lang);
     assert.equal(await page.locator("main h1").count(), 1);
+    if (route === "/" || route === "/en/") {
+      assert.equal(await page.locator(".project-card").count(), featured.length);
+      assert.equal(await page.locator('main a[href*="sessao-aberta"]').count(), 0);
+    }
     assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"), "https://davidlopes99.github.io" + route);
     for (const image of await page.locator("img").all()) {
       await image.scrollIntoViewIfNeeded();

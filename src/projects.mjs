@@ -30,7 +30,7 @@ export const projects = [
     }
   },
   {
-    id: "sessao-aberta", name: "Sessão Aberta", repo: git + "Desenvolvimento_Web", demo: pages + "Desenvolvimento_Web/",
+    id: "sessao-aberta", featured: false, name: "Sessão Aberta", repo: git + "Desenvolvimento_Web", demo: pages + "Desenvolvimento_Web/",
     image: "sessao", tags: ["Next.js", "React", "TypeScript"],
     evidence: { url: git + "Desenvolvimento_Web/commit/c9c154c", pt: "Implementação acadêmica original", en: "Original coursework implementation" },
     pt: {
