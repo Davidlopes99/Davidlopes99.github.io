@@ -94,6 +94,8 @@ nav a:hover,.language:hover{text-decoration:underline}
 .case h1,.missing h1{font-size:clamp(2.7rem,7vw,6.05rem);letter-spacing:-.06em;margin:.55rem 0 1.15rem;overflow-wrap:anywhere}
 .case-media{margin-top:2rem;border:1px solid var(--line);border-radius:.85rem;overflow:hidden;max-width:1000px}
 .case-media img{max-height:585px;object-fit:cover;object-position:top}
+.academic-capture img{max-height:none;object-fit:contain;background:#000}
+.academic-capture figcaption{padding:.75rem 1rem;color:var(--muted);font-size:.88rem}
 .case-body{max-width:900px;margin-top:1.6rem}
 .case-body section{border-top:1px solid var(--line);padding:1.25rem 0}
 .case-body h2{font-size:clamp(1.45rem,2.9vw,2.05rem);margin-bottom:.65rem}

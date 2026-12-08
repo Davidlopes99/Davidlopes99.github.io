@@ -82,27 +82,28 @@ export const projects = [
   },
   {
     id: "modelador-geometrico", name: { pt: "Modelador Geométrico", en: "Geometric Modeler" },
-    repo: git + "Modelador_Geometrico", demo: pages + "Modelador_Geometrico/", image: "model", tags: ["Python", "PyQt5", "OpenGL"],
+    repo: git + "Modelador_Geometrico", webAdaptation: pages + "Modelador_Geometrico/",
+    image: "modelador-academico.png", imageSize: [820, 600], tags: ["Python", "PyQt5", "OpenGL", "Half-edge"],
     evidence: { url: git + "Modelador_Geometrico/commit/8133b80", pt: "Versão acadêmica do modelador", en: "Original academic modeler" },
     pt: {
-      category: "Geometria computacional", alt: "Captura do renderizador desktop original com um contorno quadrado e nós de uma malha planar",
-      note: "A captura vem do renderizador desktop. A versão Web é uma adaptação assistida por IA.",
-      intro: "Editor de polígonos e malhas planares com interface Python/OpenGL e uma adaptação interativa para o navegador.",
+      category: "Geometria computacional · UFF", alt: "Interface acadêmica do Modelador, com uma malha azul dentro de um polígono côncavo renderizado em OpenGL",
+      captureCaption: "Interface acadêmica em execução no Windows, com um contorno côncavo desenhado na própria aplicação.",
+      intro: "Projeto acadêmico de modelagem planar em Python, com desenho de contornos, topologia half-edge e renderização OpenGL.",
       problem: "Visualizar como um contorno se transforma em uma malha torna mais fácil inspecionar a topologia e verificar a geometria exportada.",
-      flow: ["Contorno", "Malha planar", "PyQt5 e OpenGL", "Exportação JSON"],
-      decision: "A interface desktop permite editar a geometria e visualizar a malha com OpenGL. A adaptação Web comparou os resultados da geração em JavaScript aos resultados Python em casos de referência.",
-      credit: "Meu histórico no trabalho acadêmico inclui a interface e a implementação do modelador. O repositório preserva os créditos das estruturas e dependências. A adaptação Web, os testes de equivalência e o empacotamento foram desenvolvidos com assistência de IA.",
-      result: "Sete cenários compararam a geometria Python com a versão JavaScript. Também foram exercitados zoom, rotação, entradas inválidas e exportação. A geometria continua planar. A demo Web está disponível."
+      flow: ["Contorno", "Topologia half-edge", "Amostragem da face", "OpenGL e JSON"],
+      decision: "O controlador half-edge insere segmentos e conecta as metades orientadas às faces. O teste de paridade por raios decide quais posições da grade pertencem ao polígono. Os pontos internos e suas ligações são exportados em JSON. A janela PyQt5 desenha a face triangulada e a malha com OpenGL.",
+      credit: "Desenvolvi o Modelador como trabalho de Programação Científica na UFF. O histórico preserva a autoria e os créditos. A reformulação posterior dos controles desktop, os testes, a adaptação Web e o pacote Windows receberam assistência de IA.",
+      result: "A interface acadêmica exibida aqui foi testada com desenho de um polígono de cinco lados, três densidades de malha e exportação JSON. A adaptação em JavaScript fica disponível para explorar a geometria no navegador. A rotação da adaptação é uma operação de câmera; a malha é planar."
     },
     en: {
-      category: "Computational geometry", alt: "Original desktop renderer showing a square outline and planar mesh nodes",
-      note: "The capture is from the desktop renderer. The Web version is an AI-assisted adaptation.",
-      intro: "A polygon and planar mesh editor with a Python/OpenGL interface and an interactive browser adaptation.",
+      category: "Computational geometry · UFF", alt: "Academic user interface showing an OpenGL-rendered concave polygon with blue mesh nodes",
+      captureCaption: "Academic interface running on Windows, with a concave outline drawn in the application.",
+      intro: "A coursework project for planar modeling in Python, with contour editing, half-edge topology, and OpenGL rendering.",
       problem: "Seeing how an outline becomes a mesh makes it easier to inspect topology and verify the exported geometry.",
-      flow: ["Outline", "Planar mesh", "PyQt5 and OpenGL", "JSON export"],
-      decision: "The desktop interface edits geometry and renders the mesh with OpenGL. Reference scenarios compare JavaScript geometry generation with the Python implementation.",
-      credit: "My coursework history includes the desktop interface and modeler implementation. The repository preserves attribution for the underlying structures and dependencies. The Web adaptation, parity checks, and packaging received AI assistance.",
-      result: "Seven scenarios compared Python and JavaScript geometry. Tests also exercised zoom, rotation, invalid inputs, and export. The geometry remains planar. The Web demo is available."
+      flow: ["Outline", "Half-edge topology", "Face sampling", "OpenGL and JSON"],
+      decision: "The half-edge controller inserts segments and connects directed half-edges to faces. An odd-even ray test decides which grid positions fall inside the polygon. Interior points and their connections are exported as JSON. The PyQt5 window uses OpenGL to draw the triangulated face and its mesh.",
+      credit: "I developed the modeler as a Scientific Programming project at UFF. The repository retains its authorship and credits. Later desktop control changes, verification, the browser adaptation, and Windows packaging received AI assistance.",
+      result: "The academic interface shown here was tested by drawing a five-sided polygon, generating three mesh densities, and exporting JSON. The JavaScript adaptation remains available for exploring the geometry in a browser. Its camera can rotate the view of a planar mesh."
     }
   },
   {

@@ -16,6 +16,7 @@ const copy = {
     description: "Portfólio de David Lopes, desenvolvedor de software recém-formado em Ciência da Computação pela UFF. Projetos e pesquisa em proveniência de jogos.",
     work: "Projetos selecionados", research: "Pesquisa na UFF", about: "Sobre mim", skills: "Competências em prática",
     details: "Estudo de caso", source: "Código-fonte", demo: "Abrir demonstração", interactive: "Demo interativa",
+    adaptation: "Adaptação Web em JavaScript",
     university: "Durante minha iniciação científica na Universidade Federal Fluminense (UFF), investiguei como a proveniência ajuda a explicar o que aconteceu durante uma sessão de jogo.",
     researchText: "Com o Prof. Troy Costa Kohwalter, iniciei a implementação para Godot do projeto Provenance in Games. Minha contribuição incorporada inclui o núcleo de proveniência, o addon de editor e a integração do exemplo. Uma captura verificada do exemplo gerou um grafo de 21 vértices e 20 relações.",
     institution: "Projeto institucional", merged: "Pull request incorporado", paper: "Artigo fundador do projeto PinG",
@@ -36,6 +37,7 @@ const copy = {
     description: "Portfolio of David Lopes, a software developer and recent Computer Science graduate from UFF. Software projects and research on game provenance.",
     work: "Selected projects", research: "Research at UFF", about: "About me", skills: "Technical skills in practice",
     details: "Case study", source: "Source code", demo: "Open demo", interactive: "Interactive demo",
+    adaptation: "JavaScript Web adaptation",
     university: "During my undergraduate research at Universidade Federal Fluminense (UFF), I investigated how provenance helps explain what happened during a gameplay session.",
     researchText: "I co-initiated the Godot implementation of Provenance in Games with Prof. Troy Costa Kohwalter. My merged contribution includes the provenance core, an editor addon, and integration with the sample project. A verified sample capture produced a graph with 21 vertices and 20 relationships.",
     institution: "Institutional project", merged: "Merged pull request", paper: "Foundational PinG paper",
@@ -97,7 +99,10 @@ ${header(lang, alternate)}
 
 function illustration(project, lang, eager = false) {
   const t = copy[lang];
-  if (project.image) return image(project.image, project[lang].alt, 1050, 650, eager);
+  if (project.image) {
+    const [width, height] = project.imageSize ?? [1050, 650];
+    return image(project.image, project[lang].alt, width, height, eager);
+  }
   if (project.visual === "benchmark") {
     return `<div class="data-art" aria-label="${t.benchmark}"><p>${t.benchmark}</p>
       <dl><div><dt>${t.one}</dt><dd>${lang === "pt" ? "1,133" : "1.133"} <small>ms</small></dd></div>
@@ -149,8 +154,11 @@ function caseStudy(project, lang) {
   return `<article class="wrap case"><header class="case-head">${link("← " + t.back, home(lang) + "#work", "back")}
 <p class="eyebrow">${escape(data.category)}</p><h1>${escape(name)}</h1><p class="lead">${escape(data.intro)}</p>
 ${tagList(project)}<div class="actions">${project.demo ? link(t.demo + " ↗", demoUrl(project, lang), "button primary") : ""}
-${project.repo ? link(t.source + " ↗", project.repo, "button secondary") : ""}</div></header>
-<div class="case-media">${illustration(project, lang, true)}</div>
+${project.repo ? link(t.source + " ↗", project.repo, "button secondary") : ""}
+${project.webAdaptation ? link(t.adaptation + " ↗", project.webAdaptation, "button secondary") : ""}</div></header>
+${data.captureCaption
+    ? `<figure class="case-media academic-capture">${illustration(project, lang, true)}<figcaption>${escape(data.captureCaption)}</figcaption></figure>`
+    : `<div class="case-media">${illustration(project, lang, true)}</div>`}
 <div class="case-body">
 <section><h2>${t.caseLabels[0]}</h2><p>${escape(data.problem)}</p></section>
 <section><h2>${t.caseLabels[1]}</h2><ol class="flow">${data.flow.map((label) => `<li>${escape(label)}</li>`).join("")}</ol><p>${escape(data.decision)}</p></section>
