@@ -7,12 +7,12 @@ export const paper = "https://profs.ic.uff.br/~troy/papers/2012_SBGames_PinG.pdf
 
 export const projects = [
   {
-    id: "pingodot", name: "PinGODOT", repo: git + "PinGODOT-Showcase", demo: pages + "PinGODOT-Showcase/coin-rush/",
+    id: "pingodot", name: "PinGODOT", repo: git + "PinGODOT-Showcase", demo: pages + "PinGODOT-Showcase/coin-rush/", demoPt: pages + "PinGODOT-Showcase/coin-rush/?lang=pt",
     image: "coin-rush-game.png", tags: ["Godot 4", "GDScript", "WebAssembly"],
     evidence: { url: merged, pt: "Contribuição incorporada pela UFF", en: "Merged UFF contribution" },
     pt: {
       category: "Pesquisa aplicada · UFF", alt: "Partida de Coin Rush com a nave, as moedas e os obstáculos na arena",
-      note: "Jogue Coin Rush e abra o Manager para inspecionar sua partida.",
+      note: "Jogue Coin Rush e inspecione a sessão no Manager abaixo da arena.",
       intro: "Ferramenta de pesquisa que conecta ações, sinais e mudanças de estado a um grafo gerado durante o jogo.",
       problem: "Um registro cronológico informa que o jogador coletou uma moeda. A proveniência conecta o evento ao objeto, ao sinal e ao método envolvidos. Isso ajuda a investigar o resultado de uma sessão e a conferir a cobertura da instrumentação.",
       flow: ["Cena Godot", "Coleta configurável", "Grafo tipado", "JSON e inspeção"],
@@ -22,7 +22,7 @@ export const projects = [
     },
     en: {
       category: "Applied research · UFF", alt: "Coin Rush session showing the ship, coins, and hazards in the arena",
-      note: "Play Coin Rush and open the Manager to inspect your session.",
+      note: "Play Coin Rush and inspect the session in the Manager beneath the arena.",
       intro: "A research tool that links gameplay actions, signals, and state changes in a graph captured during play.",
       problem: "A chronological log can show that a player collected a coin. Provenance links the event to its object, signal, and method, helping researchers investigate the session and inspect what their instrumentation covers.",
       flow: ["Godot scene", "Configured capture", "Typed graph", "JSON and inspection"],

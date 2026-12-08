@@ -54,6 +54,7 @@ const escape = (value) => String(value).replace(/[&<>"']/g, (c) => ({
 })[c]);
 const home = (lang) => lang === "en" ? "/en/" : "/";
 const caseUrl = (project, lang) => home(lang) + (lang === "en" ? "projects/" : "projetos/") + project.id + "/";
+const demoUrl = (project, lang) => lang === "pt" && project.demoPt ? project.demoPt : project.demo;
 const titleFor = (project, lang) => typeof project.name === "string" ? project.name : project.name[lang];
 const link = (label, href, classes = "", extra = "") =>
   `<a href="${escape(href)}"${classes ? ` class="${classes}"` : ""}${extra ? " " + extra : ""}>${escape(label)}</a>`;
@@ -113,7 +114,7 @@ function projectCard(project, lang) {
 <div class="project-info"><div class="project-meta"><p>${escape(project[lang].category)}</p>${project.demo ? `<p class="demo-note">${t.interactive}</p>` : ""}</div>
 <h3>${link(name, caseUrl(project, lang))}</h3><p>${escape(project[lang].intro)}</p>${project[lang].note ? `<p><small>${escape(project[lang].note)}</small></p>` : ""}${tagList(project)}
 <div class="project-links">${link(t.details, caseUrl(project, lang), "", `aria-label="${escape(t.details + " · " + name)}"`)}
-${project.demo ? link(t.demo + " ↗", project.demo, "", `aria-label="${escape(t.demo + " · " + name)}"`) : ""}
+${project.demo ? link(t.demo + " ↗", demoUrl(project, lang), "", `aria-label="${escape(t.demo + " · " + name)}"`) : ""}
 ${project.repo ? link(t.source + " ↗", project.repo, "", `aria-label="${escape(t.source + " · " + name)}"`) : ""}</div></div></article>`;
 }
 
@@ -130,8 +131,8 @@ function landing(lang) {
   return `<section class="hero wrap" aria-labelledby="hero-title"><div class="hero-copy">
 <p class="eyebrow"><span class="dot" aria-hidden="true"></span>${t.role}</p><h1 id="hero-title">David <br>Lopes<span>.</span></h1>
 <p class="lead">${t.intro}</p><div class="actions">${link(t.explore + " ↓", "#work", "button primary")}${link("GitHub ↗", github, "button secondary")}${link("LinkedIn ↗", linkedin, "button secondary")}</div></div>
-<figure class="hero-media"><div class="hero-visual">${image("coin-rush-graph.png", t.screenshot, 960, 640, true)}</div>
-<figcaption><span>${t.caption}</span>${link("↗", projects[0].demo, "figure-link", `aria-label="${t.demo} · PinGODOT"`)}</figcaption></figure></section>
+<figure class="hero-media"><div class="hero-visual">${image("coin-rush-graph.png", t.screenshot, 1086, 545, true)}</div>
+<figcaption><span>${t.caption}</span>${link("↗", demoUrl(projects[0], lang), "figure-link", `aria-label="${t.demo} · PinGODOT"`)}</figcaption></figure></section>
 <section class="wrap work" id="work" aria-labelledby="work-title"><h2 id="work-title">${t.work}</h2><div class="project-grid">${projects.filter((project) => project.featured !== false).map((project) => projectCard(project, lang)).join("")}</div></section>
 <section class="wrap research" id="research" aria-labelledby="research-title"><div><p class="eyebrow">Universidade Federal Fluminense</p><h2 id="research-title">${t.research}</h2></div>
 <div><p>${t.university}</p><p>${t.researchText}</p><ul class="text-links">
@@ -147,7 +148,7 @@ function caseStudy(project, lang) {
   const name = titleFor(project, lang);
   return `<article class="wrap case"><header class="case-head">${link("← " + t.back, home(lang) + "#work", "back")}
 <p class="eyebrow">${escape(data.category)}</p><h1>${escape(name)}</h1><p class="lead">${escape(data.intro)}</p>
-${tagList(project)}<div class="actions">${project.demo ? link(t.demo + " ↗", project.demo, "button primary") : ""}
+${tagList(project)}<div class="actions">${project.demo ? link(t.demo + " ↗", demoUrl(project, lang), "button primary") : ""}
 ${project.repo ? link(t.source + " ↗", project.repo, "button secondary") : ""}</div></header>
 <div class="case-media">${illustration(project, lang, true)}</div>
 <div class="case-body">
