@@ -156,6 +156,11 @@ function caseStudy(project, lang) {
 ${tagList(project)}<div class="actions">${project.demo ? link(t.demo + " ↗", demoUrl(project, lang), "button primary") : ""}
 ${project.repo ? link(t.source + " ↗", project.repo, "button secondary") : ""}
 ${project.webAdaptation ? link(t.adaptation + " ↗", project.webAdaptation, "button secondary") : ""}</div></header>
+${data.nativeDemo && project.demo ? `<section class="native-modeler" aria-labelledby="native-modeler-title">
+<h2 id="native-modeler-title">${escape(data.nativeDemo.title)}</h2>
+<p>${escape(data.nativeDemo.note)}</p>
+<iframe src="${escape(demoUrl(project, lang))}" title="${escape(data.nativeDemo.title)}" loading="lazy" allow="fullscreen" allowfullscreen sandbox="allow-scripts allow-same-origin allow-downloads"></iframe>
+</section>` : ""}
 ${data.captureCaption
     ? `<figure class="case-media academic-capture">${illustration(project, lang, true)}<figcaption>${escape(data.captureCaption)}</figcaption></figure>`
     : `<div class="case-media">${illustration(project, lang, true)}</div>`}

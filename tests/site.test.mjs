@@ -11,11 +11,22 @@ const origin = new URL(target ?? "http://127.0.0.1:" + server.address().port).or
 const routes = ["/", "/en/", ...projects.flatMap(({ id }) => ["/projetos/" + id + "/", "/en/projects/" + id + "/"])];
 const capture = process.env.PORTFOLIO_CAPTURES;
 const context = { timeout: 115000 };
+const modeler = projects.find(({ id }) => id === "modelador-geometrico");
+
+async function allowLocalModelerLayout(page) {
+  if (!target && modeler.demo) {
+    await page.route(new URL(modeler.demo).origin + "/**", route => route.fulfill({
+      contentType: "text/html",
+      body: "<!doctype html><title>Modeler layout fixture</title>"
+    }));
+  }
+}
 
 test("all localized pages have valid links, metadata and loaded assets", context, async (t) => {
   const browser = await chromium.launch({ channel: process.env.PORTFOLIO_BROWSER || undefined });
   t.after(() => browser.close());
   const page = await browser.newPage();
+  await allowLocalModelerLayout(page);
   const errors = [];
   const internal = new Set();
   const featured = projects.filter((project) => project.featured !== false);
@@ -39,6 +50,11 @@ test("all localized pages have valid links, metadata and loaded assets", context
       assert.equal(await image.evaluate(async (element) => {
         try { await element.decode(); return element.naturalWidth > 0; } catch { return false; }
       }), true, "image decoded at " + route);
+    }
+    if (modeler.demo && route.includes("modelador-geometrico")) {
+      const frame = page.locator(".native-modeler iframe");
+      assert.equal(await frame.getAttribute("src"), lang === "pt-BR" ? modeler.demoPt : modeler.demo);
+      assert.ok(await frame.getAttribute("title"));
     }
     for (const href of await page.locator("a[href]").evaluateAll((links) => links.map((link) => link.href))) {
       const url = new URL(href);
@@ -76,9 +92,10 @@ test("keyboard, language, persisted theme, mobile and axe", context, async (t) =
   const browser = await chromium.launch({ channel: process.env.PORTFOLIO_BROWSER || undefined });
   t.after(() => browser.close());
   const page = await browser.newPage({ colorScheme: "light", viewport: { width: 1280, height: 900 } });
+  await allowLocalModelerLayout(page);
   for (const [width, height] of [[320, 800], [390, 844], [768, 900], [1280, 900], [1920, 1080]]) {
     await page.setViewportSize({ width, height });
-    for (const route of ["/", "/en/", "/projetos/pingodot/", "/en/projects/programacao-paralela/"]) {
+    for (const route of ["/", "/en/", "/projetos/pingodot/", "/en/projects/programacao-paralela/", "/projetos/modelador-geometrico/"]) {
       await page.goto(origin + route);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), route + " at " + width);
     }

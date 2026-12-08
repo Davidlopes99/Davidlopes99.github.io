@@ -83,26 +83,29 @@ export const projects = [
   {
     id: "modelador-geometrico", name: { pt: "Modelador Geométrico", en: "Geometric Modeler" },
     repo: git + "Modelador_Geometrico", webAdaptation: pages + "Modelador_Geometrico/",
+    demo: "https://modelador-geometrico.onrender.com/", demoPt: "https://modelador-geometrico.onrender.com/?lang=pt",
     image: "modelador-academico.png", imageSize: [820, 600], tags: ["Python", "PyQt5", "OpenGL", "Half-edge"],
-    evidence: { url: git + "Modelador_Geometrico/commit/8133b80", pt: "Versão acadêmica do modelador", en: "Original academic modeler" },
+    evidence: { url: git + "Modelador_Geometrico/tree/6c9763608d7acafc4e5b581fc739ca917607aa55", pt: "Código da versão acadêmica em execução", en: "Source of the running academic version" },
     pt: {
       category: "Geometria computacional · UFF", alt: "Interface acadêmica do Modelador, com uma malha azul dentro de um polígono côncavo renderizado em OpenGL",
+      nativeDemo: { title: "Aplicação original em Python e OpenGL", note: "Inicie uma sessão, desenhe um contorno fechado e gere uma malha. O programa roda em um servidor Linux e recebe seus comandos de mouse e teclado. Cada sessão dura até três minutos. O primeiro acesso após um período sem uso pode demorar." },
       captureCaption: "Interface acadêmica em execução no Windows, com um contorno côncavo desenhado na própria aplicação.",
       intro: "Projeto acadêmico de modelagem planar em Python, com desenho de contornos, topologia half-edge e renderização OpenGL.",
       problem: "Visualizar como um contorno se transforma em uma malha torna mais fácil inspecionar a topologia e verificar a geometria exportada.",
       flow: ["Contorno", "Topologia half-edge", "Amostragem da face", "OpenGL e JSON"],
       decision: "O controlador half-edge insere segmentos e conecta as metades orientadas às faces. O teste de paridade por raios decide quais posições da grade pertencem ao polígono. Os pontos internos e suas ligações são exportados em JSON. A janela PyQt5 desenha a face triangulada e a malha com OpenGL.",
-      credit: "Desenvolvi o Modelador como trabalho de Programação Científica na UFF. O histórico preserva a autoria e os créditos. A reformulação posterior dos controles desktop, os testes, a adaptação Web e o pacote Windows receberam assistência de IA.",
+      credit: "Desenvolvi o Modelador como trabalho de Programação Científica na UFF. O histórico preserva a autoria e os créditos. A infraestrutura da demonstração, os testes, as melhorias posteriores nos controles desktop, a adaptação em JavaScript e o pacote Windows receberam assistência de IA.",
       result: "A interface acadêmica exibida aqui foi testada com desenho de um polígono de cinco lados, três densidades de malha e exportação JSON. A adaptação em JavaScript fica disponível para explorar a geometria no navegador. A rotação da adaptação é uma operação de câmera; a malha é planar."
     },
     en: {
       category: "Computational geometry · UFF", alt: "Academic user interface showing an OpenGL-rendered concave polygon with blue mesh nodes",
+      nativeDemo: { title: "Original Python and OpenGL application", note: "Start a session, draw a closed outline, and generate a mesh. The application runs on a Linux server and accepts mouse and keyboard input. Each session lasts up to three minutes. The first visit after a period of inactivity can take longer." },
       captureCaption: "Academic interface running on Windows, with a concave outline drawn in the application.",
       intro: "A coursework project for planar modeling in Python, with contour editing, half-edge topology, and OpenGL rendering.",
       problem: "Seeing how an outline becomes a mesh makes it easier to inspect topology and verify the exported geometry.",
       flow: ["Outline", "Half-edge topology", "Face sampling", "OpenGL and JSON"],
       decision: "The half-edge controller inserts segments and connects directed half-edges to faces. An odd-even ray test decides which grid positions fall inside the polygon. Interior points and their connections are exported as JSON. The PyQt5 window uses OpenGL to draw the triangulated face and its mesh.",
-      credit: "I developed the modeler as a Scientific Programming project at UFF. The repository retains its authorship and credits. Later desktop control changes, verification, the browser adaptation, and Windows packaging received AI assistance.",
+      credit: "I developed the modeler as a Scientific Programming project at UFF. The repository retains its authorship and credits. Demo infrastructure, tests, later desktop control changes, the JavaScript adaptation, and Windows packaging received AI assistance.",
       result: "The academic interface shown here was tested by drawing a five-sided polygon, generating three mesh densities, and exporting JSON. The JavaScript adaptation remains available for exploring the geometry in a browser. Its camera can rotate the view of a planar mesh."
     }
   },

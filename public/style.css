@@ -96,6 +96,9 @@ nav a:hover,.language:hover{text-decoration:underline}
 .case-media img{max-height:585px;object-fit:cover;object-position:top}
 .academic-capture img{max-height:none;object-fit:contain;background:#000}
 .academic-capture figcaption{padding:.75rem 1rem;color:var(--muted);font-size:.88rem}
+.native-modeler{margin-top:2rem}
+.native-modeler p{max-width:65ch;color:var(--muted)}
+.native-modeler iframe{display:block;width:100%;height:clamp(36rem,80vw,68rem);border:1px solid var(--line);border-radius:.85rem;background:#151c1a}
 .case-body{max-width:900px;margin-top:1.6rem}
 .case-body section{border-top:1px solid var(--line);padding:1.25rem 0}
 .case-body h2{font-size:clamp(1.45rem,2.9vw,2.05rem);margin-bottom:.65rem}
