@@ -58,7 +58,7 @@ const titleFor = (project, lang) => typeof project.name === "string" ? project.n
 const link = (label, href, classes = "", extra = "") =>
   `<a href="${escape(href)}"${classes ? ` class="${classes}"` : ""}${extra ? " " + extra : ""}>${escape(label)}</a>`;
 const image = (name, alt, width, height, eager = false) =>
-  `<img src="/images/${name}.webp" alt="${escape(alt)}" width="${width}" height="${height}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+  `<img src="/images/${escape(name.includes(".") ? name : name + ".webp")}" alt="${escape(alt)}" width="${width}" height="${height}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
 const tagList = (project) => `<ul class="tags">${project.tags.map((tag) => `<li>${escape(tag)}</li>`).join("")}</ul>`;
 const sections = ["work", "research", "about", "contact"];
 
@@ -114,15 +114,15 @@ function projectCard(project, lang) {
 <h3>${link(name, caseUrl(project, lang))}</h3><p>${escape(project[lang].intro)}</p>${project[lang].note ? `<p><small>${escape(project[lang].note)}</small></p>` : ""}${tagList(project)}
 <div class="project-links">${link(t.details, caseUrl(project, lang), "", `aria-label="${escape(t.details + " · " + name)}"`)}
 ${project.demo ? link(t.demo + " ↗", project.demo, "", `aria-label="${escape(t.demo + " · " + name)}"`) : ""}
-${link(t.source + " ↗", project.repo, "", `aria-label="${escape(t.source + " · " + name)}"`)}</div></div></article>`;
+${project.repo ? link(t.source + " ↗", project.repo, "", `aria-label="${escape(t.source + " · " + name)}"`) : ""}</div></div></article>`;
 }
 
 function skillList(lang) {
   const groups = lang === "pt"
-    ? [["Backend e dados", "SQL, PostgreSQL e PL/pgSQL", 5], ["Frontend e testes", "JavaScript, HTML, CSS e Playwright", 3], ["Sistemas", "Python, C, OpenMP e MPI", 4], ["Ferramentas de pesquisa", "Godot, GDScript, JSON e grafos", 0]]
-    : [["Backend and data", "SQL, PostgreSQL, and PL/pgSQL", 5], ["Frontend and testing", "JavaScript, HTML, CSS, and Playwright", 3], ["Systems", "Python, C, OpenMP, and MPI", 4], ["Research tools", "Godot, GDScript, JSON, and graphs", 0]];
-  return `<dl class="skills">${groups.map(([title, tech, index]) =>
-    `<div><dt>${escape(title)}</dt><dd>${link(tech, caseUrl(projects[index], lang))}</dd></div>`).join("")}</dl>`;
+    ? [["Backend e dados", "SQL, PostgreSQL e PL/pgSQL", "banco-de-dados-ii"], ["Frontend e testes", "JavaScript, HTML, CSS e Playwright", "netaudit"], ["Sistemas", "Python, C, OpenMP e MPI", "programacao-paralela"], ["Ferramentas de pesquisa", "Godot, GDScript, JSON e grafos", "pingodot"]]
+    : [["Backend and data", "SQL, PostgreSQL, and PL/pgSQL", "banco-de-dados-ii"], ["Frontend and testing", "JavaScript, HTML, CSS, and Playwright", "netaudit"], ["Systems", "Python, C, OpenMP, and MPI", "programacao-paralela"], ["Research tools", "Godot, GDScript, JSON, and graphs", "pingodot"]];
+  return `<dl class="skills">${groups.map(([title, tech, id]) =>
+    `<div><dt>${escape(title)}</dt><dd>${link(tech, caseUrl(projects.find(project => project.id === id), lang))}</dd></div>`).join("")}</dl>`;
 }
 
 function landing(lang) {
@@ -148,13 +148,13 @@ function caseStudy(project, lang) {
   return `<article class="wrap case"><header class="case-head">${link("← " + t.back, home(lang) + "#work", "back")}
 <p class="eyebrow">${escape(data.category)}</p><h1>${escape(name)}</h1><p class="lead">${escape(data.intro)}</p>
 ${tagList(project)}<div class="actions">${project.demo ? link(t.demo + " ↗", project.demo, "button primary") : ""}
-${link(t.source + " ↗", project.repo, "button secondary")}</div></header>
+${project.repo ? link(t.source + " ↗", project.repo, "button secondary") : ""}</div></header>
 <div class="case-media">${illustration(project, lang, true)}</div>
 <div class="case-body">
 <section><h2>${t.caseLabels[0]}</h2><p>${escape(data.problem)}</p></section>
 <section><h2>${t.caseLabels[1]}</h2><ol class="flow">${data.flow.map((label) => `<li>${escape(label)}</li>`).join("")}</ol><p>${escape(data.decision)}</p></section>
 <section><h2>${t.caseLabels[2]}</h2><p>${escape(data.credit)}</p></section>
-<section><h2>${t.caseLabels[3]}</h2><p>${escape(data.result)}</p><p>${link(project.evidence[lang] + " ↗", project.evidence.url)}</p></section>
+<section><h2>${t.caseLabels[3]}</h2><p>${escape(data.result)}</p>${project.evidence ? `<p>${link(project.evidence[lang] + " ↗", project.evidence.url)}</p>` : ""}</section>
 </div></article>`;
 }
 

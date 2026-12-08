@@ -32,6 +32,32 @@ export const projects = [
     }
   },
   {
+    id: "mediavault", name: "MediaVault", demo: "https://mediavault-x9ay.onrender.com/",
+    image: "mediavault.png", tags: ["React", "TypeScript", "Java", "Spring Boot", "TiDB"],
+    pt: {
+      category: "Desenvolvimento full-stack",
+      alt: "Captura da demonstração MediaVault com a pesquisa de Matrix e o painel de elenco aberto",
+      note: "A primeira visita após um período de inatividade pode demorar.",
+      intro: "Catálogo de filmes e séries com dados da TMDB, pesquisa, favoritos e carrinho por conta.",
+      problem: "O MediaVault reúne detalhes de títulos, elenco, episódios e disponibilidade por provedor e permite organizar uma lista pessoal.",
+      flow: ["React", "Nginx e Spring Boot", "TMDB e seu CDN", "TiDB Cloud"],
+      decision: "O Nginx serve a interface e encaminha a API na mesma origem HTTPS. O Spring Boot protege as sessões e persiste contas, favoritos e carrinho via JPA. MySQL 8.4 é usado no ambiente local e TiDB Cloud na demonstração.",
+      credit: "Sou o responsável pela manutenção do MediaVault. Implementei o carrinho no frontend e no backend e contribuí com favoritos, navegação e administração. A recuperação da interface, segurança, testes e perfil de hospedagem receberam assistência de IA. Eu configurei e fiz a implantação inicial.",
+      result: "A demonstração foi validada com o catálogo real, busca, filtros, paginação, elenco, temporadas e contas de teste. O carrinho é uma simulação sem pagamentos. Dados e imagens são fornecidos pela TMDB. Disponibilidade por provedor fornecida pelo JustWatch."
+    },
+    en: {
+      category: "Full-stack development",
+      alt: "Live MediaVault capture showing Matrix search and the cast details dialog",
+      note: "The first visit after inactivity can take longer.",
+      intro: "A film and TV catalog with live TMDB data, search, favorites, and account-specific carts.",
+      problem: "MediaVault brings together title details, cast, episodes, and streaming availability so visitors can find and organize titles.",
+      flow: ["React", "Nginx and Spring Boot", "TMDB and its CDN", "TiDB Cloud"],
+      decision: "Nginx serves the interface and proxies the API on the same HTTPS origin. Spring Boot secures sessions and persists accounts, favorites, and carts through JPA. Local deployments use MySQL 8.4, and the demo uses TiDB Cloud.",
+      credit: "I maintain MediaVault. I implemented the cart across the frontend and backend and contributed to favorites, navigation, and administration. Interface recovery, security hardening, tests, and the hosting profile received AI assistance. I configured and performed the initial deployment.",
+      result: "The demo was tested with a live catalog, search, filters, pagination, cast, seasons, and test accounts. The cart simulates checkout without payments. TMDB supplies title data and images. JustWatch supplies streaming availability."
+    }
+  },
+  {
     id: "sessao-aberta", featured: false, name: "Sessão Aberta", repo: git + "Desenvolvimento_Web", demo: pages + "Desenvolvimento_Web/",
     image: "sessao", tags: ["Next.js", "React", "TypeScript"],
     evidence: { url: git + "Desenvolvimento_Web/commit/c9c154c", pt: "Implementação acadêmica original", en: "Original coursework implementation" },
