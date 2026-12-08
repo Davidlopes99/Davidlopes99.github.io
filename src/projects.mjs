@@ -7,28 +7,28 @@ export const paper = "https://profs.ic.uff.br/~troy/papers/2012_SBGames_PinG.pdf
 
 export const projects = [
   {
-    id: "pingodot", name: "PinGODOT", repo: git + "PinGODOT-Showcase", demo: pages + "PinGODOT-Showcase/",
-    image: "ping", tags: ["Godot 4", "GDScript", "JavaScript"],
+    id: "pingodot", name: "PinGODOT", repo: git + "PinGODOT-Showcase", demo: pages + "PinGODOT-Showcase/coin-rush/",
+    image: "coin-rush-game.png", tags: ["Godot 4", "GDScript", "WebAssembly"],
     evidence: { url: merged, pt: "Contribuição incorporada pela UFF", en: "Merged UFF contribution" },
     pt: {
-      category: "Pesquisa aplicada · UFF", alt: "Cena do exemplo jogável de coleta de moedas no Godot",
-      note: "O addon Godot é a contribuição de pesquisa. O explorador Web é uma vitrine assistida por IA.",
-      intro: "Uma ferramenta de pesquisa para investigar como ações, objetos e mudanças de estado se relacionam durante uma partida.",
+      category: "Pesquisa aplicada · UFF", alt: "Partida de Coin Rush com a nave, as moedas e os obstáculos na arena",
+      note: "Jogue Coin Rush e abra o Manager para inspecionar sua partida.",
+      intro: "Ferramenta de pesquisa que conecta ações, sinais e mudanças de estado a um grafo gerado durante o jogo.",
       problem: "Um registro cronológico informa que o jogador coletou uma moeda. A proveniência conecta o evento ao objeto, ao sinal e ao método envolvidos. Isso ajuda a investigar o resultado de uma sessão e a conferir a cobertura da instrumentação.",
       flow: ["Cena Godot", "Coleta configurável", "Grafo tipado", "JSON e inspeção"],
-      decision: "O PinGODOT Manager configura a captura de propriedades, sinais e métodos instrumentados. O núcleo representa agentes, atividades e entidades em um grafo, e o exportador grava as relações em JSON. O exemplo Web transmite o JSON da própria execução ao explorador.",
-      credit: "Na iniciação científica da UFF, iniciei a implementação para Godot com o Prof. Troy Costa Kohwalter. Minha integração incorporada inclui o núcleo em GDScript, o addon de editor e o projeto de exemplo. O framework PinG tem autoria coletiva. O explorador Web, o adaptador do navegador e os testes da vitrine receberam assistência de IA.",
-      result: "O cenário de referência exportou 21 vértices e 20 relações. Os testes de navegador exercitaram a captura real por teclado e toque e a navegação da linha do tempo. O exemplo jogável requer WebGL 2 e WebAssembly. A coleta depende da instrumentação configurada."
+      decision: "No Coin Rush, o AutoCollector observa sinais de jogabilidade e propriedades selecionadas. O Manager no próprio Godot organiza o grafo, permite navegar pela linha do tempo e exporta o JSON da sessão. O Inspector e a instrumentação de scripts ficam no editor desktop.",
+      credit: "Na iniciação científica da UFF, iniciei a implementação para Godot com o Prof. Troy Costa Kohwalter. Minha integração incorporada inclui o núcleo em GDScript, o addon de editor e o projeto de exemplo. O framework PinG tem autoria coletiva. A integração posterior do Coin Rush com o Manager no navegador e os testes da vitrine receberam assistência de IA.",
+      result: "A demonstração usa seus próprios eventos de jogo. Testei a coleta por teclado e toque e conferi o JSON baixado, incluindo a ligação entre a coleta da moeda e o jogador. O navegador precisa de WebGL 2 e WebAssembly."
     },
     en: {
-      category: "Applied research · UFF", alt: "Playable Godot sample showing the coin-collection scene",
-      note: "The Godot addon is the research contribution. The Web explorer is an AI-assisted showcase.",
-      intro: "A research tool for tracing how actions, game objects, and state changes relate during a gameplay session.",
+      category: "Applied research · UFF", alt: "Coin Rush session showing the ship, coins, and hazards in the arena",
+      note: "Play Coin Rush and open the Manager to inspect your session.",
+      intro: "A research tool that links gameplay actions, signals, and state changes in a graph captured during play.",
       problem: "A chronological log can show that a player collected a coin. Provenance links the event to its object, signal, and method, helping researchers investigate the session and inspect what their instrumentation covers.",
       flow: ["Godot scene", "Configured capture", "Typed graph", "JSON and inspection"],
-      decision: "PinGODOT Manager configures which properties, signals, and instrumented methods to capture. The core represents agents, activities, and entities as a graph and exports their relationships to JSON. The Web sample passes data from the running game to the explorer.",
-      credit: "I co-initiated the Godot implementation with Prof. Troy Costa Kohwalter during undergraduate research at UFF. My merged integration includes the GDScript core, editor addon, and sample project. PinG itself is a team research framework. The Web explorer, browser adapter, and showcase tests received AI assistance.",
-      result: "The reference scenario exported 21 vertices and 20 relationships. Browser tests exercised live keyboard and touch capture and timeline navigation. The playable sample requires WebGL 2 and WebAssembly. Capture coverage depends on the configured instrumentation."
+      decision: "In Coin Rush, AutoCollector observes selected gameplay signals and properties. The Manager runs inside Godot, lays out the graph, provides a timeline, and exports session data as JSON. The Inspector and source instrumentation tools run in the desktop editor.",
+      credit: "I co-initiated the Godot implementation with Prof. Troy Costa Kohwalter during undergraduate research at UFF. My merged integration includes the GDScript core, editor addon, and sample project. PinG itself is a team research framework. The later browser integration of Coin Rush with the Manager and the showcase tests received AI assistance.",
+      result: "The demo captures your own gameplay events. I tested keyboard and touch input and verified the JSON download, including the relationship between a coin collection and the player. The browser needs WebGL 2 and WebAssembly."
     }
   },
   {

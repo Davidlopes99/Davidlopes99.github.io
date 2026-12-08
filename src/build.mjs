@@ -11,8 +11,8 @@ const copy = {
     html: "pt-BR", locale: "pt_BR", other: "English", nav: ["Projetos", "Pesquisa", "Sobre", "Contato"],
     skip: "Ir para o conteúdo", role: "Desenvolvedor de software",
     intro: "Sou recém-formado em Ciência da Computação pela UFF. Busco oportunidades júnior em desenvolvimento de software, com foco em backend e full-stack.",
-    explore: "Explorar projetos", screenshot: "Grafo de proveniência do PinGODOT com uma relação selecionada na interface do explorador.",
-    caption: "PinGODOT · captura real no explorador Web complementar", title: "David Lopes — Portfólio de software",
+    explore: "Explorar projetos", screenshot: "Grafo nativo do PinGODOT Manager gerado durante uma partida do Coin Rush.",
+    caption: "Coin Rush · sessão real no PinGODOT Manager", title: "David Lopes — Portfólio de software",
     description: "Portfólio de David Lopes, desenvolvedor de software recém-formado em Ciência da Computação pela UFF. Projetos e pesquisa em proveniência de jogos.",
     work: "Projetos selecionados", research: "Pesquisa na UFF", about: "Sobre mim", skills: "Competências em prática",
     details: "Estudo de caso", source: "Código-fonte", demo: "Abrir demonstração", interactive: "Demo interativa",
@@ -31,8 +31,8 @@ const copy = {
     html: "en", locale: "en_US", other: "Português", nav: ["Projects", "Research", "About", "Contact"],
     skip: "Skip to content", role: "Software developer",
     intro: "I’m a recent Computer Science graduate from UFF. I’m looking for junior software development roles, with a focus on backend and full-stack development.",
-    explore: "Explore projects", screenshot: "PinGODOT provenance graph with a selected relationship in the explorer.",
-    caption: "PinGODOT · real capture in the companion Web explorer", title: "David Lopes — Software Portfolio",
+    explore: "Explore projects", screenshot: "Native provenance graph from a Coin Rush session in PinGODOT Manager.",
+    caption: "Coin Rush · live session in PinGODOT Manager", title: "David Lopes — Software Portfolio",
     description: "Portfolio of David Lopes, a software developer and recent Computer Science graduate from UFF. Software projects and research on game provenance.",
     work: "Selected projects", research: "Research at UFF", about: "About me", skills: "Technical skills in practice",
     details: "Case study", source: "Source code", demo: "Open demo", interactive: "Interactive demo",
@@ -130,7 +130,7 @@ function landing(lang) {
   return `<section class="hero wrap" aria-labelledby="hero-title"><div class="hero-copy">
 <p class="eyebrow"><span class="dot" aria-hidden="true"></span>${t.role}</p><h1 id="hero-title">David <br>Lopes<span>.</span></h1>
 <p class="lead">${t.intro}</p><div class="actions">${link(t.explore + " ↓", "#work", "button primary")}${link("GitHub ↗", github, "button secondary")}${link("LinkedIn ↗", linkedin, "button secondary")}</div></div>
-<figure class="hero-media"><div class="hero-visual">${image("research", t.screenshot, 1300, 860, true)}</div>
+<figure class="hero-media"><div class="hero-visual">${image("coin-rush-graph.png", t.screenshot, 960, 640, true)}</div>
 <figcaption><span>${t.caption}</span>${link("↗", projects[0].demo, "figure-link", `aria-label="${t.demo} · PinGODOT"`)}</figcaption></figure></section>
 <section class="wrap work" id="work" aria-labelledby="work-title"><h2 id="work-title">${t.work}</h2><div class="project-grid">${projects.filter((project) => project.featured !== false).map((project) => projectCard(project, lang)).join("")}</div></section>
 <section class="wrap research" id="research" aria-labelledby="research-title"><div><p class="eyebrow">Universidade Federal Fluminense</p><h2 id="research-title">${t.research}</h2></div>
