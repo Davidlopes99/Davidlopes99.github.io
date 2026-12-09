@@ -145,4 +145,88 @@ test("keyboard, language, persisted theme, mobile and axe", context, async (t) =
   }
 });
 
+test("redesign contracts: hierarchy, uncropped media, case structure, motion and accessibility", context, async (t) => {
+  const browser = await chromium.launch({ channel: process.env.PORTFOLIO_BROWSER || undefined });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ colorScheme: "light", viewport: { width: 1440, height: 900 } });
+  await allowLocalModelerLayout(page);
+  const primary = projects.filter((project) => project.tier === "primary").map(({ id }) => id);
+  const secondary = projects.filter((project) => project.tier === "secondary").map(({ id }) => id);
+
+  for (const route of ["/", "/en/"]) {
+    await page.goto(origin + route);
+    assert.deepEqual(await page.locator("#work .project-card").evaluateAll((cards) => cards.map((card) => card.id)), primary, "main projects and order");
+    assert.deepEqual(await page.locator("#more .project-card").evaluateAll((cards) => cards.map((card) => card.id)), secondary, "additional projects and order");
+    assert.ok(await page.evaluate(() => document.querySelector("#work .project-card").getBoundingClientRect().top < innerHeight), "first project card is visible without scrolling at 1440x900");
+    for (const card of await page.locator(".project-card").all()) {
+      const id = await card.getAttribute("id");
+      const project = projects.find((item) => item.id === id);
+      assert.equal(await card.locator(".differential").count(), 1, id + " technical highlight");
+      assert.ok(await card.locator(".tags li").count() >= 2, id + " technologies");
+      assert.equal(await card.locator('a.btn-primary[aria-label*="·"]').count(), project.demo ? 1 : 0, id + " demo button only when a demo exists");
+      assert.equal(await card.locator('a[href*="/projetos/"], a[href*="/projects/"]').count() > 0, true, id + " case study link");
+      assert.equal(await card.locator('a[href^="https://github.com/Davidlopes99/"]').count(), project.repo ? 1 : 0, id + " source link only when public");
+    }
+    // Real screenshots must never be cropped.
+    const fits = await page.locator(".project-visual img, .quick-thumb img").evaluateAll((images) => images.map((image) => getComputedStyle(image).objectFit));
+    assert.ok(fits.length >= 7 && fits.every((fit) => fit === "contain"), "screenshots use object-fit: contain");
+    assert.equal(await page.locator("#skills .skill-card").count(), 6, "six skill categories");
+    assert.ok(await page.locator("#skills .skill-card .proof a").count() >= 10, "skills link to evidence projects");
+    assert.equal(await page.locator('.skill-card a[href*="sessao-aberta"]').count(), 0);
+  }
+
+  // Case studies: required structure, original/AI separation and the secondary-alternative labelling.
+  for (const route of routes.filter((r) => r.includes("/projetos/") || r.includes("/projects/"))) {
+    await page.goto(origin + route);
+    for (const id of ["problem", "architecture", "decisions", "contributions", "results"]) assert.equal(await page.locator("#" + id).count(), 1, route + " #" + id);
+    assert.equal(await page.locator("#architecture .flow li").count(), 4, route + " architecture diagram");
+    assert.equal(await page.locator(".credit--own").count(), 1, route + " own contributions");
+    assert.equal(await page.locator(".credit--ai").count(), 1, route + " AI assistance is separate");
+    assert.equal(await page.locator(".facts dt").count() >= 2, true);
+  }
+  await page.goto(origin + "/en/projects/modelador-geometrico/");
+  assert.equal(await page.locator(".alt-demo a").getAttribute("href"), modeler.webAdaptation, "JavaScript adaptation stays as a labelled secondary option");
+  assert.match(await page.locator(".alt-demo p").textContent(), /not the original/i);
+  await page.goto(origin + "/projetos/pingodot/");
+  assert.equal(await page.locator(".demo-panel a.btn-primary").getAttribute("href"), projects[0].demoPt, "PinGODOT opens the original Coin Rush demo");
+  assert.equal(await page.locator(".gallery img, .poster img").count(), 2, "both real PinGODOT captures");
+
+  // Motion: reveal never changes opacity; reduced motion disables it entirely.
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(origin + "/");
+  assert.ok(await page.locator(".reveal.is-pending").count() > 0, "below-the-fold blocks wait to reveal");
+  assert.deepEqual(await page.locator(".reveal").evaluateAll((items) => [...new Set(items.map((item) => getComputedStyle(item).opacity))]), ["1"]);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto(origin + "/");
+  assert.equal(await page.locator(".reveal.is-pending").count(), 0, "no pending reveals with reduced motion");
+
+  // Active section follows scrolling.
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto(origin + "/");
+  await page.locator("#research").scrollIntoViewIfNeeded();
+  await page.evaluate(() => document.querySelector("#research").scrollIntoView());
+  await page.waitForFunction(() => document.querySelector('header nav a[aria-current]')?.getAttribute("href").endsWith("#research"));
+
+  // No sideways scrolling anywhere at the smallest and largest widths.
+  for (const width of [320, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const route of routes) {
+      await page.goto(origin + route);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), route + " at " + width);
+    }
+  }
+
+  // axe (WCAG 2.1 A/AA) on every route, both themes and both layouts.
+  for (const [width, theme] of [[1280, "light"], [1280, "dark"], [390, "light"], [390, "dark"]]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const route of routes) {
+      await page.goto(origin + route);
+      await page.locator("#theme").selectOption(theme);
+      await page.evaluate(axe.source);
+      const audit = await page.evaluate(() => window.axe.run({ runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] } }));
+      assert.deepEqual(audit.violations.map(({ id, nodes }) => [id, nodes.map(({ target }) => target)]), [], route + " " + theme + " " + width);
+    }
+  }
+});
+
 test.after(() => server ? new Promise((resolve) => server.close(resolve)) : undefined);

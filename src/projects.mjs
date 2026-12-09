@@ -8,10 +8,19 @@ export const paper = "https://profs.ic.uff.br/~troy/papers/2012_SBGames_PinG.pdf
 export const projects = [
   {
     id: "pingodot", name: "PinGODOT", repo: git + "PinGODOT-Showcase", demo: pages + "PinGODOT-Showcase/coin-rush/", demoPt: pages + "PinGODOT-Showcase/coin-rush/?lang=pt",
-    image: "coin-rush-game.png", tags: ["Godot 4", "GDScript", "WebAssembly"],
+    tier: "primary", image: "coin-rush-game.webp", imageSize: [1086, 724], thumb: "coin-rush-game-sm.webp", tags: ["Godot 4", "GDScript", "WebAssembly"],
+    captures: [
+      { image: "coin-rush-game.webp", size: [1086, 724],
+        pt: { alt: "Partida de Coin Rush com a nave, as moedas e os obstáculos na arena", caption: "Coin Rush em execução: nave, moedas e obstáculos na arena." },
+        en: { alt: "Coin Rush session showing the ship, coins, and hazards in the arena", caption: "Coin Rush running: ship, coins, and hazards in the arena." } },
+      { image: "coin-rush-graph.webp", size: [1086, 545],
+        pt: { alt: "Grafo nativo do PinGODOT Manager gerado durante uma partida do Coin Rush", caption: "Grafo nativo do PinGODOT Manager gerado durante uma partida do Coin Rush." },
+        en: { alt: "Native provenance graph from a Coin Rush session in PinGODOT Manager", caption: "Native provenance graph from a Coin Rush session in PinGODOT Manager." } }
+    ],
     evidence: { url: merged, pt: "Contribuição incorporada pela UFF", en: "Merged UFF contribution" },
     pt: {
-      category: "Pesquisa aplicada · UFF", alt: "Partida de Coin Rush com a nave, as moedas e os obstáculos na arena",
+      category: "Pesquisa aplicada · UFF",
+      differential: "O Manager roda dentro do próprio Godot, no navegador: organiza o grafo, navega pela linha do tempo e exporta o JSON da sessão.", alt: "Partida de Coin Rush com a nave, as moedas e os obstáculos na arena",
       note: "Jogue Coin Rush e inspecione a sessão no Manager abaixo da arena.",
       intro: "Ferramenta de pesquisa que conecta ações, sinais e mudanças de estado a um grafo gerado durante o jogo.",
       problem: "Um registro cronológico informa que o jogador coletou uma moeda. A proveniência conecta o evento ao objeto, ao sinal e ao método envolvidos. Isso ajuda a investigar o resultado de uma sessão e a conferir a cobertura da instrumentação.",
@@ -21,7 +30,8 @@ export const projects = [
       result: "A demonstração usa seus próprios eventos de jogo. Testei a coleta por teclado e toque e conferi o JSON baixado, incluindo a ligação entre a coleta da moeda e o jogador. O navegador precisa de WebGL 2 e WebAssembly."
     },
     en: {
-      category: "Applied research · UFF", alt: "Coin Rush session showing the ship, coins, and hazards in the arena",
+      category: "Applied research · UFF",
+      differential: "The Manager runs inside Godot, in the browser: it lays out the graph, provides a timeline, and exports the session as JSON.", alt: "Coin Rush session showing the ship, coins, and hazards in the arena",
       note: "Play Coin Rush and inspect the session in the Manager beneath the arena.",
       intro: "A research tool that links gameplay actions, signals, and state changes in a graph captured during play.",
       problem: "A chronological log can show that a player collected a coin. Provenance links the event to its object, signal, and method, helping researchers investigate the session and inspect what their instrumentation covers.",
@@ -33,9 +43,10 @@ export const projects = [
   },
   {
     id: "mediavault", name: "MediaVault", demo: "https://mediavault-x9ay.onrender.com/",
-    image: "mediavault.png", tags: ["React", "TypeScript", "Java", "Spring Boot", "TiDB"],
+    tier: "primary", image: "mediavault.webp", imageSize: [1440, 980], thumb: "mediavault-sm.webp", tags: ["React", "TypeScript", "Java", "Spring Boot", "TiDB"],
     pt: {
       category: "Desenvolvimento full-stack",
+      differential: "O Nginx serve a interface e encaminha a API na mesma origem HTTPS; o Spring Boot protege as sessões e persiste os dados via JPA.",
       alt: "Captura da demonstração MediaVault com a pesquisa de Matrix e o painel de elenco aberto",
       note: "A primeira visita após um período de inatividade pode demorar.",
       intro: "Catálogo de filmes e séries com dados da TMDB, pesquisa, favoritos e carrinho por conta.",
@@ -47,6 +58,7 @@ export const projects = [
     },
     en: {
       category: "Full-stack development",
+      differential: "Nginx serves the interface and proxies the API on the same HTTPS origin; Spring Boot secures sessions and persists data through JPA.",
       alt: "Live MediaVault capture showing Matrix search and the cast details dialog",
       note: "The first visit after inactivity can take longer.",
       intro: "A film and TV catalog with live TMDB data, search, favorites, and account-specific carts.",
@@ -62,7 +74,8 @@ export const projects = [
     image: "sessao", tags: ["Next.js", "React", "TypeScript"],
     evidence: { url: git + "Desenvolvimento_Web/commit/c9c154c", pt: "Implementação acadêmica original", en: "Original coursework implementation" },
     pt: {
-      category: "Frontend", alt: "Catálogo Sessão Aberta com busca, gêneros e cartões de filmes e séries",
+      category: "Frontend",
+      differential: "Exportação estática com Next.js; a lista pessoal sincroniza mudanças entre abas do navegador.", alt: "Catálogo Sessão Aberta com busca, gêneros e cartões de filmes e séries",
       intro: "Catálogo responsivo de filmes e séries, com filtros, páginas de detalhes e lista pessoal salva no navegador.",
       problem: "A proposta original da disciplina era navegar por um catálogo de títulos. A versão atual completa a experiência com pesquisa, filtros e rotas de detalhes, usando um acervo fictício.",
       flow: ["Catálogo local", "Rotas pré-renderizadas", "Filtros React", "Lista no navegador"],
@@ -71,7 +84,8 @@ export const projects = [
       result: "O roteiro Playwright verificou pesquisa, filtros, detalhes e persistência da lista. A auditoria axe cobriu três telas. A lista é local ao navegador e o catálogo trabalha com títulos fictícios."
     },
     en: {
-      category: "Frontend", alt: "Sessão Aberta catalog showing search, genre filters, and film and series cards",
+      category: "Frontend",
+      differential: "Static export with Next.js; the watchlist synchronizes changes across browser tabs.", alt: "Sessão Aberta catalog showing search, genre filters, and film and series cards",
       intro: "A responsive film and TV catalog with filters, detail pages, and a watchlist saved in the browser.",
       problem: "The original coursework explored browsing a catalog. The current version completes that journey with search, filters, and detail routes using a fictional collection.",
       flow: ["Local catalog", "Pre-rendered routes", "React filters", "Browser watchlist"],
@@ -84,10 +98,11 @@ export const projects = [
     id: "modelador-geometrico", name: { pt: "Modelador Geométrico", en: "Geometric Modeler" },
     repo: git + "Modelador_Geometrico", webAdaptation: pages + "Modelador_Geometrico/",
     demo: "https://modelador-geometrico.onrender.com/", demoPt: "https://modelador-geometrico.onrender.com/?lang=pt",
-    image: "modelador-academico.png", imageSize: [820, 600], tags: ["Python", "PyQt5", "OpenGL", "Half-edge"],
+    tier: "primary", image: "modelador-academico.webp", imageSize: [820, 600], thumb: "modelador-academico-sm.webp", tags: ["Python", "PyQt5", "OpenGL", "Half-edge"],
     evidence: { url: git + "Modelador_Geometrico/tree/6c9763608d7acafc4e5b581fc739ca917607aa55", pt: "Código da versão acadêmica em execução", en: "Source of the running academic version" },
     pt: {
-      category: "Geometria computacional · UFF", alt: "Interface acadêmica do Modelador, com uma malha azul dentro de um polígono côncavo renderizado em OpenGL",
+      category: "Geometria computacional · UFF",
+      differential: "Topologia half-edge com teste de paridade por raios para decidir quais pontos da grade pertencem ao polígono e gerar a malha.", alt: "Interface acadêmica do Modelador, com uma malha azul dentro de um polígono côncavo renderizado em OpenGL",
       nativeDemo: { title: "Aplicação original em Python e OpenGL", note: "Inicie uma sessão, desenhe um contorno fechado e gere uma malha. O programa roda em um servidor Linux e recebe seus comandos de mouse e teclado. Cada sessão dura até três minutos. O primeiro acesso após um período sem uso pode demorar." },
       captureCaption: "Interface acadêmica em execução no Windows, com um contorno côncavo desenhado na própria aplicação.",
       intro: "Projeto acadêmico de modelagem planar em Python, com desenho de contornos, topologia half-edge e renderização OpenGL.",
@@ -98,7 +113,8 @@ export const projects = [
       result: "A interface acadêmica exibida aqui foi testada com desenho de um polígono de cinco lados, três densidades de malha e exportação JSON. A adaptação em JavaScript fica disponível para explorar a geometria no navegador. A rotação da adaptação é uma operação de câmera; a malha é planar."
     },
     en: {
-      category: "Computational geometry · UFF", alt: "Academic user interface showing an OpenGL-rendered concave polygon with blue mesh nodes",
+      category: "Computational geometry · UFF",
+      differential: "Half-edge topology with an odd-even ray test to decide which grid points fall inside the polygon and generate the mesh.", alt: "Academic user interface showing an OpenGL-rendered concave polygon with blue mesh nodes",
       nativeDemo: { title: "Original Python and OpenGL application", note: "Start a session, draw a closed outline, and generate a mesh. The application runs on a Linux server and accepts mouse and keyboard input. Each session lasts up to three minutes. The first visit after a period of inactivity can take longer." },
       captureCaption: "Academic interface running on Windows, with a concave outline drawn in the application.",
       intro: "A coursework project for planar modeling in Python, with contour editing, half-edge topology, and OpenGL rendering.",
@@ -110,10 +126,11 @@ export const projects = [
     }
   },
   {
-    id: "netaudit", name: "NetAudit", repo: git + "NetAudit", demo: pages + "NetAudit/", image: "audit", tags: ["Python", "TCP/IP", "JavaScript"],
+    id: "netaudit", tier: "secondary", name: "NetAudit", repo: git + "NetAudit", demo: pages + "NetAudit/", image: "audit", tags: ["Python", "TCP/IP", "JavaScript"],
     evidence: { url: git + "NetAudit/commit/d9764eb", pt: "Primeira implementação da CLI", en: "Initial CLI implementation" },
     pt: {
-      category: "Python e redes", alt: "Visualizador NetAudit com gráficos de portas e classificações de risco",
+      category: "Python e redes",
+      differential: "O visualizador é passivo: valida o relatório no navegador (até 1 MiB) e não faz sondagens.", alt: "Visualizador NetAudit com gráficos de portas e classificações de risco",
       note: "A CLI é o projeto original em equipe. O visualizador Web é um complemento assistido por IA.",
       intro: "CLI Python para inventário TCP autorizado e visualizador passivo que importa relatórios localmente.",
       problem: "Uma revisão de serviços precisa registrar o escopo, os resultados de conexão e a diferença entre uma resposta observada e um resultado inconclusivo.",
@@ -123,7 +140,8 @@ export const projects = [
       result: "Um relatório real de uma conexão em loopback foi importado na versão pública. As classificações usam números de porta como heurística. O visualizador processa arquivos de até 1 MiB e não faz sondagens."
     },
     en: {
-      category: "Python and networking", alt: "NetAudit viewer showing port and rule-based risk breakdowns",
+      category: "Python and networking",
+      differential: "The viewer is passive: it validates the report in the browser (up to 1 MiB) and performs no probes.", alt: "NetAudit viewer showing port and rule-based risk breakdowns",
       note: "The CLI is the original team project. The Web viewer is an AI-assisted companion.",
       intro: "A Python CLI for authorized TCP inventory and a passive viewer that imports reports locally.",
       problem: "A service review needs to document the scope, connection outcomes, and the difference between an observed response and an inconclusive result.",
@@ -134,11 +152,12 @@ export const projects = [
     }
   },
   {
-    id: "programacao-paralela", name: { pt: "Programação Paralela", en: "Parallel Programming Lab" },
+    id: "programacao-paralela", tier: "secondary", name: { pt: "Programação Paralela", en: "Parallel Programming Lab" },
     repo: git + "Laboratorio-de-Programacao-Paralela", tags: ["C", "OpenMP", "MPI"], visual: "benchmark",
     evidence: { url: git + "Laboratorio-de-Programacao-Paralela/actions/runs/47718630091", pt: "Execução e CSV do benchmark", en: "Benchmark run and CSV" },
     pt: {
       category: "Sistemas e concorrência",
+      differential: "Medições reproduzíveis (medianas de sete execuções) e CI que verifica 19 modos MPI.",
       intro: "Experimentos em C com ordenação paralela, troca de mensagens e medições reproduzíveis.",
       problem: "O laboratório explora o custo de coordenar trabalho entre threads e processos, usando ordenação e contagem de primos como problemas de referência.",
       flow: ["C", "OpenMP e MPI", "Resultados de referência", "Medição por configuração"],
@@ -148,6 +167,7 @@ export const projects = [
     },
     en: {
       category: "Systems and concurrency",
+      differential: "Reproducible timing (medians of seven trials) and CI that verifies 19 MPI modes.",
       intro: "C experiments in parallel sorting, message passing, and reproducible benchmarking.",
       problem: "The lab explores the cost of coordinating work across threads and processes using sorting and prime counting as reference problems.",
       flow: ["C", "OpenMP and MPI", "Reference results", "Per-configuration timing"],
@@ -157,11 +177,12 @@ export const projects = [
     }
   },
   {
-    id: "banco-de-dados-ii", name: { pt: "Banco de Dados II", en: "Database Systems II" },
+    id: "banco-de-dados-ii", tier: "secondary", name: { pt: "Banco de Dados II", en: "Database Systems II" },
     repo: git + "Trabalho-em-Grupo-T1-BD2", tags: ["PostgreSQL", "SQL", "PL/pgSQL"], visual: "schema",
     evidence: { url: git + "Trabalho-em-Grupo-T1-BD2/actions/runs/47719025844", pt: "CI com PostgreSQL 16", en: "PostgreSQL 16 CI run" },
     pt: {
       category: "Dados e backend",
+      differential: "Regras de integridade com triggers, testadas em um PostgreSQL 16 descartável com rollback.",
       intro: "Trabalho em equipe sobre modelagem relacional, metadados, regras de integridade e transações no PostgreSQL.",
       problem: "Alterações em itens de fatura precisam preservar totais e relações. O trabalho usa o banco de exemplo Chinook para testar regras e consultar metadados de esquema.",
       flow: ["Chinook", "Chaves e consultas", "Triggers e procedures", "Verificação e rollback"],
@@ -171,6 +192,7 @@ export const projects = [
     },
     en: {
       category: "Data and backend",
+      differential: "Integrity rules built with triggers, tested on a disposable PostgreSQL 16 instance with rollback.",
       intro: "A team project on relational modeling, metadata, integrity rules, and transactions in PostgreSQL.",
       problem: "Invoice line changes must preserve totals and relationships. The project uses the Chinook sample database to test business rules and query schema metadata.",
       flow: ["Chinook", "Keys and queries", "Triggers and procedures", "Checks and rollback"],

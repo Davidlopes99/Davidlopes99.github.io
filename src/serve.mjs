@@ -2,10 +2,11 @@ import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
 import { resolve, sep, extname } from "node:path";
 import { pathToFileURL } from "node:url";
+import { gzipSync } from "node:zlib";
 
 const root = resolve("dist");
 const mime = new Map([
-  [".html", "text/html; charset=utf-8"], [".css", "text/css; charset=utf-8"],
+  [".html", "text/html; charset=utf-8"], [".css", "text/css; charset=utf-8"], [".woff2", "font/woff2"], [".svg", "image/svg+xml"], [".json", "application/json"],
   [".js", "text/javascript; charset=utf-8"], [".png", "image/png"], [".webp", "image/webp"],
   [".jpg", "image/jpeg"], [".xml", "application/xml"], [".txt", "text/plain; charset=utf-8"]
 ]);
@@ -22,8 +23,12 @@ export function serve(port = 4173) {
           if (!pathname.endsWith("/")) return response.writeHead(308, { Location: pathname + "/" }).end();
           file = resolve(file, "index.html");
         }
-        const contents = await readFile(file);
-        response.writeHead(200, { "Content-Type": mime.get(extname(file)) || "application/octet-stream" }).end(contents);
+        let contents = await readFile(file);
+        const type = mime.get(extname(file)) || "application/octet-stream";
+        const headers = { "Content-Type": type };
+        // GitHub Pages compresses text responses; do the same locally so performance checks are representative.
+        if (/text|javascript|xml|json|svg/.test(type) && /\bgzip\b/.test(request.headers["accept-encoding"] || "")) { contents = gzipSync(contents); headers["Content-Encoding"] = "gzip"; headers["Vary"] = "Accept-Encoding"; }
+        response.writeHead(200, headers).end(contents);
       } catch {
         const fallback = pathname?.startsWith("/en/") ? "en/404.html" : "404.html";
         const contents = await readFile(resolve(root, fallback)).catch(() => "Build the site first.");
