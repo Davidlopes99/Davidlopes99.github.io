@@ -21,7 +21,7 @@ export const skillGroups = [
   {
     id: "infra", name: { pt: "Infraestrutura", en: "Infrastructure" },
     tech: ["Docker", "Git", "GitHub Actions", "CI/CD"],
-    proof: ["programacao-paralela", "banco-de-dados-ii"]
+    proof: ["mediavault", "programacao-paralela", "banco-de-dados-ii"]
   },
   {
     id: "systems", name: { pt: "Sistemas", en: "Systems" },

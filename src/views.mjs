@@ -106,9 +106,12 @@ function illustration(project, lang, eager = false) { // eager: LCP candidate on
     return image(project.image, project[lang].alt, width, height, eager ? "high" : "lazy");
   }
   if (project.visual === "benchmark") {
-    return `<div class="data-art"><p>${t.benchmark}</p>
-      <dl><div><dt>${t.one}</dt><dd>${lang === "pt" ? "1,133" : "1.133"} <small>ms</small></dd></div>
-      <div><dt>${t.two}</dt><dd>${lang === "pt" ? "2,276" : "2.276"} <small>ms</small></dd></div></dl><p class="data-note">${t.benchNote}</p></div>`;
+    const size = new Intl.NumberFormat(t.html);
+    const time = new Intl.NumberFormat(t.html, { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+    return `<div class="data-art"><table class="evidence-table"><caption>${t.benchmark} · ms</caption>
+<thead><tr><th scope="col">${t.elements}</th><th scope="col">${t.one}</th><th scope="col">${t.two}</th></tr></thead>
+<tbody>${project.timings.map(([elements, one, two]) => `<tr><th scope="row">${size.format(elements)}</th><td>${time.format(one)}</td><td>${time.format(two)}</td></tr>`).join("")}</tbody></table>
+<p class="data-note">${t.benchNote}</p><p class="data-note">${escape(project[lang].benchmarkFinding)}</p></div>`;
   }
   return `<div class="data-art schema-art"><p>${t.schema}</p><ol><li>Customer</li><li>Invoice</li><li>Invoice line</li><li>Track</li></ol><p class="data-note">${t.schemaNote}</p></div>`;
 }
@@ -120,7 +123,7 @@ function projectCard(project, lang, variant) {
   const url = caseUrl(project, lang);
   const visual = project.image
     ? `<a class="project-visual" href="${url}" tabindex="-1" aria-hidden="true">${illustration(project, lang)}</a>`
-    : `<div class="project-visual">${illustration(project, lang)}</div>`;
+    : `<div class="project-visual${project.visual === "benchmark" ? " project-visual--benchmark" : ""}">${illustration(project, lang)}</div>`;
   return `<article class="project-card project-card--${variant} reveal" id="${project.id}">
 ${visual}
 <div class="project-info"><div class="project-meta"><p class="category">${escape(data.category)}</p>${project.demo ? `<p class="badge">${t.interactive}</p>` : ""}</div>
@@ -156,16 +159,19 @@ export function landing(lang) {
   const t = copy[lang];
   const personLd = {
     "@context": "https://schema.org", "@type": "Person", name: "David Lopes", jobTitle: t.role, url: origin + home(lang),
+    email: "mailto:" + site.email, image: origin + site.portrait,
     alumniOf: { "@type": "CollegeOrUniversity", name: "Universidade Federal Fluminense" }, sameAs: [github, linkedin]
   };
   return {
     jsonLd: `<script type="application/ld+json">${JSON.stringify(personLd).replace(/</g, "\\u003c")}</script>`,
     html: `<div class="hero-band"><section class="hero wrap" aria-labelledby="hero-title"><div class="hero-copy">
 <p class="eyebrow"><span class="dot" aria-hidden="true"></span>${t.eyebrow}</p>
-<h1 id="hero-title">David Lopes</h1><p class="hero-role">${t.role}</p>
+<div class="hero-identity"><img class="hero-portrait" src="${escape(site.portrait)}" alt="" width="72" height="72" decoding="async">
+<div><h1 id="hero-title">David Lopes</h1><p class="hero-role">${t.role}</p></div></div>
+<p class="availability">${t.availability} · Rio de Janeiro</p>
 <ul class="focus" aria-label="${t.focusLabel}">${t.focus.map((item) => `<li>${escape(item)}</li>`).join("")}</ul>
 <p class="lead">${t.intro}</p><p class="lead lead-more">${t.introMore}</p>
-<div class="actions">${link(t.explore, "#work", "btn btn-primary btn-lg", "", "down")}${link("GitHub", github, "btn btn-secondary btn-lg", "", "ext")}${link("LinkedIn", linkedin, "btn btn-secondary btn-lg", "", "ext")}</div></div>
+<div class="actions">${link(t.resume, site.resume, "btn btn-primary btn-lg", 'download hreflang="pt-BR"', "down")}${link(t.explore, "#work", "btn btn-secondary btn-lg")}${link("GitHub", github, "btn btn-secondary btn-lg", "", "ext")}</div></div>
 <aside class="quick" aria-labelledby="quick-title"><div class="quick-head"><h2 id="quick-title">${t.quick}</h2><p>${t.quickHint}</p></div>
 <ol class="quick-list">${primary.map((project) => quickItem(project, lang)).join("")}</ol></aside></section></div>
 <section class="wrap section section--first" id="work" aria-labelledby="work-title">${sectionHead("work", t.workKicker, t.work, t.workLead)}
@@ -175,7 +181,6 @@ export function landing(lang) {
 <section class="wrap section rule" id="research" aria-labelledby="research-title"><div class="split">
 <div class="reveal"><p class="kicker">${t.researchKicker}</p><h2 id="research-title">${t.research}</h2><p class="section-lead">${t.university}</p></div>
 <div class="reveal"><p>${t.researchText}</p>
-<dl class="stats">${t.stats.map(([value, label]) => `<div class="stat"><dt>${escape(label)}</dt><dd>${escape(value)}</dd></div>`).join("")}</dl>
 <ul class="text-links"><li>${link(t.institution, institutional, "", "", "ext")}</li><li>${link(t.merged, merged, "", "", "ext")}</li><li>${link(t.paper, paper, "", "", "ext")}</li></ul></div></div></section>
 <section class="wrap section rule" id="about" aria-labelledby="about-title"><div class="split">
 <div class="reveal"><p class="kicker">${t.aboutKicker}</p><h2 id="about-title">${t.about}</h2><p class="section-lead">${t.aboutText}</p></div>
@@ -183,7 +188,7 @@ export function landing(lang) {
 <div class="skills" id="skills" aria-labelledby="skills-title"><div class="section-head reveal"><p class="kicker">${t.skillsKicker}</p><h3 id="skills-title" class="h2">${t.skills}</h3><p class="section-lead">${t.skillsLead}</p></div>
 <div class="skill-grid">${skillGroups.map((group) => skillCard(group, lang)).join("")}</div></div></section>
 <section class="wrap contact-wrap" id="contact" aria-labelledby="contact-title"><div class="contact-card reveal"><div><p class="kicker">${t.contactKicker}</p><h2 id="contact-title">${t.contact}</h2><p>${t.contactText}</p></div>
-<div class="contact-actions">${link("LinkedIn", linkedin, "btn btn-accent btn-lg", "", "ext")}${link("GitHub", github, "btn btn-outline btn-lg", "", "ext")}</div></div></section>`
+<div class="contact-actions">${link(site.email, "mailto:" + site.email, "btn btn-accent btn-lg")}${link("LinkedIn", linkedin, "btn btn-outline btn-lg", "", "ext")}</div></div></section>`
   };
 }
 
@@ -234,20 +239,31 @@ ${project.webAdaptation ? `<div class="alt-demo"><p>${t.adaptNote}</p>${link(t.a
   const gallery = extraShots.length ? `<section class="case-block" id="captures" aria-labelledby="captures-title"><h2 id="captures-title" class="block-title">${t.sections.captures}</h2>
 <div class="gallery gallery--${extraShots.length}">${extraShots.map((shot) => `<figure class="shot">${image(shot.image, shot[lang].alt, shot.size[0], shot.size[1])}${shot[lang].caption ? `<figcaption>${escape(shot[lang].caption)}</figcaption>` : ""}</figure>`).join("")}</div></section>` : "";
 
+  const backend = project.backend ? `<div class="case-evidence">
+<h3>${t.dataModel}</h3><ul class="relations">${project.backend.relations.map(([owner, child, key]) => `<li><code>${escape(owner)}</code><span>1 → N</span><code>${escape(child)}</code><small>${escape(key)}</small></li>`).join("")}</ul>
+<p>${escape(data.dataModel)}</p>
+<h3>${t.apiRoutes}</h3><dl class="api-routes">${project.backend.routes.map(([route, description]) => `<div><dt><code>${escape(route)}</code></dt><dd>${escape(description[lang])}</dd></div>`).join("")}</dl>
+</div>` : "";
+  const video = project.video ? `<section class="case-block" aria-labelledby="walkthrough-title"><h2 class="block-title" id="walkthrough-title">${t.demoVideo}</h2>
+<video class="case-video" controls playsinline preload="none" poster="/images/mediavault.webp" aria-describedby="walkthrough-description"><source src="${escape(project.video)}" type="video/webm">${link(t.demoVideo, project.video)}</video>
+<p id="walkthrough-description" class="hint">${escape(data.videoDescription)}</p></section>` : "";
+
   return `<article class="wrap case"><header class="case-hero"><div class="case-intro">${link(t.back, home(lang) + "#work", "back", "", "left")}
 <p class="eyebrow">${escape(data.category)}</p><h1>${escape(name)}</h1><p class="lead">${escape(data.intro)}</p>
+<div class="differential"><p class="label">${t.caseHighlight}</p><p>${escape(data.differential)}</p></div>
 ${tagList(project)}<div class="actions">${project.demo ? link(t.demo, demoUrl(project, lang), "btn btn-primary btn-lg", "", "ext") : ""}${project.repo ? link(t.source, project.repo, "btn btn-secondary btn-lg", "", "ext") : ""}</div></div>
 <dl class="facts">${facts.map(([label, value]) => `<div><dt>${escape(label)}</dt><dd>${value}</dd></div>`).join("")}</dl></header>
-${media}${gallery}
+${media}${video}${gallery}
 <div class="case-layout"><nav class="toc" aria-label="${t.tocLabel}" data-spy="toc"><p class="toc-title">${t.toc}</p><ol>${toc.map(([id, label]) => `<li>${link(label, "#" + id)}</li>`).join("")}</ol></nav>
 <div class="case-body">
 <section class="case-section reveal" id="problem" aria-labelledby="problem-title"><h2 id="problem-title">${t.sections.problem}</h2><p>${escape(data.problem)}</p></section>
 <section class="case-section reveal" id="architecture" aria-labelledby="architecture-title"><h2 id="architecture-title">${t.sections.architecture}</h2>
-<ol class="flow" aria-label="${t.flow}">${data.flow.map((label) => `<li>${escape(label)}</li>`).join("")}</ol></section>
+<ol class="flow" aria-label="${t.flow}">${data.flow.map((label) => `<li>${escape(label)}</li>`).join("")}</ol>${backend}</section>
 <section class="case-section reveal" id="decisions" aria-labelledby="decisions-title"><h2 id="decisions-title">${t.sections.decisions}</h2>${list(sentences(data.decision))}</section>
 <section class="case-section reveal" id="contributions" aria-labelledby="contributions-title"><h2 id="contributions-title">${t.sections.contributions}</h2>
-<div class="credits"><div class="credit credit--own"><h3>${t.own}</h3>${list(credit.own, "points points--plain")}</div>${credit.ai.length ? `<div class="credit credit--ai"><h3>${t.ai}</h3>${list(credit.ai, "points points--plain")}</div>` : ""}</div></section>
-<section class="case-section reveal" id="results" aria-labelledby="results-title"><h2 id="results-title">${t.sections.results}</h2>${list(sentences(data.result))}${project.evidence ? `<p class="evidence">${link(project.evidence[lang], project.evidence.url, "", "", "ext")}</p>` : ""}</section>
+<div class="credit credit--own"><h3>${t.own}</h3>${list(credit.own, "points points--plain")}</div>${credit.ai.length ? `<details class="credit credit--ai"><summary>${t.ai}</summary>${list([...credit.ai, ...(data.aiVerification ? [data.aiVerification] : [])], "points points--plain")}</details>` : ""}</section>
+<section class="case-section reveal" id="results" aria-labelledby="results-title"><h2 id="results-title">${t.sections.results}</h2>${list(sentences(data.result))}${project.evidence ? `<p class="evidence">${link(project.evidence[lang], project.evidence.url, "", "", "ext")}</p>` : ""}
+${data.nextStep ? `<div class="case-next"><h3>${t.nextSteps}</h3><p>${escape(data.nextStep)}</p></div>` : ""}</section>
 </div></div>
 ${neighbours.length ? `<nav class="pager" aria-label="${t.pager}">${neighbours.map(([rel, target, label, ico]) => `<a class="pager-link pager-link--${rel}" rel="${rel}" href="${caseUrl(target, lang)}"><span class="pager-label">${rel === "prev" ? icon(ico) : ""}${label}${rel === "next" ? icon(ico) : ""}</span><span class="pager-name">${escape(titleFor(target, lang))}</span></a>`).join("")}</nav>` : ""}
 </article>`;

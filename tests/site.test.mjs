@@ -5,6 +5,7 @@ import axe from "axe-core";
 import { chromium } from "playwright";
 import { serve } from "../src/serve.mjs";
 import { projects } from "../src/projects.mjs";
+import { site } from "../src/copy.mjs";
 
 const target = process.env.PORTFOLIO_URL;
 const server = target ? null : await serve(0);
@@ -44,6 +45,13 @@ test("all localized pages have valid links, metadata and loaded assets", context
     if (route === "/" || route === "/en/") {
       assert.equal(await page.locator(".project-card").count(), featured.length);
       assert.equal(await page.locator('main a[href*="sessao-aberta"]').count(), 0);
+      const resume = page.locator(".hero .actions .btn-primary");
+      assert.equal(await resume.getAttribute("href"), site.resume);
+      assert.equal(await resume.getAttribute("download"), "");
+      assert.equal(await page.locator("#contact a[href^='mailto:']").getAttribute("href"), "mailto:" + site.email);
+      const person = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
+      assert.equal(person.email, "mailto:" + site.email);
+      assert.equal(person.image, site.origin + site.portrait);
     }
     assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"), "https://davidlopes99.github.io" + route);
     for (const image of await page.locator("img").all()) {
@@ -209,6 +217,13 @@ test("redesign contracts: hierarchy, uncropped media, case structure, motion and
   await page.goto(origin + "/projetos/pingodot/");
   assert.equal(await page.locator(".demo-panel a.btn-primary").getAttribute("href"), projects[0].demoPt, "PinGODOT opens the original Coin Rush demo");
   assert.equal(await page.locator(".gallery img, .poster img").count(), 2, "both real PinGODOT captures");
+  await page.goto(origin + "/projetos/mediavault/");
+  assert.match(await page.locator(".case-intro .differential").textContent(), /Destaque técnico/);
+  assert.equal(await page.locator(".relations li").count(), 2);
+  assert.equal(await page.locator(".api-routes dt").count(), 6);
+  assert.ok(await page.locator("video source").getAttribute("src"));
+  await page.goto(origin + "/en/projects/programacao-paralela/");
+  assert.equal(await page.locator(".evidence-table tbody tr").count(), 2);
 
   // Motion: reveal never changes opacity; reduced motion disables it entirely.
   await page.setViewportSize({ width: 390, height: 844 });

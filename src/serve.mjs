@@ -6,6 +6,7 @@ import { gzipSync } from "node:zlib";
 
 const root = resolve("dist");
 const mime = new Map([
+  [".pdf", "application/pdf"], [".webm", "video/webm"],
   [".html", "text/html; charset=utf-8"], [".css", "text/css; charset=utf-8"], [".woff2", "font/woff2"], [".svg", "image/svg+xml"], [".json", "application/json"],
   [".js", "text/javascript; charset=utf-8"], [".png", "image/png"], [".webp", "image/webp"],
   [".jpg", "image/jpeg"], [".xml", "application/xml"], [".txt", "text/plain; charset=utf-8"]
