@@ -8,7 +8,7 @@ export const paper = "https://profs.ic.uff.br/~troy/papers/2012_SBGames_PinG.pdf
 export const projects = [
   {
     id: "pingodot", name: "PinGODOT", repo: git + "PinGODOT-Showcase", demo: pages + "PinGODOT-Showcase/coin-rush/", demoPt: pages + "PinGODOT-Showcase/coin-rush/?lang=pt",
-    tier: "primary", image: "coin-rush-game.webp", imageSize: [1086, 724], thumb: "coin-rush-game-sm.webp", tags: ["Godot 4", "GDScript", "WebAssembly"],
+    image: "coin-rush-game.webp", imageSize: [1086, 724], thumb: "coin-rush-game-sm.webp", tags: ["Godot 4", "GDScript", "WebAssembly"],
     captures: [
       { image: "coin-rush-game.webp", size: [1086, 724],
         pt: { alt: "Partida de Coin Rush com a nave, as moedas e os obstáculos na arena", caption: "Coin Rush em execução: nave, moedas e obstáculos na arena." },
@@ -49,7 +49,7 @@ export const projects = [
   },
   {
     id: "mediavault", name: "MediaVault", demo: "https://mediavault-x9ay.onrender.com/",
-    tier: "primary", image: "mediavault.webp", imageSize: [1440, 980], thumb: "mediavault-sm.webp", tags: ["React", "TypeScript", "Java", "Spring Boot", "TiDB"],
+    image: "mediavault.webp", imageSize: [1440, 980], thumb: "mediavault-sm.webp", tags: ["React", "TypeScript", "Java", "Spring Boot", "TiDB"],
     video: "/videos/mediavault-demo.webm",
     backend: {
       relations: [["usuario", "favoritos", "usuario_id"], ["usuario", "carrinho", "usuario_id"]],
@@ -72,8 +72,8 @@ export const projects = [
       flow: ["React", "Nginx e Spring Boot", "TMDB e seu CDN", "TiDB Cloud"],
       decision: "O Nginx entrega o React e encaminha /api na mesma origem HTTPS, simplificando cookies e evitando CORS entre interface e API. Sessões no servidor permitem invalidar o login no logout sem manter um JWT no navegador. O login renova o identificador de sessão. O navegador envia o token CSRF em um cabeçalho nas operações de escrita e o Spring valida o token da sessão. A configuração pública usa cookie Secure, HttpOnly e SameSite=Lax. O Docker Compose reúne Nginx, Spring Boot e MySQL 8.4 em ambiente local. A demonstração usa TiDB Cloud e mantém o Swagger restrito ao ambiente de desenvolvimento.",
       dataModel: "Uma conta pode ter vários favoritos e itens de carrinho. As duas tabelas usam uma chave estrangeira para o usuário e uma restrição única com usuario_id, tmdb_id e media_type. Os detalhes dos títulos vêm da TMDB.",
-      credit: "Mantenho o MediaVault e implementei o fluxo de carrinho de ponta a ponta, da interface React à API Spring Boot. Também contribuí com favoritos, navegação e administração. Defini a recuperação da interface original como prioridade, configurei os serviços e fiz a implantação inicial.",
-      aiSupport: "Usei apoio de IA na recuperação técnica da interface, nos ajustes de segurança, nos testes e na configuração de hospedagem.",
+      credit: "Na versão original, construí a navegação do catálogo em React e a base Java com cadastro, login e persistência MySQL via JPA. Implementei o carrinho em React e Spring Boot, incluindo quantidades e suporte a filmes e séries. Implementei a API de favoritos e trabalhei na lista pessoal, com contribuição de outro colaborador na primeira versão da página de usuário. Desenvolvi a tela e a API de administração de usuários. Hoje mantenho o MediaVault, priorizei a recuperação da interface original e configurei os serviços da primeira implantação pública no Render com TiDB Cloud.",
+      aiSupport: "Usei apoio de IA para recuperar a integração real com a TMDB pelo backend, reforçar sessões e CSRF, preparar Docker e CI e adaptar a aplicação à hospedagem com TiDB. Essas mudanças vieram depois da implementação original.",
       aiVerification: "A recuperação preservou a interface original. A CI e a homologação verificaram o login, a proteção CSRF e a persistência após reiniciar o backend e o banco.",
       result: "A suíte Java 21 da recuperação da interface passou com cinco testes, cobrindo o contexto da aplicação e o serviço de catálogo. Verificações de integração separadas cobriram login, CSRF, logout, isolamento de contas e persistência após reiniciar os serviços. A demonstração serve o catálogo real da TMDB e a disponibilidade por provedor via JustWatch. O carrinho simula compras sem pagamentos.",
       nextStep: "Adicionaria métricas de latência por rota e por dependência para separar a inicialização a frio do tempo de resposta da TMDB e do banco.",
@@ -89,8 +89,8 @@ export const projects = [
       flow: ["React", "Nginx and Spring Boot", "TMDB and its CDN", "TiDB Cloud"],
       decision: "Nginx serves React and proxies /api on one HTTPS origin, simplifying cookies and eliminating the need for CORS between the interface and API. Server-side sessions let logout invalidate the login without keeping a JWT in the browser. Login rotates the session ID. The browser sends a CSRF token in a header on write requests, and Spring checks it against the session token. The public deployment uses a Secure, HttpOnly, SameSite=Lax cookie. Docker Compose runs Nginx, Spring Boot, and MySQL 8.4 locally. The demo uses TiDB Cloud and restricts Swagger to development.",
       dataModel: "An account can have many favorites and cart items. Both tables have a foreign key to the user and a unique constraint on usuario_id, tmdb_id, and media_type. Title details come from TMDB.",
-      credit: "I maintain MediaVault and implemented the cart end to end, from the React interface to the Spring Boot API. I also contributed to favorites, navigation, and administration. I prioritized restoring the original interface, configured the services, and performed the initial deployment.",
-      aiSupport: "I used AI support during interface recovery, security hardening, testing, and hosting configuration.",
+      credit: "In the original version, I built the React catalog navigation and the Java foundation for registration, sign-in, and MySQL persistence with JPA. I implemented the cart in React and Spring Boot, including quantities and support for films and TV shows. I implemented the favorites API and worked on the personal list, with another contributor helping build the first user page. I developed the user administration screen and API. I now maintain MediaVault, prioritized restoring the original interface, and configured the services for its first public deployment on Render with TiDB Cloud.",
+      aiSupport: "I used AI assistance to restore the live TMDB integration through the backend, harden sessions and CSRF protection, set up Docker and CI, and adapt the application for TiDB hosting. These changes followed the original implementation.",
       aiVerification: "The recovery preserved the original interface. CI and deployment checks covered login, CSRF protection, and persistence after restarting the backend and database.",
       result: "The Java 21 suite for the restored interface passed five tests covering the application context and catalog service. Separate integration checks covered login, CSRF, logout, account isolation, and persistence after a restart. TMDB supplies the live catalog and JustWatch supplies provider availability. The cart simulates checkout without payments.",
       nextStep: "I would add per-route and dependency latency metrics to distinguish cold starts from TMDB and database delays.",
@@ -130,7 +130,7 @@ export const projects = [
     id: "modelador-geometrico", name: { pt: "Modelador Geométrico", en: "Geometric Modeler" },
     repo: git + "Modelador_Geometrico", webAdaptation: pages + "Modelador_Geometrico/",
     demo: "https://modelador-geometrico.onrender.com/", demoPt: "https://modelador-geometrico.onrender.com/?lang=pt",
-    tier: "primary", image: "modelador-academico.webp", imageSize: [820, 600], thumb: "modelador-academico-sm.webp", tags: ["Python", "PyQt5", "OpenGL", "Half-edge"],
+    image: "modelador-academico.webp", imageSize: [820, 600], tags: ["Python", "PyQt5", "OpenGL", "Half-edge"],
     evidence: { url: git + "Modelador_Geometrico/tree/6c9763608d7acafc4e5b581fc739ca917607aa55", pt: "Código da versão acadêmica em execução", en: "Source of the running academic version" },
     pt: {
       category: "Geometria computacional · UFF",
@@ -164,7 +164,7 @@ export const projects = [
     }
   },
   {
-    id: "netaudit", tier: "secondary", name: "NetAudit", repo: git + "NetAudit", demo: pages + "NetAudit/", image: "audit", tags: ["Python", "TCP/IP", "JavaScript"],
+    id: "netaudit", name: "NetAudit", repo: git + "NetAudit", demo: pages + "NetAudit/", image: "audit", tags: ["Python", "TCP/IP", "JavaScript"],
     evidence: { url: git + "NetAudit/commit/d9764eb", pt: "Primeira implementação da CLI", en: "Initial CLI implementation" },
     pt: {
       category: "Python e redes",
@@ -194,7 +194,7 @@ export const projects = [
     }
   },
   {
-    id: "programacao-paralela", tier: "secondary", name: { pt: "Programação Paralela", en: "Parallel Programming Lab" },
+    id: "programacao-paralela", name: { pt: "Programação Paralela", en: "Parallel Programming Lab" },
     repo: git + "Laboratorio-de-Programacao-Paralela", tags: ["C", "OpenMP", "MPI"], visual: "benchmark",
     timings: [[2000, 1.133, 2.276], [10000, 16.676, 16.094]],
     evidence: { url: git + "Laboratorio-de-Programacao-Paralela/actions/runs/47718630091", pt: "Execução e CSV do benchmark", en: "Benchmark run and CSV" },
@@ -226,7 +226,7 @@ export const projects = [
     }
   },
   {
-    id: "banco-de-dados-ii", tier: "secondary", name: { pt: "Banco de Dados II", en: "Database Systems II" },
+    id: "banco-de-dados-ii", name: { pt: "Banco de Dados II", en: "Database Systems II" },
     repo: git + "Trabalho-em-Grupo-T1-BD2", tags: ["PostgreSQL", "SQL", "PL/pgSQL"], visual: "schema",
     evidence: { url: git + "Trabalho-em-Grupo-T1-BD2/actions/runs/47719025844", pt: "CI com PostgreSQL 16", en: "PostgreSQL 16 CI run" },
     pt: {

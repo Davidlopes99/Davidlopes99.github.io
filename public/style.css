@@ -142,6 +142,7 @@ main:focus{outline:none}
 .quick-item:last-child{padding-bottom:0}
 .quick-thumb{display:block;aspect-ratio:3/2;background:var(--media);border:1px solid var(--line);border-radius:var(--radius-m);overflow:hidden}
 .quick-thumb img{width:100%;height:100%;object-fit:contain}
+.quick-thumb span{display:grid;min-height:100%;place-items:center;color:var(--navy-ink);font-size:.78rem}
 .quick-name{font-weight:600;font-size:var(--text-l);letter-spacing:-.015em;line-height:1.2}
 .quick-name a{text-decoration:none}.quick-name a:hover{text-decoration:underline}
 .quick-category{font-family:var(--font-mono);font-size:var(--text-xs);color:var(--accent);margin-top:var(--s1)}

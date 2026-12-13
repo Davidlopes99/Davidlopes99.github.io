@@ -16,8 +16,8 @@ const titleFor = (project, lang) => typeof project.name === "string" ? project.n
 const pick = (value, lang) => typeof value === "string" ? value : value[lang];
 const projectById = (id) => projects.find((project) => project.id === id);
 
-const primary = projects.filter((project) => project.tier === "primary");
-const secondary = projects.filter((project) => project.tier === "secondary");
+const primary = ["mediavault", "pingodot", "banco-de-dados-ii"].map(projectById);
+const secondary = projects.filter((project) => project.featured !== false && !primary.includes(project));
 const ordered = [...primary, ...secondary];
 const sectionIds = ["work", "research", "about", "contact"];
 
@@ -131,11 +131,18 @@ ${data.note ? `<p class="hint">${escape(data.note)}</p>` : ""}${tagList(project)
 function quickItem(project, lang) {
   const t = copy[lang];
   const name = titleFor(project, lang);
-  const [width, height] = project.imageSize;
-  const thumbHeight = Math.round(360 * height / width);
-  return `<li class="quick-item"><a class="quick-thumb" href="${caseUrl(project, lang)}" tabindex="-1" aria-hidden="true">${image(project.thumb, "", 360, thumbHeight, "auto")}</a>
-<div class="quick-text"><p class="quick-name">${link(name, caseUrl(project, lang))}</p><p class="quick-category">${escape(project[lang].category)}</p><p class="quick-stack">${project.tags.slice(0, 3).map(escape).join(" · ")}</p></div>
-${link("Demo", demoUrl(project, lang), "btn btn-primary btn-sm", labelled(t.demo, name), "ext")}</li>`;
+  const url = caseUrl(project, lang);
+  const [width, height] = project.imageSize ?? [360, 240];
+  const preview = project.thumb ? image(project.thumb, "", 360, Math.round(360 * height / width), "auto") : `<span>${escape(project.tags[0])}</span>`;
+  const button = "btn btn-primary btn-sm";
+  const action = project.video
+    ? link(t.quickVideo, url + "#walkthrough", button, labelled(t.demoVideo, name))
+    : project.demo
+      ? link("Demo", demoUrl(project, lang), button, labelled(t.demo, name), "ext")
+      : link("SQL", url, button, labelled("SQL", name));
+  return `<li class="quick-item"><a class="quick-thumb" href="${url}" tabindex="-1" aria-hidden="true">${preview}</a>
+<div class="quick-text"><p class="quick-name">${link(name, url)}</p><p class="quick-category">${escape(project[lang].category)}</p><p class="quick-stack">${project.tags.slice(0, 3).map(escape).join(" · ")}</p></div>
+${action}</li>`;
 }
 
 const sectionHead = (id, kicker, title, lead = "") =>
@@ -238,7 +245,7 @@ ${project.webAdaptation ? `<div class="alt-demo"><p>${t.adaptNote}</p>${link(t.a
 <p>${escape(data.dataModel)}</p>
 <h3>${t.apiRoutes}</h3><dl class="api-routes">${project.backend.routes.map(([route, description]) => `<div><dt><code>${escape(route)}</code></dt><dd>${escape(description[lang])}</dd></div>`).join("")}</dl>
 </div>` : "";
-  const video = project.video ? `<section class="case-block" aria-labelledby="walkthrough-title"><h2 class="block-title" id="walkthrough-title">${t.demoVideo}</h2>
+  const video = project.video ? `<section class="case-block" id="walkthrough" aria-labelledby="walkthrough-title"><h2 class="block-title" id="walkthrough-title">${t.demoVideo}</h2>
 <video class="case-video" controls playsinline preload="none" poster="/images/mediavault.webp" aria-describedby="walkthrough-description"><source src="${escape(project.video)}" type="video/webm">${link(t.demoVideo, project.video)}</video>
 <p id="walkthrough-description" class="hint">${escape(data.videoDescription)}</p></section>` : "";
 

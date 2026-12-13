@@ -44,6 +44,8 @@ test("all localized pages have valid links, metadata and loaded assets", context
     assert.equal(await page.locator("main h1").count(), 1);
     if (route === "/" || route === "/en/") {
       assert.equal(await page.locator(".project-card").count(), featured.length);
+      assert.match(await page.locator(".quick-item .btn").first().getAttribute("href"), /\/mediavault\/#walkthrough$/);
+      assert.equal(await page.locator('#research a[href="https://github.com/gems-uff/ping/pull/6"]').count(), 1);
       assert.equal(await page.locator('main a[href*="sessao-aberta"]').count(), 0);
       const resume = page.locator(".hero .actions .btn-primary");
       assert.equal(await resume.getAttribute("href"), site.resume);
@@ -164,8 +166,8 @@ test("redesign contracts: hierarchy, uncropped media, case structure, motion and
     contentType: route.request().resourceType() === "stylesheet" ? "text/css" : "text/javascript",
     body: ""
   }));
-  const primary = projects.filter((project) => project.tier === "primary").map(({ id }) => id);
-  const secondary = projects.filter((project) => project.tier === "secondary").map(({ id }) => id);
+  const primary = ["mediavault", "pingodot", "banco-de-dados-ii"];
+  const secondary = ["modelador-geometrico", "netaudit", "programacao-paralela"];
 
   for (const route of ["/", "/en/"]) {
     await page.goto(origin + route);
@@ -196,7 +198,7 @@ test("redesign contracts: hierarchy, uncropped media, case structure, motion and
     }
     // Real screenshots must never be cropped.
     const fits = await page.locator(".project-visual img, .quick-thumb img").evaluateAll((images) => images.map((image) => getComputedStyle(image).objectFit));
-    assert.ok(fits.length >= 7 && fits.every((fit) => fit === "contain"), "screenshots use object-fit: contain");
+    assert.ok(fits.length >= 6 && fits.every((fit) => fit === "contain"), "screenshots use object-fit: contain");
     assert.equal(await page.locator("#skills .skill-card").count(), 6, "six skill categories");
     assert.ok(await page.locator("#skills .skill-card .proof a").count() >= 10, "skills link to evidence projects");
     assert.equal(await page.locator('.skill-card a[href*="sessao-aberta"]').count(), 0);
