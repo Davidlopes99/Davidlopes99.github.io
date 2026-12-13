@@ -68,7 +68,7 @@ function header(lang, other, spy) {
 </div></header>`;
 }
 
-export function shell({ lang, route, alternate, title, description, content, unavailable = false, jsonLd = "", spy = false }) {
+export function shell({ lang, route, alternate, title, description, content, assets, unavailable = false, jsonLd = "", spy = false }) {
   const t = copy[lang];
   const pt = lang === "pt" ? route : alternate;
   const en = lang === "en" ? route : alternate;
@@ -87,9 +87,9 @@ ${unavailable ? '<meta name="robots" content="noindex">' : `<link rel="canonical
 <link rel="icon" href="/icon.png" type="image/png">
 <link rel="preload" href="/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="${assets.stylesheet}">
 <script>${earlyScript}</script>
-<script src="/theme.js" defer></script><script src="/site.js" defer></script>${jsonLd}</head><body id="top">
+<script src="${assets.themeScript}" defer></script><script src="${assets.siteScript}" defer></script>${jsonLd}</head><body id="top">
 ${header(lang, alternate, spy)}
 <main id="main" tabindex="-1">${content}</main>
 <footer class="site-footer"><div class="wrap footer-row">

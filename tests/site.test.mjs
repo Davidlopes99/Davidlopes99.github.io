@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import test from "node:test";
 import axe from "axe-core";
 import { chromium } from "playwright";
@@ -150,11 +151,29 @@ test("redesign contracts: hierarchy, uncropped media, case structure, motion and
   t.after(() => browser.close());
   const page = await browser.newPage({ colorScheme: "light", viewport: { width: 1440, height: 900 } });
   await allowLocalModelerLayout(page);
+  // Simulate a browser that still has old responses for the unversioned assets.
+  await page.route(/\/(?:style\.css|theme\.js|site\.js)$/, route => route.fulfill({
+    contentType: route.request().resourceType() === "stylesheet" ? "text/css" : "text/javascript",
+    body: ""
+  }));
   const primary = projects.filter((project) => project.tier === "primary").map(({ id }) => id);
   const secondary = projects.filter((project) => project.tier === "secondary").map(({ id }) => id);
 
   for (const route of ["/", "/en/"]) {
     await page.goto(origin + route);
+    const stylesheet = await page.locator('link[rel="stylesheet"]').getAttribute("href");
+    const scripts = await page.locator("head script[src]").evaluateAll(items => items.map(item => item.getAttribute("src")));
+    assert.match(stylesheet, /^\/style\.[a-f0-9]{12}\.css$/);
+    assert.match(scripts[0], /^\/theme\.[a-f0-9]{12}\.js$/);
+    assert.match(scripts[1], /^\/site\.[a-f0-9]{12}\.js$/);
+    for (const asset of [stylesheet, ...scripts]) {
+      const response = await page.request.get(origin + asset);
+      assert.equal(response.status(), 200, asset);
+      const fingerprint = createHash("sha256").update(await response.body()).digest("hex").slice(0, 12);
+      assert.ok(asset.includes("." + fingerprint + "."), asset + " matches its content");
+    }
+    assert.equal(await page.locator(".quick-item").first().evaluate(item => getComputedStyle(item).display), "grid");
+    assert.equal(await page.locator(".skill-grid").evaluate(grid => getComputedStyle(grid).display), "grid");
     assert.deepEqual(await page.locator("#work .project-card").evaluateAll((cards) => cards.map((card) => card.id)), primary, "main projects and order");
     assert.deepEqual(await page.locator("#more .project-card").evaluateAll((cards) => cards.map((card) => card.id)), secondary, "additional projects and order");
     assert.ok(await page.evaluate(() => document.querySelector("#work .project-card").getBoundingClientRect().top < innerHeight), "first project card is visible without scrolling at 1440x900");
