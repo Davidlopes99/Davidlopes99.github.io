@@ -41,11 +41,6 @@ const tagList = (project) => `<ul class="tags">${project.tags.map((tag) => `<li>
 
 // Split prose into sentences without breaking on "Prof." (used for scannable lists).
 const sentences = (text) => text.replace(/Prof\./g, "Prof§").split(/(?<=[.!?])\s+(?=[A-ZÀ-Ý0-9])/).map((s) => s.replace(/Prof§/g, "Prof."));
-const aiSentence = /assistência de IA|assistida por IA|AI assistance|AI-assisted/i;
-const splitCredit = (text) => {
-  const all = sentences(text);
-  return { own: all.filter((s) => !aiSentence.test(s)), ai: all.filter((s) => aiSentence.test(s)) };
-};
 const list = (items, classes = "points") => `<ul class="${classes}">${items.map((item) => `<li>${escape(item)}</li>`).join("")}</ul>`;
 const captures = (project) => project.captures ?? (project.image ? [{
   image: project.image, size: project.imageSize ?? [1050, 650],
@@ -199,7 +194,6 @@ export function caseStudy(project, lang) {
   const name = titleFor(project, lang);
   const shots = captures(project);
   const native = data.nativeDemo && project.demo;
-  const credit = splitCredit(data.credit);
   const extraShots = native ? shots : shots.slice(1);
   const index = ordered.indexOf(project);
   const neighbours = index < 0 ? [] : [["prev", ordered[(index + ordered.length - 1) % ordered.length], t.prev, "left"], ["next", ordered[(index + 1) % ordered.length], t.next, "right"]];
@@ -261,7 +255,7 @@ ${media}${video}${gallery}
 <ol class="flow" aria-label="${t.flow}">${data.flow.map((label) => `<li>${escape(label)}</li>`).join("")}</ol>${backend}</section>
 <section class="case-section reveal" id="decisions" aria-labelledby="decisions-title"><h2 id="decisions-title">${t.sections.decisions}</h2>${list(sentences(data.decision))}</section>
 <section class="case-section reveal" id="contributions" aria-labelledby="contributions-title"><h2 id="contributions-title">${t.sections.contributions}</h2>
-<div class="credit credit--own"><h3>${t.own}</h3>${list(credit.own, "points points--plain")}</div>${credit.ai.length ? `<details class="credit credit--ai"><summary>${t.ai}</summary>${list([...credit.ai, ...(data.aiVerification ? [data.aiVerification] : [])], "points points--plain")}</details>` : ""}</section>
+<div class="credit credit--own"><h3>${t.own}</h3>${list(sentences(data.credit), "points points--plain")}</div>${data.aiSupport ? `<details class="credit credit--ai"><summary>${t.ai}</summary>${list([data.aiSupport, data.aiVerification].filter(Boolean), "points points--plain")}</details>` : ""}</section>
 <section class="case-section reveal" id="results" aria-labelledby="results-title"><h2 id="results-title">${t.sections.results}</h2>${list(sentences(data.result))}${project.evidence ? `<p class="evidence">${link(project.evidence[lang], project.evidence.url, "", "", "ext")}</p>` : ""}
 ${data.nextStep ? `<div class="case-next"><h3>${t.nextSteps}</h3><p>${escape(data.nextStep)}</p></div>` : ""}</section>
 </div></div>

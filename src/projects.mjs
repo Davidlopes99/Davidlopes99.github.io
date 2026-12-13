@@ -26,7 +26,8 @@ export const projects = [
       problem: "Um registro cronológico informa que o jogador coletou uma moeda. A proveniência conecta o evento ao objeto, ao sinal e ao método envolvidos. Isso ajuda a investigar o resultado de uma sessão e a conferir a cobertura da instrumentação.",
       flow: ["Cena Godot", "Coleta configurável", "Grafo tipado", "JSON e inspeção"],
       decision: "No Coin Rush, o AutoCollector observa sinais de jogabilidade e propriedades selecionadas. O Manager no próprio Godot organiza o grafo, permite navegar pela linha do tempo e exporta o JSON da sessão. O Inspector e a instrumentação de scripts ficam no editor desktop.",
-      credit: "Na iniciação científica da UFF, iniciei a implementação para Godot com o Prof. Troy Costa Kohwalter. Minha integração incorporada inclui o núcleo em GDScript, o addon de editor e o projeto de exemplo. O framework PinG tem autoria coletiva. A integração posterior do Coin Rush com o Manager no navegador e os testes da vitrine receberam assistência de IA.",
+      credit: "Na iniciação científica da UFF, iniciei a implementação para Godot com o Prof. Troy Costa Kohwalter. Desenvolvi o núcleo em GDScript, o addon de editor e a integração do exemplo, incorporados pelo meu pull request. O PinG é um projeto de pesquisa coletivo.",
+      aiSupport: "Usei apoio de IA para integrar o Coin Rush ao Manager na versão Web e automatizar testes da vitrine.",
       aiVerification: "A integração Web foi verificada por partidas reais no teclado e por toque, com exportação e conferência do grafo gerado.",
       nextStep: "Mediria o custo da coleta em sessões mais longas e criaria um teste de regressão para instrumentação de sinais e mudanças de estado.",
       result: "A demonstração usa seus próprios eventos de jogo. Testei a coleta por teclado e toque e conferi o JSON baixado, incluindo a ligação entre a coleta da moeda e o jogador. O navegador precisa de WebGL 2 e WebAssembly."
@@ -39,7 +40,8 @@ export const projects = [
       problem: "A chronological log can show that a player collected a coin. Provenance links the event to its object, signal, and method, helping researchers investigate the session and inspect what their instrumentation covers.",
       flow: ["Godot scene", "Configured capture", "Typed graph", "JSON and inspection"],
       decision: "In Coin Rush, AutoCollector observes selected gameplay signals and properties. The Manager runs inside Godot, lays out the graph, provides a timeline, and exports session data as JSON. The Inspector and source instrumentation tools run in the desktop editor.",
-      credit: "I co-initiated the Godot implementation with Prof. Troy Costa Kohwalter during undergraduate research at UFF. My merged integration includes the GDScript core, editor addon, and sample project. PinG itself is a team research framework. The later browser integration of Coin Rush with the Manager and the showcase tests received AI assistance.",
+      credit: "I started the Godot implementation with Prof. Troy Costa Kohwalter during my undergraduate research at UFF. I developed the GDScript core, the editor addon, and the sample integration that were merged through my pull request. PinG is a collaborative research project.",
+      aiSupport: "I used AI support to integrate Coin Rush with the Manager on the Web and automate showcase tests.",
       aiVerification: "The Web integration was verified through actual keyboard and touch play sessions, with the resulting graph exported and checked.",
       nextStep: "I would measure capture overhead in longer sessions and add a regression test for signal and state instrumentation.",
       result: "The demo captures your own gameplay events. I tested keyboard and touch input and verified the JSON download, including the relationship between a coin collection and the player. The browser needs WebGL 2 and WebAssembly."
@@ -70,7 +72,8 @@ export const projects = [
       flow: ["React", "Nginx e Spring Boot", "TMDB e seu CDN", "TiDB Cloud"],
       decision: "O Nginx entrega o React e encaminha /api na mesma origem HTTPS, simplificando cookies e evitando CORS entre interface e API. Sessões no servidor permitem invalidar o login no logout sem manter um JWT no navegador. O login renova o identificador de sessão. O navegador envia o token CSRF em um cabeçalho nas operações de escrita e o Spring valida o token da sessão. A configuração pública usa cookie Secure, HttpOnly e SameSite=Lax. O Docker Compose reúne Nginx, Spring Boot e MySQL 8.4 em ambiente local. A demonstração usa TiDB Cloud e mantém o Swagger restrito ao ambiente de desenvolvimento.",
       dataModel: "Uma conta pode ter vários favoritos e itens de carrinho. As duas tabelas usam uma chave estrangeira para o usuário e uma restrição única com usuario_id, tmdb_id e media_type. Os detalhes dos títulos vêm da TMDB.",
-      credit: "Sou o responsável pela manutenção do MediaVault. Implementei o carrinho no frontend e no backend e contribuí com favoritos, navegação e administração. A recuperação da interface, segurança, testes e perfil de hospedagem receberam assistência de IA. Eu configurei e fiz a implantação inicial.",
+      credit: "Mantenho o MediaVault e implementei o fluxo de carrinho de ponta a ponta, da interface React à API Spring Boot. Também contribuí com favoritos, navegação e administração. Defini a recuperação da interface original como prioridade, configurei os serviços e fiz a implantação inicial.",
+      aiSupport: "Usei apoio de IA na recuperação técnica da interface, nos ajustes de segurança, nos testes e na configuração de hospedagem.",
       aiVerification: "A recuperação preservou a interface original. A CI e a homologação verificaram o login, a proteção CSRF e a persistência após reiniciar o backend e o banco.",
       result: "A suíte Java 21 da recuperação da interface passou com cinco testes, cobrindo o contexto da aplicação e o serviço de catálogo. Verificações de integração separadas cobriram login, CSRF, logout, isolamento de contas e persistência após reiniciar os serviços. A demonstração serve o catálogo real da TMDB e a disponibilidade por provedor via JustWatch. O carrinho simula compras sem pagamentos.",
       nextStep: "Adicionaria métricas de latência por rota e por dependência para separar a inicialização a frio do tempo de resposta da TMDB e do banco.",
@@ -86,7 +89,8 @@ export const projects = [
       flow: ["React", "Nginx and Spring Boot", "TMDB and its CDN", "TiDB Cloud"],
       decision: "Nginx serves React and proxies /api on one HTTPS origin, simplifying cookies and eliminating the need for CORS between the interface and API. Server-side sessions let logout invalidate the login without keeping a JWT in the browser. Login rotates the session ID. The browser sends a CSRF token in a header on write requests, and Spring checks it against the session token. The public deployment uses a Secure, HttpOnly, SameSite=Lax cookie. Docker Compose runs Nginx, Spring Boot, and MySQL 8.4 locally. The demo uses TiDB Cloud and restricts Swagger to development.",
       dataModel: "An account can have many favorites and cart items. Both tables have a foreign key to the user and a unique constraint on usuario_id, tmdb_id, and media_type. Title details come from TMDB.",
-      credit: "I maintain MediaVault. I implemented the cart across the frontend and backend and contributed to favorites, navigation, and administration. Interface recovery, security hardening, tests, and the hosting profile received AI assistance. I configured and performed the initial deployment.",
+      credit: "I maintain MediaVault and implemented the cart end to end, from the React interface to the Spring Boot API. I also contributed to favorites, navigation, and administration. I prioritized restoring the original interface, configured the services, and performed the initial deployment.",
+      aiSupport: "I used AI support during interface recovery, security hardening, testing, and hosting configuration.",
       aiVerification: "The recovery preserved the original interface. CI and deployment checks covered login, CSRF protection, and persistence after restarting the backend and database.",
       result: "The Java 21 suite for the restored interface passed five tests covering the application context and catalog service. Separate integration checks covered login, CSRF, logout, account isolation, and persistence after a restart. TMDB supplies the live catalog and JustWatch supplies provider availability. The cart simulates checkout without payments.",
       nextStep: "I would add per-route and dependency latency metrics to distinguish cold starts from TMDB and database delays.",
@@ -104,7 +108,8 @@ export const projects = [
       problem: "A proposta original da disciplina era navegar por um catálogo de títulos. A versão atual completa a experiência com pesquisa, filtros e rotas de detalhes, usando um acervo fictício.",
       flow: ["Catálogo local", "Rotas pré-renderizadas", "Filtros React", "Lista no navegador"],
       decision: "O Next.js exporta páginas estáticas e o React mantém a interação no cliente. A lista usa localStorage e sincroniza mudanças entre abas. O catálogo trabalha com dados e imagens versionados.",
-      credit: "Participei das versões acadêmicas em HTML, CSS e Bootstrap. O catálogo Sessão Aberta, a exportação em Next.js, a lista e a suíte de testes foram implementados na modernização assistida por IA.",
+      credit: "Participei das versões acadêmicas do catálogo em HTML, CSS e Bootstrap.",
+      aiSupport: "Sessão Aberta é uma modernização feita com apoio de IA, incluindo a versão em Next.js, a lista pessoal e os testes.",
       result: "O roteiro Playwright verificou pesquisa, filtros, detalhes e persistência da lista. A auditoria axe cobriu três telas. A lista é local ao navegador e o catálogo trabalha com títulos fictícios.",
       nextStep: "Adicionaria importação e exportação da lista pessoal para permitir a transferência entre navegadores."
     },
@@ -115,7 +120,8 @@ export const projects = [
       problem: "The original coursework explored browsing a catalog. The current version completes that journey with search, filters, and detail routes using a fictional collection.",
       flow: ["Local catalog", "Pre-rendered routes", "React filters", "Browser watchlist"],
       decision: "Next.js exports static pages and React handles client interactions. The watchlist uses localStorage and synchronizes changes across tabs. Catalog data and images are versioned with the application.",
-      credit: "I contributed to the original HTML, CSS, and Bootstrap coursework. The Sessão Aberta catalog, Next.js export, watchlist, and test suite were delivered in an AI-assisted update.",
+      credit: "I contributed to the original HTML, CSS, and Bootstrap catalog coursework.",
+      aiSupport: "Sessão Aberta is an AI-assisted update that includes the Next.js version, the watchlist, and automated tests.",
       result: "Playwright covered search, filters, details, and watchlist persistence. Axe checks covered three screens. The watchlist is local to the browser, and the catalog uses fictional titles.",
       nextStep: "I would add watchlist import and export so users can transfer their lists between browsers."
     }
@@ -135,7 +141,8 @@ export const projects = [
       problem: "Visualizar como um contorno se transforma em uma malha torna mais fácil inspecionar a topologia e verificar a geometria exportada.",
       flow: ["Contorno", "Topologia half-edge", "Amostragem da face", "OpenGL e JSON"],
       decision: "O controlador half-edge insere segmentos e conecta as metades orientadas às faces. O teste de paridade por raios decide quais posições da grade pertencem ao polígono. Os pontos internos e suas ligações são exportados em JSON. A janela PyQt5 desenha a face triangulada e a malha com OpenGL.",
-      credit: "Desenvolvi o Modelador como trabalho de Programação Científica na UFF. O histórico preserva a autoria e os créditos. A infraestrutura da demonstração, os testes, as melhorias posteriores nos controles desktop, a adaptação em JavaScript e o pacote Windows receberam assistência de IA.",
+      credit: "Desenvolvi o Modelador como trabalho de Programação Científica na UFF. A aplicação acadêmica em Python, PyQt5 e OpenGL permite desenhar contornos, gerar malhas e exportar a conectividade. O histórico do repositório registra as contribuições.",
+      aiSupport: "Usei apoio de IA para disponibilizar a aplicação original no navegador, ampliar os testes, atualizar controles desktop e preparar a adaptação Web e o pacote Windows.",
       aiVerification: "O visualizador remoto foi testado no navegador com desenho de contorno, exportação JSON e sessões independentes.",
       nextStep: "Compararia a busca original de vizinhos com a abordagem indexada em malhas de diferentes densidades e validaria a conectividade nos dois caminhos.",
       result: "A interface acadêmica exibida aqui foi testada com desenho de um polígono de cinco lados, três densidades de malha e exportação JSON. A adaptação em JavaScript fica disponível para explorar a geometria no navegador. A rotação da adaptação é uma operação de câmera; a malha é planar."
@@ -149,7 +156,8 @@ export const projects = [
       problem: "Seeing how an outline becomes a mesh makes it easier to inspect topology and verify the exported geometry.",
       flow: ["Outline", "Half-edge topology", "Face sampling", "OpenGL and JSON"],
       decision: "The half-edge controller inserts segments and connects directed half-edges to faces. An odd-even ray test decides which grid positions fall inside the polygon. Interior points and their connections are exported as JSON. The PyQt5 window uses OpenGL to draw the triangulated face and its mesh.",
-      credit: "I developed the modeler as a Scientific Programming project at UFF. The repository retains its authorship and credits. Demo infrastructure, tests, later desktop control changes, the JavaScript adaptation, and Windows packaging received AI assistance.",
+      credit: "I developed the modeler for Scientific Programming coursework at UFF. The original Python, PyQt5, and OpenGL application supports drawing contours, generating meshes, and exporting connectivity. The repository history records the contributions.",
+      aiSupport: "I used AI support to make the original app accessible in the browser, expand testing, update desktop controls, and prepare the Web adaptation and Windows package.",
       aiVerification: "The remote viewer was tested in a browser with boundary drawing, JSON export, and isolated sessions.",
       nextStep: "I would compare the original neighbor search with indexed lookup across mesh densities and verify connectivity in both paths.",
       result: "The academic interface shown here was tested by drawing a five-sided polygon, generating three mesh densities, and exporting JSON. The JavaScript adaptation remains available for exploring the geometry in a browser. Its camera can rotate the view of a planar mesh."
@@ -166,7 +174,8 @@ export const projects = [
       problem: "Uma revisão de serviços precisa registrar o escopo, os resultados de conexão e a diferença entre uma resposta observada e um resultado inconclusivo.",
       flow: ["CLI Python", "Observações TCP", "Relatório TXT", "Visualizador passivo"],
       decision: "A CLI grava um TXT com os resultados do teste. O visualizador valida o arquivo no navegador e oferece filtros e download de JSON. Os exemplos da página são fictícios e estão identificados.",
-      credit: "Implementei a primeira CLI e ampliei sua configuração. Lucas Levy refatorou a coleta e a formatação. O visualizador, os testes e os ajustes de validação foram feitos com assistência de IA.",
+      credit: "Implementei a primeira CLI em Python e ampliei suas opções de configuração. Lucas Levy refatorou a coleta e a formatação dos relatórios.",
+      aiSupport: "Usei apoio de IA no visualizador Web, nos testes e na validação dos arquivos importados.",
       nextStep: "Versionaria o formato dos relatórios para manter a compatibilidade entre a CLI e o visualizador conforme os campos evoluírem.",
       result: "Um relatório real de uma conexão em loopback foi importado na versão pública. As classificações usam números de porta como heurística. O visualizador processa arquivos de até 1 MiB e não faz sondagens."
     },
@@ -178,7 +187,8 @@ export const projects = [
       problem: "A service review needs to document the scope, connection outcomes, and the difference between an observed response and an inconclusive result.",
       flow: ["Python CLI", "TCP observations", "TXT report", "Passive viewer"],
       decision: "The CLI writes observations to a text report. The viewer validates the file in the browser and offers filtering and JSON export. Its examples are clearly labeled as fictional.",
-      credit: "I implemented the initial CLI and expanded its configuration. Lucas Levy refactored collection and formatting. The viewer, tests, and input safeguards were developed with AI assistance.",
+      credit: "I implemented the first Python CLI and expanded its configuration options. Lucas Levy refactored data collection and report formatting.",
+      aiSupport: "I used AI support for the Web viewer, tests, and validation of imported files.",
       nextStep: "I would version the report format to keep the CLI and viewer compatible as the fields evolve.",
       result: "The published viewer imported a real report from a single loopback connection. Risk labels are port-based heuristics. The viewer processes files up to 1 MiB and performs no probes."
     }
@@ -197,7 +207,8 @@ export const projects = [
       problem: "O laboratório explora o custo de coordenar trabalho entre threads e processos, usando ordenação e contagem de primos como problemas de referência.",
       flow: ["C", "OpenMP e MPI", "Resultados de referência", "Medição por configuração"],
       decision: "A ordenação odd-even mantém pares disjuntos dentro de cada fase. O MPI compara distribuição estática e atribuição dinâmica de lotes. Os envios prontos exigem que a recepção correspondente já esteja registrada.",
-      credit: "Publiquei os exercícios originais de ordenação, MPI/OpenMP e SIMD. As correções de sincronização, as verificações de CI e o benchmark receberam assistência de IA.",
+      credit: "Publiquei os exercícios originais de ordenação, MPI/OpenMP e SIMD. O repositório reúne os experimentos que apresentei no laboratório de programação paralela.",
+      aiSupport: "Usei apoio de IA para revisar a sincronização, automatizar verificações na CI e organizar o benchmark. O CSV preserva as medições de cada execução.",
       result: "A CI verificou 19 modos MPI. A 2.000 elementos, duas threads tiveram speedup de 0,50× sobre uma thread no mesmo algoritmo odd-even. A 10.000, o resultado foi 1,04×. São medianas de sete medições por configuração em uma VM com quatro CPUs lógicas."
     },
     en: {
@@ -209,7 +220,8 @@ export const projects = [
       problem: "The lab explores the cost of coordinating work across threads and processes using sorting and prime counting as reference problems.",
       flow: ["C", "OpenMP and MPI", "Reference results", "Per-configuration timing"],
       decision: "Odd-even sorting uses disjoint pairs in each phase. The MPI exercise compares static distribution with dynamic work allocation. Ready sends require a matching receive to be posted first.",
-      credit: "I published the original sorting, MPI/OpenMP, and SIMD exercises. The synchronization fixes, CI checks, and benchmark received AI assistance.",
+      credit: "I published the original sorting, MPI/OpenMP, and SIMD exercises from my parallel programming lab.",
+      aiSupport: "I used AI support to review synchronization, automate CI checks, and organize the benchmark. The CSV preserves timing from each trial.",
       result: "CI verified 19 MPI modes. At 2,000 elements, two threads reached 0.50× speedup over one thread on the same odd-even algorithm. At 10,000 elements, the result was 1.04×. These are medians of seven trials per configuration on a four-logical-CPU VM."
     }
   },
@@ -224,7 +236,8 @@ export const projects = [
       problem: "Alterações em itens de fatura precisam preservar totais e relações. O trabalho usa o banco de exemplo Chinook para testar regras e consultar metadados de esquema.",
       flow: ["Chinook", "Chaves e consultas", "Triggers e procedures", "Verificação e rollback"],
       decision: "Chaves estrangeiras protegem referências. Restrições garantem unicidade, e triggers atualizam totais e validam transições. A suíte executa em um PostgreSQL descartável e usa rollback.",
-      credit: "Meu trabalho original inclui a configuração inicial, listagem de índices e geração de DDL. Os colegas têm contribuições próprias nas procedures e triggers. A suíte e os ajustes de integridade receberam assistência de IA.",
+      credit: "Fiquei responsável pela configuração inicial, pela consulta aos índices e pela geração de DDL. Os colegas contribuíram com procedures e triggers no trabalho em equipe.",
+      aiSupport: "Usei apoio de IA para ampliar os testes de regressão e revisar regras de integridade.",
       nextStep: "Testaria duas alterações simultâneas na mesma fatura para verificar como os totais se comportam sob concorrência.",
       result: "A CI testou sete transições de fatura, seis cenários de totais, permissões, referências e rollback. As verificações transacionais foram executadas em uma sessão."
     },
@@ -235,7 +248,8 @@ export const projects = [
       problem: "Invoice line changes must preserve totals and relationships. The project uses the Chinook sample database to test business rules and query schema metadata.",
       flow: ["Chinook", "Keys and queries", "Triggers and procedures", "Checks and rollback"],
       decision: "Foreign keys protect references. Constraints enforce uniqueness, and triggers maintain totals and validate state transitions. The checks run in a disposable PostgreSQL instance and roll back their changes.",
-      credit: "My original work includes setup, index listing, and DDL generation. My teammates contributed procedures and triggers. The expanded regression suite and integrity fixes received AI assistance.",
+      credit: "I handled the initial setup, index queries, and DDL generation. My teammates contributed procedures and triggers.",
+      aiSupport: "I used AI support to expand regression coverage and review integrity rules.",
       nextStep: "I would test two concurrent updates to the same invoice to see how totals behave under contention.",
       result: "CI tested seven invoice transitions, six total scenarios, permissions, references, and rollback. The transaction checks ran in a single session."
     }

@@ -207,8 +207,13 @@ test("redesign contracts: hierarchy, uncropped media, case structure, motion and
     await page.goto(origin + route);
     for (const id of ["problem", "architecture", "decisions", "contributions", "results"]) assert.equal(await page.locator("#" + id).count(), 1, route + " #" + id);
     assert.equal(await page.locator("#architecture .flow li").count(), 4, route + " architecture diagram");
-    assert.equal(await page.locator(".credit--own").count(), 1, route + " own contributions");
-    assert.equal(await page.locator(".credit--ai").count(), 1, route + " AI assistance is separate");
+    const credits = page.locator("#contributions");
+    const project = projects.find(({ id }) => route.endsWith("/" + id + "/"));
+    const data = project[route.startsWith("/en/") ? "en" : "pt"];
+    assert.equal(await credits.locator(".credit--own li").allTextContents().then(items => items.join(" ")), data.credit);
+    const support = credits.locator("details.credit--ai");
+    assert.equal(await support.getAttribute("open"), null, route + " support is secondary");
+    assert.equal(await support.locator("li").first().textContent(), data.aiSupport);
     assert.equal(await page.locator(".facts dt").count() >= 2, true);
   }
   await page.goto(origin + "/en/projects/modelador-geometrico/");
