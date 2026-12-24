@@ -44,7 +44,7 @@ test("all localized pages have valid links, metadata and loaded assets", context
     assert.equal(await page.locator("main h1").count(), 1);
     if (route === "/" || route === "/en/") {
       assert.equal(await page.locator(".project-card").count(), featured.length);
-      assert.match(await page.locator(".quick-item .btn").first().getAttribute("href"), /\/mediavault\/#walkthrough$/);
+      assert.match(await page.locator(".quick-item .btn").first().getAttribute("href"), /\/servicedesk\/#walkthrough$/);
       assert.equal(await page.locator('#research a[href="https://github.com/gems-uff/ping/pull/6"]').count(), 1);
       assert.equal(await page.locator('main a[href*="sessao-aberta"]').count(), 0);
       const resume = page.locator(".hero .actions .btn-primary");
@@ -70,7 +70,7 @@ test("all localized pages have valid links, metadata and loaded assets", context
     for (const href of await page.locator("a[href]").evaluateAll((links) => links.map((link) => link.href))) {
       const url = new URL(href);
       if (url.origin === origin && !projects.some(({ demo }) => demo === href)) internal.add(href);
-      else external.add(href);
+      else if (["https:", "http:"].includes(url.protocol)) external.add(href);
     }
   }
   for (const address of internal) {
@@ -82,7 +82,8 @@ test("all localized pages have valid links, metadata and loaded assets", context
   assert.ok(external.size >= 17);
   if (process.env.PORTFOLIO_CHECK_EXTERNAL) {
     const results = await Promise.allSettled([...external].map(async (url) => {
-      const response = await fetch(url, { redirect: "follow", signal: AbortSignal.timeout(30000) });
+      const response = await fetch(url, { redirect: "follow", signal: AbortSignal.timeout(90000) })
+        .catch((error) => { throw new Error(url + " → " + error.message, { cause: error }); });
       await response.body?.cancel();
       const linkedInBlocked = new URL(url).hostname.endsWith(".linkedin.com") && response.status === 999;
       assert.ok(response.ok || linkedInBlocked, url + " -> " + response.status);
@@ -106,7 +107,7 @@ test("keyboard, language, persisted theme, mobile and axe", context, async (t) =
   await allowLocalModelerLayout(page);
   for (const [width, height] of [[320, 800], [390, 844], [768, 900], [1280, 900], [1920, 1080]]) {
     await page.setViewportSize({ width, height });
-    for (const route of ["/", "/en/", "/projetos/pingodot/", "/en/projects/programacao-paralela/", "/projetos/modelador-geometrico/"]) {
+    for (const route of ["/", "/en/", "/projetos/servicedesk/", "/en/projects/servicedesk/", "/projetos/pingodot/", "/en/projects/programacao-paralela/", "/projetos/modelador-geometrico/"]) {
       await page.goto(origin + route);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), route + " at " + width);
     }
@@ -132,7 +133,7 @@ test("keyboard, language, persisted theme, mobile and axe", context, async (t) =
   await page.getByRole("link", { name: "Português" }).click();
   assert.equal(new URL(page.url()).pathname, "/projetos/pingodot/");
   assert.equal(await page.locator("h1").textContent(), "PinGODOT");
-  for (const [route, theme, width] of [["/", "light", 1280], ["/en/", "dark", 390], ["/projetos/pingodot/", "dark", 1280], ["/en/projects/banco-de-dados-ii/", "light", 390]]) {
+  for (const [route, theme, width] of [["/", "light", 1280], ["/en/", "dark", 390], ["/projetos/servicedesk/", "dark", 1280], ["/en/projects/servicedesk/", "light", 768], ["/projetos/pingodot/", "dark", 1280], ["/en/projects/banco-de-dados-ii/", "light", 390]]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto(origin + route);
     await page.locator("#theme").selectOption(theme);
@@ -146,7 +147,8 @@ test("keyboard, language, persisted theme, mobile and axe", context, async (t) =
       ["desktop-escuro.png", 1440, 980, "dark", "/"],
       ["celular-claro.png", 390, 844, "light", "/"],
       ["celular-escuro.png", 390, 844, "dark", "/en/"],
-      ["estudo-pingodot.png", 1440, 980, "dark", "/projetos/pingodot/"]
+      ["servicedesk-desktop.png", 1440, 980, "dark", "/projetos/servicedesk/"],
+      ["servicedesk-tablet-en.png", 768, 1024, "light", "/en/projects/servicedesk/"]
     ]) {
       await page.setViewportSize({ width, height });
       await page.goto(origin + route);
@@ -166,8 +168,8 @@ test("redesign contracts: hierarchy, uncropped media, case structure, motion and
     contentType: route.request().resourceType() === "stylesheet" ? "text/css" : "text/javascript",
     body: ""
   }));
-  const primary = ["mediavault", "pingodot", "banco-de-dados-ii"];
-  const secondary = ["modelador-geometrico", "netaudit", "programacao-paralela"];
+  const primary = ["servicedesk", "mediavault", "pingodot"];
+  const secondary = ["banco-de-dados-ii", "programacao-paralela", "modelador-geometrico", "netaudit"];
 
   for (const route of ["/", "/en/"]) {
     await page.goto(origin + route);
@@ -222,13 +224,24 @@ test("redesign contracts: hierarchy, uncropped media, case structure, motion and
   assert.equal(await page.locator(".alt-demo a").getAttribute("href"), modeler.webAdaptation, "JavaScript adaptation stays as a labelled secondary option");
   assert.match(await page.locator(".alt-demo p").textContent(), /not the original/i);
   await page.goto(origin + "/projetos/pingodot/");
-  assert.equal(await page.locator(".demo-panel a.btn-primary").getAttribute("href"), projects[0].demoPt, "PinGODOT opens the original Coin Rush demo");
+  assert.equal(await page.locator(".demo-panel a.btn-primary").getAttribute("href"), projects.find(({ id }) => id === "pingodot").demoPt, "PinGODOT opens the original Coin Rush demo");
   assert.equal(await page.locator(".gallery img, .poster img").count(), 2, "both real PinGODOT captures");
   await page.goto(origin + "/projetos/mediavault/");
   assert.match(await page.locator(".case-intro .differential").textContent(), /Destaque técnico/);
   assert.equal(await page.locator(".relations li").count(), 2);
   assert.equal(await page.locator(".api-routes dt").count(), 6);
   assert.ok(await page.locator("video source").getAttribute("src"));
+  await page.goto(origin + "/projetos/servicedesk/");
+  const walkthrough = page.locator("#walkthrough video");
+  await walkthrough.evaluate((video) => video.load());
+  await page.waitForFunction(() => document.querySelector("#walkthrough video").readyState >= 1);
+  assert.ok(await walkthrough.evaluate((video) => Number.isFinite(video.duration) && video.duration > 30));
+  await page.goto(origin + "/");
+  const [resumeDownload] = await Promise.all([
+    page.waitForEvent("download"),
+    page.locator(".hero .actions .btn-primary").click()
+  ]);
+  assert.equal(resumeDownload.suggestedFilename(), "Curriculo-David-Lopes.pdf");
   await page.goto(origin + "/en/projects/programacao-paralela/");
   assert.equal(await page.locator(".evidence-table tbody tr").count(), 2);
 

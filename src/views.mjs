@@ -1,4 +1,4 @@
-import { projects, github, institutional, merged, paper } from "./projects.mjs";
+import { projects, github, institutional, merged, paper, researchRecord, pingaPaper } from "./projects.mjs";
 import { copy, site } from "./copy.mjs";
 import { skillGroups } from "./profile.mjs";
 
@@ -16,8 +16,8 @@ const titleFor = (project, lang) => typeof project.name === "string" ? project.n
 const pick = (value, lang) => typeof value === "string" ? value : value[lang];
 const projectById = (id) => projects.find((project) => project.id === id);
 
-const primary = ["mediavault", "pingodot", "banco-de-dados-ii"].map(projectById);
-const secondary = projects.filter((project) => project.featured !== false && !primary.includes(project));
+const primary = ["servicedesk", "mediavault", "pingodot"].map(projectById);
+const secondary = ["banco-de-dados-ii", "programacao-paralela", "modelador-geometrico", "netaudit"].map(projectById);
 const ordered = [...primary, ...secondary];
 const sectionIds = ["work", "research", "about", "contact"];
 
@@ -182,8 +182,8 @@ export function landing(lang) {
 <div class="project-grid project-grid--compact">${secondary.map((project) => projectCard(project, lang, "compact")).join("")}</div></section>
 <section class="wrap section rule" id="research" aria-labelledby="research-title"><div class="split">
 <div class="reveal"><p class="kicker">${t.researchKicker}</p><h2 id="research-title">${t.research}</h2><p class="section-lead">${t.university}</p></div>
-<div class="reveal"><p>${t.researchText}</p>
-<ul class="text-links"><li>${link(t.institution, institutional, "", "", "ext")}</li><li>${link(t.merged, merged, "", "", "ext")}</li><li>${link(t.paper, paper, "", "", "ext")}</li></ul></div></div></section>
+<div class="reveal"><p>${t.researchText}</p><p>${t.researchPublication}</p>
+<ul class="text-links"><li>${link(t.merged, merged, "", "", "ext")}</li><li>${link(t.pingaPaper, pingaPaper, "", "", "ext")}</li><li>${link(t.researchRecord, researchRecord, "", "", "ext")}</li><li>${link(t.institution, institutional, "", "", "ext")}</li><li>${link(t.paper, paper, "", "", "ext")}</li></ul></div></div></section>
 <section class="wrap section rule" id="about" aria-labelledby="about-title"><div class="split">
 <div class="reveal"><p class="kicker">${t.aboutKicker}</p><h2 id="about-title">${t.about}</h2><p class="section-lead">${t.aboutText}</p></div>
 <dl class="profile reveal">${t.profile.map(([label, value]) => `<div><dt>${escape(label)}</dt><dd>${escape(value)}</dd></div>`).join("")}</dl></div>
@@ -206,7 +206,7 @@ export function caseStudy(project, lang) {
   const neighbours = index < 0 ? [] : [["prev", ordered[(index + ordered.length - 1) % ordered.length], t.prev, "left"], ["next", ordered[(index + 1) % ordered.length], t.next, "right"]];
 
   const toc = [
-    project.demo && ["demo", t.sections.demo], extraShots.length && ["captures", t.sections.captures],
+    project.demo && ["demo", t.sections.demo], project.video && ["walkthrough", t.demoVideo], extraShots.length && ["captures", t.sections.captures],
     ["problem", t.sections.problem], ["architecture", t.sections.architecture], ["decisions", t.sections.decisions],
     ["contributions", t.sections.contributions], ["results", t.sections.results]
   ].filter(Boolean);
@@ -216,6 +216,7 @@ export function caseStudy(project, lang) {
     [t.facts.stack, `<span class="mono">${project.tags.map(escape).join(" · ")}</span>`],
     project.demo && [t.facts.demo, link(t.demo, demoUrl(project, lang), "", "", "ext")],
     project.repo && [t.facts.code, link(t.source, project.repo, "", "", "ext")],
+    project.release && ["Release", link("v0.1.0", project.release, "", "", "ext")],
     project.webAdaptation && [t.facts.alt, link(t.adaptation, project.webAdaptation, "", "", "ext")]
   ].filter(Boolean);
 
@@ -245,8 +246,9 @@ ${project.webAdaptation ? `<div class="alt-demo"><p>${t.adaptNote}</p>${link(t.a
 <p>${escape(data.dataModel)}</p>
 <h3>${t.apiRoutes}</h3><dl class="api-routes">${project.backend.routes.map(([route, description]) => `<div><dt><code>${escape(route)}</code></dt><dd>${escape(description[lang])}</dd></div>`).join("")}</dl>
 </div>` : "";
+  const references = project.references ? `<div class="case-evidence"><h3>${t.references}</h3><ul class="points points--plain">${project.references.map(([url, pt, en]) => `<li>${link(lang === "pt" ? pt : en, url, "", "", "ext")}</li>`).join("")}</ul></div>` : "";
   const video = project.video ? `<section class="case-block" id="walkthrough" aria-labelledby="walkthrough-title"><h2 class="block-title" id="walkthrough-title">${t.demoVideo}</h2>
-<video class="case-video" controls playsinline preload="none" poster="/images/mediavault.webp" aria-describedby="walkthrough-description"><source src="${escape(project.video)}" type="video/webm">${link(t.demoVideo, project.video)}</video>
+<video class="case-video" controls playsinline preload="none" poster="/images/${escape(project.image)}" aria-describedby="walkthrough-description"><source src="${escape(project.video)}" type="video/webm">${link(t.demoVideo, project.video)}</video>
 <p id="walkthrough-description" class="hint">${escape(data.videoDescription)}</p></section>` : "";
 
   return `<article class="wrap case"><header class="case-hero"><div class="case-intro">${link(t.back, home(lang) + "#work", "back", "", "left")}
@@ -260,7 +262,7 @@ ${media}${video}${gallery}
 <section class="case-section reveal" id="problem" aria-labelledby="problem-title"><h2 id="problem-title">${t.sections.problem}</h2><p>${escape(data.problem)}</p></section>
 <section class="case-section reveal" id="architecture" aria-labelledby="architecture-title"><h2 id="architecture-title">${t.sections.architecture}</h2>
 <ol class="flow" aria-label="${t.flow}">${data.flow.map((label) => `<li>${escape(label)}</li>`).join("")}</ol>${backend}</section>
-<section class="case-section reveal" id="decisions" aria-labelledby="decisions-title"><h2 id="decisions-title">${t.sections.decisions}</h2>${list(sentences(data.decision))}</section>
+<section class="case-section reveal" id="decisions" aria-labelledby="decisions-title"><h2 id="decisions-title">${t.sections.decisions}</h2>${list(sentences(data.decision))}${references}</section>
 <section class="case-section reveal" id="contributions" aria-labelledby="contributions-title"><h2 id="contributions-title">${t.sections.contributions}</h2>
 <div class="credit credit--own"><h3>${t.own}</h3>${list(sentences(data.credit), "points points--plain")}</div>${data.aiSupport ? `<details class="credit credit--ai"><summary>${t.ai}</summary>${list([data.aiSupport, data.aiVerification].filter(Boolean), "points points--plain")}</details>` : ""}</section>
 <section class="case-section reveal" id="results" aria-labelledby="results-title"><h2 id="results-title">${t.sections.results}</h2>${list(sentences(data.result))}${project.evidence ? `<p class="evidence">${link(project.evidence[lang], project.evidence.url, "", "", "ext")}</p>` : ""}

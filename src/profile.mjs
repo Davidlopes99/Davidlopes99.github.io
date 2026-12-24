@@ -6,22 +6,22 @@ export const skillGroups = [
   {
     id: "backend", name: { pt: "Backend", en: "Backend" },
     tech: ["Java", "Spring Boot", "Python", { pt: "APIs REST", en: "REST APIs" }],
-    proof: ["mediavault", "netaudit", "modelador-geometrico"]
+    proof: ["servicedesk", "mediavault"]
   },
   {
     id: "frontend", name: { pt: "Frontend", en: "Frontend" },
     tech: ["React", "JavaScript", "TypeScript", "HTML", "CSS"],
-    proof: ["mediavault", "netaudit"]
+    proof: ["servicedesk", "mediavault", "netaudit"]
   },
   {
     id: "database", name: { pt: "Banco de dados", en: "Databases" },
     tech: ["MySQL", "PostgreSQL", "TiDB", "SQL"],
-    proof: ["mediavault", "banco-de-dados-ii"]
+    proof: ["servicedesk", "mediavault", "banco-de-dados-ii"]
   },
   {
     id: "infra", name: { pt: "Infraestrutura", en: "Infrastructure" },
     tech: ["Docker", "Git", "GitHub Actions", "CI/CD"],
-    proof: ["mediavault", "programacao-paralela", "banco-de-dados-ii"]
+    proof: ["servicedesk", "mediavault", "programacao-paralela"]
   },
   {
     id: "systems", name: { pt: "Sistemas", en: "Systems" },

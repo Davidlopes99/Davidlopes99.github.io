@@ -1,11 +1,16 @@
+import { serviceDesk } from "./servicedesk.mjs";
+
 const git = "https://github.com/Davidlopes99/";
 const pages = "https://davidlopes99.github.io/";
 export const github = "https://github.com/Davidlopes99";
 export const institutional = "https://gems-uff.github.io/ping/";
 export const merged = "https://github.com/gems-uff/ping/pull/6";
 export const paper = "https://profs.ic.uff.br/~troy/papers/2012_SBGames_PinG.pdf";
+export const researchRecord = "https://profs.ic.uff.br/~troy/people/projects.html";
+export const pingaPaper = "https://sol.sbc.org.br/index.php/sbgames/article/view/45409";
 
 export const projects = [
+  serviceDesk,
   {
     id: "pingodot", name: "PinGODOT", repo: git + "PinGODOT-Showcase", demo: pages + "PinGODOT-Showcase/coin-rush/", demoPt: pages + "PinGODOT-Showcase/coin-rush/?lang=pt",
     image: "coin-rush-game.webp", imageSize: [1086, 724], thumb: "coin-rush-game-sm.webp", tags: ["Godot 4", "GDScript", "WebAssembly"],
@@ -18,6 +23,7 @@ export const projects = [
         en: { alt: "Native provenance graph from a Coin Rush session in PinGODOT Manager", caption: "Native provenance graph from a Coin Rush session in PinGODOT Manager." } }
     ],
     evidence: { url: merged, pt: "Contribuição incorporada pela UFF", en: "Merged UFF contribution" },
+    references: [[pingaPaper, "Artigo sobre PinGA e PinGODOT · SBGames 2026", "Paper on PinGA and PinGODOT · SBGames 2026"]],
     pt: {
       category: "Pesquisa aplicada · UFF",
       differential: "O Manager roda dentro do próprio Godot, no navegador: organiza o grafo, navega pela linha do tempo e exporta o JSON da sessão.", alt: "Partida de Coin Rush com a nave, as moedas e os obstáculos na arena",
