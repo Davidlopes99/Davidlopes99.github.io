@@ -6,6 +6,10 @@ export const site = {
   linkedin: "https://www.linkedin.com/in/david-lopes-de-santana-vazquez-669a5b2ab/",
   email: "david.lopes44@gmail.com",
   resume: "/curriculo/Curriculo-David-Lopes.pdf",
+  resumeByLang: {
+    pt: "/curriculo/Curriculo-David-Lopes.pdf",
+    en: "/curriculo/Resume-David-Lopes-EN.pdf"
+  },
   portrait: "/images/david-lopes.jpg",
   languages: ["pt", "en"]
 };
@@ -74,7 +78,7 @@ export const copy = {
     eyebrow: "Computer Science · UFF",
     focus: ["Java", "Spring Boot", "PostgreSQL"], focusLabel: "Featured technologies",
     availability: "Open to junior roles",
-    resume: "Download résumé (PDF, Portuguese)",
+    resume: "Download résumé (PDF)",
     intro: "I graduated in Computer Science from UFF. I work with REST APIs in Java and Spring Boot and relational data modeling in PostgreSQL.",
     introMore: "ServiceDesk explores a support workflow with transactions and integration tests. MediaVault demonstrates Java and React, and PinGODOT showcases my research contribution at UFF.",
     explore: "View projects",

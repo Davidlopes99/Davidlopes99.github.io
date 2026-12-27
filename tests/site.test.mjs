@@ -48,7 +48,8 @@ test("all localized pages have valid links, metadata and loaded assets", context
       assert.equal(await page.locator('#research a[href="https://github.com/gems-uff/ping/pull/6"]').count(), 1);
       assert.equal(await page.locator('main a[href*="sessao-aberta"]').count(), 0);
       const resume = page.locator(".hero .actions .btn-primary");
-      assert.equal(await resume.getAttribute("href"), site.resume);
+      assert.equal(await resume.getAttribute("href"), site.resumeByLang[route === "/en/" ? "en" : "pt"]);
+      assert.equal(await resume.getAttribute("hreflang"), lang);
       assert.equal(await resume.getAttribute("download"), "");
       assert.equal(await page.locator("#contact a[href^='mailto:']").getAttribute("href"), "mailto:" + site.email);
       const person = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
@@ -242,6 +243,12 @@ test("redesign contracts: hierarchy, uncropped media, case structure, motion and
     page.locator(".hero .actions .btn-primary").click()
   ]);
   assert.equal(resumeDownload.suggestedFilename(), "Curriculo-David-Lopes.pdf");
+  await page.goto(origin + "/en/");
+  const [resumeDownloadEn] = await Promise.all([
+    page.waitForEvent("download"),
+    page.locator(".hero .actions .btn-primary").click()
+  ]);
+  assert.equal(resumeDownloadEn.suggestedFilename(), "Resume-David-Lopes-EN.pdf");
   await page.goto(origin + "/en/projects/programacao-paralela/");
   assert.equal(await page.locator(".evidence-table tbody tr").count(), 2);
 

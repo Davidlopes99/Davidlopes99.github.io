@@ -173,7 +173,7 @@ export function landing(lang) {
 <p class="availability">${t.availability} · Rio de Janeiro</p>
 <ul class="focus" aria-label="${t.focusLabel}">${t.focus.map((item) => `<li>${escape(item)}</li>`).join("")}</ul>
 <p class="lead">${t.intro}</p><p class="lead lead-more">${t.introMore}</p>
-<div class="actions">${link(t.resume, site.resume, "btn btn-primary btn-lg", 'download hreflang="pt-BR"', "down")}${link(t.explore, "#work", "btn btn-secondary btn-lg")}${link("GitHub", github, "btn btn-secondary btn-lg", "", "ext")}</div></div>
+<div class="actions">${link(t.resume, site.resumeByLang[lang], "btn btn-primary btn-lg", `download hreflang="${t.html}"`, "down")}${link(t.explore, "#work", "btn btn-secondary btn-lg")}${link("GitHub", github, "btn btn-secondary btn-lg", "", "ext")}</div></div>
 <aside class="quick" aria-labelledby="quick-title"><div class="quick-head"><h2 id="quick-title">${t.quick}</h2><p>${t.quickHint}</p></div>
 <ol class="quick-list">${primary.map((project) => quickItem(project, lang)).join("")}</ol></aside></section></div>
 <section class="wrap section section--first" id="work" aria-labelledby="work-title">${sectionHead("work", t.workKicker, t.work, t.workLead)}
