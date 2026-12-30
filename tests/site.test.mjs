@@ -208,9 +208,12 @@ test("redesign contracts: hierarchy, uncropped media, case structure, motion and
     // Real screenshots must never be cropped.
     const fits = await page.locator(".project-visual img, .quick-thumb img").evaluateAll((images) => images.map((image) => getComputedStyle(image).objectFit));
     assert.ok(fits.length >= 6 && fits.every((fit) => fit === "contain"), "screenshots use object-fit: contain");
+    assert.equal(await page.locator("#about .section-lead").count(), 0, "no redundant subtitle beside Proven technical skills");
     assert.equal(await page.locator("#skills .skill-card").count(), 4, "four resume-aligned skill categories");
     assert.deepEqual(await page.locator("#skills .skill-card").evaluateAll((cards) => cards.map((card) => card.dataset.skillGroup)), ["backend", "database", "frontend", "testing-infra"], "exact four requested skill categories");
     assert.equal(await page.locator('[data-skill-group="frontend"] a[href*="pingodot"]').count(), 0, "PinGODOT is never listed as Frontend proof");
+    assert.equal(await page.locator('[data-skill-group="frontend"] a[href*="netaudit"]').count(), 0, "NetAudit is not listed as React/TypeScript Frontend proof");
+    assert.equal(await page.locator("#skills .skill-card .proof .proof-scope").count(), await page.locator("#skills .skill-card .proof li").count(), "every proof item states exact demonstrated technologies");
     assert.ok(await page.locator("#skills .skill-card .proof a").count() >= 10, "skills link to evidence projects");
     assert.equal(await page.locator('.skill-card a[href*="sessao-aberta"]').count(), 0);
     // Home visual & content contracts from Stage 6 revision
@@ -289,8 +292,8 @@ test("redesign contracts: hierarchy, uncropped media, case structure, motion and
   await page.goto(origin + "/");
   assert.equal(await page.locator(".reveal.is-pending").count(), 0, "no pending reveals with reduced motion");
 
-  // Active section follows scrolling across desktop & mobile, including #more -> #work (Projects, NOT Research).
-  for (const vp of [{ width: 1280, height: 900 }, { width: 390, height: 844 }]) {
+  // Active section follows scrolling across desktop (900 & 1080 height) & mobile, including #more -> #work and clean #about vs #contact.
+  for (const vp of [{ width: 1280, height: 900 }, { width: 1440, height: 1080 }, { width: 390, height: 844 }]) {
     await page.setViewportSize(vp);
     await page.goto(origin + "/");
     for (const [sectionId, expectedHash] of [["work", "#work"], ["research", "#research"], ["more", "#work"], ["about", "#about"]]) {

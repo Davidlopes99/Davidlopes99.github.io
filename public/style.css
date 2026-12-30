@@ -228,8 +228,11 @@ main:focus{outline:none}
 .skill-card{display:flex;flex-direction:column;gap:var(--s3);padding:var(--s5);background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-m)}
 .skill-card h3{font-size:var(--text-l);letter-spacing:-.015em}
 .proof-label{color:var(--muted);margin-top:auto;padding-top:var(--s3);border-top:1px solid var(--line)}
-.proof{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s4);font-size:var(--text-s);font-weight:600}
-.proof a{color:var(--accent);display:inline-block;padding:.3rem 0}
+.proof{display:grid;gap:var(--s2);font-size:var(--text-s)}
+.proof li{display:flex;flex-wrap:wrap;align-items:baseline;gap:.15rem .5rem}
+.proof a{color:var(--accent);display:inline-block;padding:.15rem 0;font-weight:600}
+.proof-scope{color:var(--muted);font-size:var(--text-xs)}
+.proof-scope::before{content:"· ";color:var(--line)}
 
 .contact-wrap{padding-block:var(--s6) var(--s8)}
 .contact-card{display:flex;align-items:center;justify-content:space-between;gap:var(--s6);padding:clamp(1.5rem,4vw,3.5rem);background:var(--navy);color:var(--navy-ink);border:1px solid var(--line);border-radius:var(--radius-l)}

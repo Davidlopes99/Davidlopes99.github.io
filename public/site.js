@@ -33,12 +33,11 @@
       }
     };
 
-    const readingLine = () => {
-      const stickyBottom = header && getComputedStyle(header).position === "sticky"
-        ? Math.max(0, header.getBoundingClientRect().bottom)
-        : 0;
-      return stickyBottom + Math.min(innerHeight * 0.28, 190);
-    };
+    const stickyBottom = () => header && getComputedStyle(header).position === "sticky"
+      ? Math.max(0, header.getBoundingClientRect().bottom)
+      : 0;
+
+    const readingLine = () => stickyBottom() + Math.min(innerHeight * 0.28, 190);
 
     const update = () => {
       queued = false;
@@ -46,15 +45,27 @@
         applyCurrent(lockedEntry);
         return;
       }
+      const topEdge = stickyBottom();
       const line = readingLine();
       const docHeight = document.documentElement.scrollHeight;
-      const atBottom = innerHeight + scrollY >= docHeight - 48;
+      const atBottom = innerHeight + scrollY >= docHeight - 6;
+      const lastEntry = entries[entries.length - 1];
+      const prevEntry = entries.length > 1 ? entries[entries.length - 2] : null;
+
       let current = null;
       for (const item of observed) {
         if (item.target.getBoundingClientRect().top <= line) current = item.entry;
       }
       if (atBottom) {
-        current = entries[entries.length - 1];
+        const lastRect = lastEntry.target.getBoundingClientRect();
+        const prevRect = prevEntry?.target.getBoundingClientRect();
+        const prevScrolledPast = !prevRect || prevRect.top < topEdge - 40;
+        const lastProminent = lastRect.top <= innerHeight * 0.62;
+        if (location.hash === lastEntry.hash || prevScrolledPast || lastProminent) {
+          current = lastEntry;
+        } else if (prevEntry && prevRect.top <= line) {
+          current = prevEntry;
+        }
       } else if (scrollY < 40 && observed[0].target.getBoundingClientRect().top > line) {
         current = null;
       }

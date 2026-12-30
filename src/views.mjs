@@ -357,7 +357,12 @@ function skillCard(group, lang) {
   return `<article class="skill-card reveal" data-skill-group="${group.id}"><h3>${escape(pick(group.name, lang))}</h3>
 <ul class="tags">${group.tech.map((tech) => `<li>${escape(pick(tech, lang))}</li>`).join("")}</ul>
 <p class="proof-label">${t.provenIn}</p>
-<ul class="proof">${group.proof.map((id) => { const project = projectById(id); return `<li>${link(titleFor(project, lang), caseUrl(project, lang))}</li>`; }).join("")}</ul></article>`;
+<ul class="proof">${group.proof.map((item) => {
+    const id = typeof item === "string" ? item : item.id;
+    const scope = typeof item === "string" ? "" : pick(item.scope, lang);
+    const project = projectById(id);
+    return `<li>${link(titleFor(project, lang), caseUrl(project, lang))}${scope ? `<span class="proof-scope">${escape(scope)}</span>` : ""}</li>`;
+  }).join("")}</ul></article>`;
 }
 
 /* ---------- home ---------- */
@@ -389,7 +394,7 @@ export function landing(lang) {
 <ul class="text-links"><li>${link(t.pingaDoi, pingaDoi, "", "", "ext")}</li><li>${link(t.pingaPaper, pingaPaper, "", "", "ext")}</li><li>${link(t.merged, merged, "", "", "ext")}</li><li>${link(t.researchRecord, researchRecord, "", "", "ext")}</li><li>${link(t.institution, institutional, "", "", "ext")}</li><li>${link(t.paper, paper, "", "", "ext")}</li></ul></div></div></section>
 <section class="wrap section rule section--tight" id="more" data-nav-section="work" aria-labelledby="more-title">${sectionHead("more", t.moreKicker, t.more, t.moreLead)}
 <div class="project-grid project-grid--compact">${secondary.map((project) => projectCard(project, lang, "compact")).join("")}</div></section>
-<section class="wrap section rule" id="about" aria-labelledby="about-title">${sectionHead("about", t.aboutKicker, t.about, t.aboutLead)}
+<section class="wrap section rule" id="about" aria-labelledby="about-title">${sectionHead("about", t.aboutKicker, t.about)}
 <dl class="profile profile--inline reveal">${t.profile.map(([label, value]) => `<div><dt>${escape(label)}</dt><dd>${escape(value)}</dd></div>`).join("")}</dl>
 <div class="skills" id="skills"><div class="skill-grid">${skillGroups.map((group) => skillCard(group, lang)).join("")}</div></div></section>
 <section class="wrap contact-wrap" id="contact" aria-labelledby="contact-title"><div class="contact-card reveal"><div><p class="kicker">${t.contactKicker}</p><h2 id="contact-title">${t.contact}</h2><p>${t.contactText}</p></div>
