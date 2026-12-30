@@ -1,36 +1,44 @@
-// Skill categories. `proof` lists registry ids of projects whose own case study
-// shows the technology in use. Only public, non-hidden projects are referenced
-// (the home page never links to Sessão Aberta). Strings differing by language
-// are given as { pt, en }.
+// Skill categories aligned with the public résumé and GitHub profile.
+// Each proof entry links a project with the exact subset of technologies it genuinely demonstrates.
 export const skillGroups = [
   {
-    id: "backend", name: { pt: "Backend", en: "Backend" },
-    tech: ["Java", "Spring Boot", "Python", { pt: "APIs REST", en: "REST APIs" }],
-    proof: ["servicedesk", "mediavault"]
+    id: "backend",
+    name: { pt: "Backend e APIs", en: "Backend & APIs" },
+    tech: ["Java 21", "Spring Boot", "Spring Security", "JPA / Hibernate", { pt: "APIs REST", en: "REST APIs" }, "OpenAPI", "Maven"],
+    proof: [
+      { id: "servicedesk", scope: { pt: "Java 21, Spring Boot, Security, JPA, REST, OpenAPI, Maven", en: "Java 21, Spring Boot, Security, JPA, REST, OpenAPI, Maven" } },
+      { id: "mediavault", scope: { pt: "Java 21, Spring Boot, Security, JPA, REST, Maven", en: "Java 21, Spring Boot, Security, JPA, REST, Maven" } }
+    ]
   },
   {
-    id: "frontend", name: { pt: "Frontend", en: "Frontend" },
-    tech: ["React", "JavaScript", "TypeScript", "HTML", "CSS"],
-    proof: ["servicedesk", "mediavault", "netaudit"]
+    id: "database",
+    name: { pt: "Bancos de dados e persistência", en: "Databases & Persistence" },
+    tech: ["PostgreSQL", "SQL / PL/pgSQL", "MySQL / TiDB", "Flyway", { pt: "Modelagem relacional", en: "Relational Modeling" }, { pt: "Transações", en: "Transactions" }],
+    proof: [
+      { id: "servicedesk", scope: { pt: "PostgreSQL, Flyway, modelagem relacional, transações", en: "PostgreSQL, Flyway, relational modeling, transactions" } },
+      { id: "mediavault", scope: { pt: "MySQL / TiDB Cloud, modelagem JPA, transações", en: "MySQL / TiDB Cloud, JPA modeling, transactions" } },
+      { id: "banco-de-dados-ii", scope: { pt: "PostgreSQL, SQL / PL/pgSQL, índices, DDL, rollback", en: "PostgreSQL, SQL / PL/pgSQL, indexes, DDL, rollback" } }
+    ]
   },
   {
-    id: "database", name: { pt: "Banco de dados", en: "Databases" },
-    tech: ["MySQL", "PostgreSQL", "TiDB", "SQL"],
-    proof: ["servicedesk", "mediavault", "banco-de-dados-ii"]
+    id: "frontend",
+    name: { pt: "Frontend", en: "Frontend" },
+    tech: ["React", "TypeScript", "JavaScript", "HTML", "CSS"],
+    proof: [
+      { id: "servicedesk", scope: { pt: "React, TypeScript, HTML, CSS", en: "React, TypeScript, HTML, CSS" } },
+      { id: "mediavault", scope: { pt: "React, TypeScript, JavaScript, HTML, CSS", en: "React, TypeScript, JavaScript, HTML, CSS" } }
+    ]
   },
   {
-    id: "infra", name: { pt: "Infraestrutura", en: "Infrastructure" },
-    tech: ["Docker", "Git", "GitHub Actions", "CI/CD"],
-    proof: ["servicedesk", "mediavault", "programacao-paralela"]
-  },
-  {
-    id: "systems", name: { pt: "Sistemas", en: "Systems" },
-    tech: ["C", "OpenMP", "MPI"],
-    proof: ["programacao-paralela"]
-  },
-  {
-    id: "research", name: { pt: "Pesquisa e computação gráfica", en: "Research and graphics" },
-    tech: ["Godot", "GDScript", "OpenGL", { pt: "Proveniência", en: "Provenance" }, { pt: "Grafos", en: "Graphs" }],
-    proof: ["pingodot", "modelador-geometrico"]
+    id: "testing-infra",
+    name: { pt: "Testes, infraestrutura e engenharia de software", en: "Testing, Infrastructure & Software Engineering" },
+    tech: ["JUnit", "Testcontainers", "Playwright", "Docker", "Docker Compose", "Git", "GitHub Actions", "CI/CD"],
+    proof: [
+      { id: "servicedesk", scope: { pt: "JUnit, Testcontainers, Playwright, Docker Compose, GitHub Actions", en: "JUnit, Testcontainers, Playwright, Docker Compose, GitHub Actions" } },
+      { id: "mediavault", scope: { pt: "JUnit, Playwright, Docker Compose, GitHub Actions", en: "JUnit, Playwright, Docker Compose, GitHub Actions" } },
+      { id: "pingodot", scope: { pt: "Playwright, Git/PR (UFF), GitHub Actions", en: "Playwright, Git/PR (UFF), GitHub Actions" } },
+      { id: "banco-de-dados-ii", scope: { pt: "Git, testes SQL em PostgreSQL 16 na CI", en: "Git, automated PostgreSQL 16 SQL checks in CI" } },
+      { id: "programacao-paralela", scope: { pt: "Git, 19 modos MPI validados na CI", en: "Git, 19 MPI modes verified in CI" } }
+    ]
   }
 ];

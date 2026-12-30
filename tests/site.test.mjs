@@ -44,7 +44,13 @@ test("all localized pages have valid links, metadata and loaded assets", context
     assert.equal(await page.locator("main h1").count(), 1);
     if (route === "/" || route === "/en/") {
       assert.equal(await page.locator(".project-card").count(), featured.length);
-      assert.match(await page.locator(".quick-item .btn").first().getAttribute("href"), /\/servicedesk\/#walkthrough$/);
+      assert.equal(await page.locator(".quick-item .btn-primary").first().getAttribute("href"), projects.find(({ id }) => id === "servicedesk").demo);
+      assert.match(await page.locator(".quick-item").first().locator(".btn-secondary").getAttribute("href"), /\/servicedesk\/#walkthrough$/);
+      assert.match(await page.locator(".quick-item").nth(1).locator(".btn-secondary").getAttribute("href"), /\/mediavault\/#walkthrough$/);
+      assert.equal(await page.locator(".hero .focus").count(), 0, "redundant Hero tech pills removed");
+      assert.match(await page.locator(".hero .lead").textContent(), /Java.*Spring Boot.*PostgreSQL.*React/);
+      const expectedShot = route === "/en/" ? "servicedesk-dashboard-en.png" : "servicedesk-dashboard-pt.png";
+      assert.match(await page.locator("#servicedesk .project-visual img").getAttribute("src"), new RegExp(expectedShot + "$"));
       assert.equal(await page.locator('#research a[href="https://github.com/gems-uff/ping/pull/6"]').count(), 1);
       assert.equal(await page.locator('main a[href*="sessao-aberta"]').count(), 0);
       const resume = page.locator(".hero .actions .btn-primary");
@@ -202,9 +208,33 @@ test("redesign contracts: hierarchy, uncropped media, case structure, motion and
     // Real screenshots must never be cropped.
     const fits = await page.locator(".project-visual img, .quick-thumb img").evaluateAll((images) => images.map((image) => getComputedStyle(image).objectFit));
     assert.ok(fits.length >= 6 && fits.every((fit) => fit === "contain"), "screenshots use object-fit: contain");
-    assert.equal(await page.locator("#skills .skill-card").count(), 6, "six skill categories");
+    assert.equal(await page.locator("#about .section-lead").count(), 0, "no redundant subtitle beside Proven technical skills");
+    assert.equal(await page.locator("#skills .skill-card").count(), 4, "four resume-aligned skill categories");
+    assert.deepEqual(await page.locator("#skills .skill-card").evaluateAll((cards) => cards.map((card) => card.dataset.skillGroup)), ["backend", "database", "frontend", "testing-infra"], "exact four requested skill categories");
+    assert.equal(await page.locator('[data-skill-group="frontend"] a[href*="pingodot"]').count(), 0, "PinGODOT is never listed as Frontend proof");
+    assert.equal(await page.locator('[data-skill-group="frontend"] a[href*="netaudit"]').count(), 0, "NetAudit is not listed as React/TypeScript Frontend proof");
+    assert.equal(await page.locator("#skills .skill-card .proof .proof-scope").count(), await page.locator("#skills .skill-card .proof li").count(), "every proof item states exact demonstrated technologies");
     assert.ok(await page.locator("#skills .skill-card .proof a").count() >= 10, "skills link to evidence projects");
     assert.equal(await page.locator('.skill-card a[href*="sessao-aberta"]').count(), 0);
+    // Home visual & content contracts from Stage 6 revision
+    assert.equal(await page.locator('#banco-de-dados-ii .diagram-art--er svg[role="img"]').count(), 1, "Chinook ER SVG on BD II card");
+    assert.equal(await page.locator('#programacao-paralela .diagram-art--parallel svg[role="img"]').count(), 1, "Parallel arch SVG on Home card");
+    assert.equal(await page.locator('#programacao-paralela .evidence-table').count(), 0, "benchmark table removed from Home showcase");
+    assert.match(await page.locator('#mediavault').textContent(), /43.*89/, "MediaVault shows concrete 43 -> 89 Lighthouse metric");
+    assert.equal(await page.locator('#mediavault a[href*="#walkthrough"]').count(), 1, "MediaVault card highlights video beside Demo");
+    // ServiceDesk card actions stay cleanly on a single row at desktop 1440px (Source code not orphaned).
+    const sdActionTops = await page.locator('#servicedesk .project-links a').evaluateAll((links) => links.map((a) => Math.round(a.getBoundingClientRect().top)));
+    assert.equal(sdActionTops.length, 4, "ServiceDesk has 4 actions");
+    assert.ok(Math.max(...sdActionTops) - Math.min(...sdActionTops) <= 8, "ServiceDesk actions stay aligned on one row: " + sdActionTops.join(","));
+    // Stage 6 hierarchy contracts: Research precedes Additional projects, direct LinkedIn/Email in Hero, SBGames 2026 & B2 English visible.
+    const researchBeforeMore = await page.evaluate(() =>
+      document.querySelector("#research").getBoundingClientRect().top < document.querySelector("#more").getBoundingClientRect().top
+    );
+    assert.equal(researchBeforeMore, true, "Research section precedes additional projects");
+    assert.equal(await page.locator(".hero-direct a[href^='mailto:']").count(), 1, "direct email link in hero");
+    assert.equal(await page.locator(".hero-direct a[href*='linkedin.com']").count(), 1, "direct LinkedIn link in hero");
+    assert.match(await page.locator(".hero-credentials").textContent(), /SBGames 2026/);
+    assert.match(await page.locator(".hero-credentials").textContent(), /B2/);
   }
 
   // Case studies: required structure, original/AI separation and the secondary-alternative labelling.
@@ -233,6 +263,7 @@ test("redesign contracts: hierarchy, uncropped media, case structure, motion and
   assert.equal(await page.locator(".api-routes dt").count(), 6);
   assert.ok(await page.locator("video source").getAttribute("src"));
   await page.goto(origin + "/projetos/servicedesk/");
+  assert.match(await page.locator(".facts").textContent(), /v0\.1\.1/, "ServiceDesk case study shows release v0.1.1");
   const walkthrough = page.locator("#walkthrough video");
   await walkthrough.evaluate((video) => video.load());
   await page.waitForFunction(() => document.querySelector("#walkthrough video").readyState >= 1);
@@ -261,12 +292,27 @@ test("redesign contracts: hierarchy, uncropped media, case structure, motion and
   await page.goto(origin + "/");
   assert.equal(await page.locator(".reveal.is-pending").count(), 0, "no pending reveals with reduced motion");
 
-  // Active section follows scrolling.
-  await page.setViewportSize({ width: 1280, height: 900 });
+  // Active section follows scrolling across desktop (900 & 1080 height) & mobile, including #more -> #work and clean #about vs #contact.
+  for (const vp of [{ width: 1280, height: 900 }, { width: 1440, height: 1080 }, { width: 390, height: 844 }]) {
+    await page.setViewportSize(vp);
+    await page.goto(origin + "/");
+    for (const [sectionId, expectedHash] of [["work", "#work"], ["research", "#research"], ["more", "#work"], ["about", "#about"]]) {
+      await page.evaluate((id) => document.getElementById(id).scrollIntoView({ behavior: "instant" }), sectionId);
+      await page.waitForFunction((hash) => document.querySelector('header nav a[aria-current]')?.getAttribute("href").endsWith(hash), expectedHash);
+    }
+    await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }));
+    await page.waitForFunction(() => document.querySelector('header nav a[aria-current]')?.getAttribute("href").endsWith("#contact"));
+  }
+
+  // Mobile diagram zoom modal works without horizontal page overflow and closes with Escape.
+  await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(origin + "/");
-  await page.locator("#research").scrollIntoViewIfNeeded();
-  await page.evaluate(() => document.querySelector("#research").scrollIntoView());
-  await page.waitForFunction(() => document.querySelector('header nav a[aria-current]')?.getAttribute("href").endsWith("#research"));
+  await page.locator('#banco-de-dados-ii [data-diagram-expand]').click();
+  assert.equal(await page.locator('#diagram-dialog').evaluate((d) => d.open), true);
+  assert.equal(await page.locator('#diagram-dialog svg').count(), 1);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "no page overflow with diagram dialog open");
+  await page.keyboard.press("Escape");
+  assert.equal(await page.locator('#diagram-dialog').evaluate((d) => d.open), false);
 
   // No sideways scrolling anywhere at the smallest and largest widths.
   for (const width of [320, 1920]) {

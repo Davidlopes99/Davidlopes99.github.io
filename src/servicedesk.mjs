@@ -4,16 +4,17 @@ const pinned = repo + "/blob/b6591bf8f732ec653b812724d8a31fec0a774c41/";
 const java = "src/main/java/br/com/davidlopes/servicedesk/";
 const tests = "src/test/java/br/com/davidlopes/servicedesk/";
 const migrations = "src/main/resources/db/migration/";
-const shot = (image, pt, en) => ({ image, size: [1280, 800], pt: { alt: pt, caption: pt }, en: { alt: en, caption: en } });
+const shot = (image, pt, en, size = [1280, 800]) => ({ image, size, pt: { alt: pt, caption: pt }, en: { alt: en, caption: en } });
 
 export const serviceDesk = {
-  id: "servicedesk", name: "ServiceDesk", repo, release,
+  id: "servicedesk", name: "ServiceDesk API", repo, release, releaseLabel: "v0.1.1",
   demo: "https://servicedesk-api-servicedesk-demo.up.railway.app/",
-  image: "servicedesk-dashboard.png", imageSize: [1280, 800], thumb: "servicedesk-dashboard.png",
+  image: { pt: "servicedesk-dashboard-pt.png", en: "servicedesk-dashboard-en.png" }, imageSize: [1360, 906],
+  thumb: { pt: "servicedesk-dashboard-pt.png", en: "servicedesk-dashboard-en.png" },
   video: "/videos/servicedesk-demo.webm",
-  tags: ["Java 21", "Spring Boot", "PostgreSQL", "React", "TypeScript"],
+  tags: ["Java 21", "Spring Boot", "PostgreSQL", "Spring Security", "React"],
   captures: [
-    shot("servicedesk-dashboard.png", "Painel de chamados da demonstração pública.", "Ticket dashboard in the public demo."),
+    shot({ pt: "servicedesk-dashboard-pt.png", en: "servicedesk-dashboard-en.png" }, "Painel de chamados com filtros e atendimento fictício em múltiplos estados.", "Ticket queue with filters and realistic sample tickets across lifecycle states.", [1360, 906]),
     shot("servicedesk-assignment.png", "Administrador atribuindo um chamado a um técnico.", "Administrator assigning a ticket to a technician."),
     shot("servicedesk-closed.png", "Chamado encerrado com histórico de atendimento.", "Closed ticket with its activity history.")
   ],
@@ -58,11 +59,17 @@ export const serviceDesk = {
   },
   pt: {
     category: "Projeto pessoal · Backend Java",
-    intro: "Sistema de chamados com API REST, histórico de atendimento e demonstração sem cadastro para os três perfis.",
-    differential: "A atualização do chamado e seu evento de histórico compartilham a transação. A versão otimista detecta escritas concorrentes e o painel agrega status em 1 consulta SQL.",
-    note: "Sem cadastro. Na hospedagem gratuita, a primeira visita pode levar alguns segundos. O vídeo abaixo fica disponível separadamente.",
-    alt: "Painel do ServiceDesk com indicadores e uma lista de chamados fictícios.",
-    problem: "Equipes de suporte precisam acompanhar quem solicitou, assumiu e concluiu cada chamado. O ServiceDesk organiza esse fluxo em quatro estados: aberto, em andamento, resolvido e encerrado.",
+    intro: "Sistema de chamados com API REST em Java/Spring Boot e PostgreSQL, histórico auditável e demonstração sem cadastro para três perfis.",
+    differential: "Transações atômicas, locking otimista (@Version), controle de concorrência, autenticação/autorização por papel e isolamento por schema PostgreSQL.",
+    note: "Sem cadastro · hospedagem gratuita (o 1º acesso após repouso leva ~15–20 s).",
+    alt: "Lista de chamados do ServiceDesk com filtros por estado, prioridade e categoria e seis chamados fictícios em diferentes fases.",
+    problem: "Equipes de suporte precisam acompanhar quem abriu, assumiu, comentou e encerrou cada chamado sem perda de consistência sob acesso simultâneo. O ServiceDesk modela esse ciclo em quatro estados (aberto, em andamento, resolvido e encerrado) com histórico imutável.",
+    features: [
+      "Autenticação por sessão HttpOnly/SameSite=Lax/Secure, proteção CSRF com rotação de sessão e erros padronizados em Problem Details.",
+      "Autorização por papel e recurso: Solicitante (abre, acompanha e encerra), Técnico (assume fila, comenta e resolve) e Administrador (pesquisa técnicos e atribui).",
+      "Transações atômicas com rollback em falha de auditoria, locking otimista (@Version → HTTP 409 em conflito) e controle de concorrência leitura/escrita.",
+      "Demonstração pública sem cadastro com schemas PostgreSQL isolados por visitante, cotas, expiração automática e resumo otimizado em 1 consulta SQL."
+    ],
     flow: ["React e TypeScript", "Spring Security e API REST", "Serviços e JPA/Hibernate", "PostgreSQL e Flyway"],
     dataModel: "Os vínculos usam chaves estrangeiras. O responsável pode ser nulo enquanto o chamado está aberto. Uma chave estrangeira composta vincula um evento de comentário ao comentário do próprio chamado.",
     decision: "React e API compartilham a origem HTTPS. O Spring Security usa sessões, papéis e validação CSRF para escritas, e a API aplica visibilidade por chamado. O Hibernate usa @Version para detectar atualizações concorrentes e a API responde 409 em caso de conflito. Falhas na gravação do evento causam rollback da alteração relacionada. Na v0.1.1, o resumo do painel passou a usar uma única consulta SQL GROUP BY (/api/v1/tickets/summary) e os workspaces isolados adotaram ReentrantReadWriteLock para leituras GET/HEAD paralelas mantendo exclusividade em escritas, CSRF, reset e limpeza. O Docker Compose reproduz o ambiente local e a CI usa Testcontainers com PostgreSQL real.",
@@ -74,14 +81,20 @@ export const serviceDesk = {
   },
   en: {
     category: "Personal project · Java backend",
-    intro: "A ticketing system with a REST API, an activity history, and a no-sign-up demo for all three roles.",
-    differential: "Ticket updates and their history events share a transaction. Optimistic versioning detects concurrent writes, and the dashboard aggregates counts in one SQL query.",
-    note: "No sign-up required. The first visit on free hosting can take several seconds. The video below is hosted separately.",
-    alt: "ServiceDesk dashboard with summary counts and a list of sample tickets.",
-    problem: "Support teams need to track who requested, took ownership of, and closed each ticket. ServiceDesk models this workflow with four states: open, in progress, resolved, and closed.",
+    intro: "Ticketing system with a Java/Spring Boot REST API and PostgreSQL, auditable history, and a no-sign-up demo for all three roles.",
+    differential: "Atomic transactions, @Version optimistic locking, concurrency control, role-based access control, and per-visitor PostgreSQL schema isolation.",
+    note: "No sign-up · free hosting (first visit after sleep takes ~15–20 s).",
+    alt: "ServiceDesk ticket queue showing status, priority, and category filters with six sample tickets across lifecycle states.",
+    problem: "Support teams need to track who opened, claimed, commented on, and closed each ticket without losing consistency under concurrent access. ServiceDesk models this lifecycle across four states (open, in progress, resolved, closed) with an immutable event history.",
+    features: [
+      "HttpOnly/SameSite=Lax/Secure sessions, CSRF protection with session rotation, and standardized Problem Details error responses.",
+      "Role- and resource-scoped authorization: Requester (open, track, close), Technician (claim queue, comment, resolve), and Administrator (search technicians and assign).",
+      "Atomic transactions with rollback on audit failure, @Version optimistic locking (HTTP 409 on conflict), and read/write concurrency control.",
+      "No-sign-up public demo backed by isolated PostgreSQL schemas per visitor, usage quotas, automatic expiration, and single-query summary counts."
+    ],
     flow: ["React and TypeScript", "Spring Security and REST API", "Services and JPA/Hibernate", "PostgreSQL and Flyway"],
     dataModel: "Foreign keys enforce relationships. The assignee can be null while a ticket is open. A composite foreign key ensures a comment event references a comment on the same ticket.",
-    decision: "React and the API share one HTTPS origin. Spring Security uses sessions, roles, and CSRF checks for writes, and the API scopes visibility per ticket. Hibernate uses @Version to detect concurrent updates and the API returns 409 on conflict. A failed event write rolls back the related change. In v0.1.1, the dashboard summary moved to a single SQL GROUP BY endpoint (/api/v1/tickets/summary) and isolated demo workspaces adopted ReentrantReadWriteLock for parallel read-only GET/HEAD requests while keeping writes, CSRF, reset, and cleanup exclusive. Docker Compose reproduces the local environment, and CI runs Testcontainers with a real PostgreSQL instance.",
+    decision: "React and the API share one HTTPS origin. Spring Security enforces sessions, roles, and CSRF checks on writes, while the API enforces per-ticket visibility. Hibernate uses @Version to detect concurrent updates and the API returns 409 on conflict. If recording an audit event fails, the entire ticket transaction rolls back. In v0.1.1, the dashboard summary moved to a single SQL GROUP BY endpoint (/api/v1/tickets/summary) and isolated demo workspaces adopted ReentrantReadWriteLock for parallel read-only GET/HEAD requests while keeping writes, CSRF, reset, and cleanup exclusive. Docker Compose reproduces the local environment, and CI runs Testcontainers with a real PostgreSQL instance.",
     credit: "I developed this personal project, defining its architecture, domain rules, role workflows, acceptance criteria, Railway/Neon hosting choices, and release approvals.",
     aiSupport: "Implementation, tests, and documentation were developed with AI assistance (Codex), recorded transparently in the development journal.",
     aiVerification: "The linked evidence includes the v0.1.1 main CI run, unit and integration tests, cross-browser checks, and measurements from the live deployment.",
