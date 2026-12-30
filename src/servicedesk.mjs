@@ -4,16 +4,16 @@ const pinned = repo + "/blob/b6591bf8f732ec653b812724d8a31fec0a774c41/";
 const java = "src/main/java/br/com/davidlopes/servicedesk/";
 const tests = "src/test/java/br/com/davidlopes/servicedesk/";
 const migrations = "src/main/resources/db/migration/";
-const shot = (image, pt, en) => ({ image, size: [1280, 800], pt: { alt: pt, caption: pt }, en: { alt: en, caption: en } });
+const shot = (image, pt, en, size = [1280, 800]) => ({ image, size, pt: { alt: pt, caption: pt }, en: { alt: en, caption: en } });
 
 export const serviceDesk = {
   id: "servicedesk", name: "ServiceDesk API", repo, release, releaseLabel: "v0.1.1",
   demo: "https://servicedesk-api-servicedesk-demo.up.railway.app/",
-  image: "servicedesk-dashboard.png", imageSize: [1280, 800], thumb: "servicedesk-dashboard.png",
+  image: "servicedesk-dashboard.png", imageSize: [1360, 906], thumb: "servicedesk-dashboard.png",
   video: "/videos/servicedesk-demo.webm",
   tags: ["Java 21", "Spring Boot", "PostgreSQL", "Spring Security", "React"],
   captures: [
-    shot("servicedesk-dashboard.png", "Painel de chamados da demonstração pública.", "Ticket dashboard in the public demo."),
+    shot("servicedesk-dashboard.png", "Painel de chamados com filtros e atendimento fictício em múltiplos estados.", "Ticket queue with filters and realistic sample tickets across lifecycle states.", [1360, 906]),
     shot("servicedesk-assignment.png", "Administrador atribuindo um chamado a um técnico.", "Administrator assigning a ticket to a technician."),
     shot("servicedesk-closed.png", "Chamado encerrado com histórico de atendimento.", "Closed ticket with its activity history.")
   ],
@@ -58,16 +58,16 @@ export const serviceDesk = {
   },
   pt: {
     category: "Projeto pessoal · Backend Java",
-    intro: "Sistema de chamados com API REST em Java/Spring Boot, PostgreSQL, histórico auditável e demonstração sem cadastro para três perfis.",
-    differential: "Transações atômicas, locking otimista (@Version), resumo em 1 SQL GROUP BY e espaços isolados por visitante.",
-    note: "Sem cadastro · hospedagem gratuita (o 1º acesso pode levar ~15–20 s). Vídeo disponível no estudo de caso.",
-    alt: "Painel do ServiceDesk com indicadores e uma lista de chamados fictícios.",
+    intro: "Sistema de chamados com API REST em Java/Spring Boot e PostgreSQL, histórico auditável e demonstração sem cadastro para três perfis.",
+    differential: "Transações atômicas, locking otimista (@Version), controle de concorrência, autenticação/autorização por papel e isolamento por visitante.",
+    note: "Sem cadastro · hospedagem gratuita (1º acesso ~15–20 s). Vídeo também disponível ao lado.",
+    alt: "Lista de chamados do ServiceDesk com filtros por estado, prioridade e categoria e seis chamados fictícios em diferentes fases.",
     problem: "Equipes de suporte precisam acompanhar quem abriu, assumiu, comentou e encerrou cada chamado sem perda de consistência sob acesso simultâneo. O ServiceDesk modela esse ciclo em quatro estados (aberto, em andamento, resolvido e encerrado) com histórico imutável.",
     features: [
-      "Abertura, listagem paginada, busca por título, filtros combinados e resumo de contagens em 1 consulta SQL GROUP BY (/api/v1/tickets/summary).",
-      "Controle de acesso por papel e recurso: Solicitante (abre, acompanha e encerra), Técnico (assume fila, comenta e resolve) e Administrador (pesquisa técnicos e atribui).",
       "Autenticação por sessão HttpOnly/SameSite=Lax/Secure, proteção CSRF com rotação de sessão e erros padronizados em Problem Details.",
-      "Demonstração pública sem cadastro com schemas PostgreSQL isolados por visitante, cotas, expiração automática e alternância entre os três perfis."
+      "Autorização por papel e recurso: Solicitante (abre, acompanha e encerra), Técnico (assume fila, comenta e resolve) e Administrador (pesquisa técnicos e atribui).",
+      "Transações atômicas com rollback em falha de auditoria, locking otimista (@Version → HTTP 409 em conflito) e controle de concorrência leitura/escrita.",
+      "Demonstração pública sem cadastro com schemas PostgreSQL isolados por visitante, cotas, expiração automática e resumo otimizado em 1 consulta SQL."
     ],
     flow: ["React e TypeScript", "Spring Security e API REST", "Serviços e JPA/Hibernate", "PostgreSQL e Flyway"],
     dataModel: "Os vínculos usam chaves estrangeiras. O responsável pode ser nulo enquanto o chamado está aberto. Uma chave estrangeira composta vincula um evento de comentário ao comentário do próprio chamado.",
@@ -80,16 +80,16 @@ export const serviceDesk = {
   },
   en: {
     category: "Personal project · Java backend",
-    intro: "Ticketing system with a Java/Spring Boot REST API, PostgreSQL, auditable history, and a no-sign-up demo for all three roles.",
-    differential: "Atomic transactions, @Version optimistic locking, single-query SQL GROUP BY summary, and per-visitor schema isolation.",
-    note: "No sign-up · free hosting (first visit may take ~15–20 s). Walkthrough video available in the case study.",
-    alt: "ServiceDesk dashboard with summary counts and a list of sample tickets.",
+    intro: "Ticketing system with a Java/Spring Boot REST API and PostgreSQL, auditable history, and a no-sign-up demo for all three roles.",
+    differential: "Atomic transactions, @Version optimistic locking, concurrency control, role-based auth/authz, and per-visitor schema isolation.",
+    note: "No sign-up · free hosting (first visit ~15–20 s). Walkthrough video also linked beside Demo.",
+    alt: "ServiceDesk ticket queue showing status, priority, and category filters with six sample tickets across lifecycle states.",
     problem: "Support teams need to track who opened, claimed, commented on, and closed each ticket without losing consistency under concurrent access. ServiceDesk models this lifecycle across four states (open, in progress, resolved, closed) with an immutable event history.",
     features: [
-      "Ticket opening, paginated search, combined filters, and role-scoped status counts in one SQL GROUP BY query (/api/v1/tickets/summary).",
-      "Role- and resource-scoped access control: Requester (open, track, close), Technician (claim queue, comment, resolve), and Administrator (search technicians and assign).",
       "HttpOnly/SameSite=Lax/Secure sessions, CSRF protection with session rotation, and standardized Problem Details error responses.",
-      "No-sign-up public demo using isolated PostgreSQL schemas per visitor, quotas, automatic expiration, and instant switching across all three roles."
+      "Role- and resource-scoped authorization: Requester (open, track, close), Technician (claim queue, comment, resolve), and Administrator (search technicians and assign).",
+      "Atomic transactions with rollback on audit failure, @Version optimistic locking (HTTP 409 on conflict), and read/write concurrency control.",
+      "No-sign-up public demo with isolated PostgreSQL schemas per visitor, quotas, automatic expiration, and single-query summary counts."
     ],
     flow: ["React and TypeScript", "Spring Security and REST API", "Services and JPA/Hibernate", "PostgreSQL and Flyway"],
     dataModel: "Foreign keys enforce relationships. The assignee can be null while a ticket is open. A composite foreign key ensures a comment event references a comment on the same ticket.",

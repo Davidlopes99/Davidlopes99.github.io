@@ -145,12 +145,16 @@ main:focus{outline:none}
 .quick-item+.quick-item{border-top:1px solid var(--line)}
 .quick-item:last-child{padding-bottom:0}
 .quick-thumb{display:block;aspect-ratio:3/2;background:var(--media);border:1px solid var(--line);border-radius:var(--radius-m);overflow:hidden}
+.quick-thumb--surface{background:var(--bg-alt)}
 .quick-thumb img{width:100%;height:100%;object-fit:contain}
 .quick-thumb span{display:grid;min-height:100%;place-items:center;color:var(--navy-ink);font-size:.78rem}
 .quick-name{font-weight:600;font-size:var(--text-l);letter-spacing:-.015em;line-height:1.2}
 .quick-name a{text-decoration:none}.quick-name a:hover{text-decoration:underline}
 .quick-category{font-family:var(--font-mono);font-size:var(--text-xs);color:var(--accent);margin-top:var(--s1)}
 .quick-stack{font-size:var(--text-s);color:var(--muted);margin-top:var(--s1)}
+.quick-actions{display:flex;flex-direction:column;align-items:stretch;gap:var(--s2);min-width:5.75rem}
+.quick-actions .btn{white-space:nowrap}
+.quick-actions .quick-video{text-align:center;padding:.2rem .35rem;font-size:var(--text-xs)}
 
 /* project cards */
 .project-grid{display:grid;gap:var(--s5)}
@@ -159,7 +163,11 @@ main:focus{outline:none}
 .project-card{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-l);overflow:hidden;box-shadow:var(--shadow-s);transition:border-color var(--dur),box-shadow var(--dur)}
 .project-card:hover,.project-card:focus-within{border-color:var(--accent);box-shadow:var(--shadow-m)}
 .project-visual{display:grid;aspect-ratio:3/2;background:var(--media);border-bottom:1px solid var(--line);overflow:hidden}
+.project-visual--surface{background:var(--bg-alt)}
+.project-visual--diagram{background:#0d192d}
 .project-visual img{width:100%;height:100%;object-fit:contain}
+.diagram-art{width:100%;height:100%;display:grid;place-items:center;background:#0d192d}
+.diagram-art svg{display:block;width:100%;height:100%}
 .project-info{display:flex;flex-direction:column;flex:1;gap:var(--s3);padding:var(--s5)}
 .project-card--compact .project-info{padding:var(--s4) var(--s5);gap:var(--s2)}
 .project-card--compact .project-visual{aspect-ratio:16/9}
@@ -176,8 +184,9 @@ main:focus{outline:none}
 .differential .label{color:var(--accent);font-weight:500;margin-bottom:var(--s1)}
 .differential p:last-child{font-size:var(--text-s)}
 .project-links{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3);margin-top:auto;padding-top:var(--s4)}
-.project-card--lead{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
-.project-card--lead .project-visual{aspect-ratio:auto;border-bottom:0;border-right:1px solid var(--line);min-height:100%}
+.project-card--lead{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);align-items:stretch}
+.project-card--lead .project-visual{aspect-ratio:auto;min-height:0;align-self:stretch;display:flex;align-items:center;justify-content:center;border-bottom:0;border-right:1px solid var(--line);overflow:hidden}
+.project-card--lead .project-visual img{width:100%;height:auto;max-height:100%;object-fit:contain}
 .project-card--lead .project-info{padding:var(--s6)}
 
 .data-art{display:grid;align-content:center;gap:var(--s3);padding:var(--s5);background:#0d1d33;color:#e9eef9;font-family:var(--font-mono);width:100%}
@@ -195,9 +204,11 @@ main:focus{outline:none}
 .profile{align-self:start;border:1px solid var(--line);border-radius:var(--radius-l);background:var(--panel);overflow:hidden}
 .profile>div{padding:var(--s4) var(--s5)}
 .profile>div+div{border-top:1px solid var(--line)}
+.profile--inline{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:var(--s5);box-shadow:var(--shadow-s)}
+.profile--inline>div+div{border-top:0;border-left:1px solid var(--line)}
 .profile dt{font-family:var(--font-mono);font-size:var(--text-xs);letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:var(--s1);font-weight:500}
-.profile dd{margin:0}
-.skills{margin-top:var(--s7)}
+.profile dd{margin:0;font-size:var(--text-s)}
+.skills{margin-top:0}
 .skill-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4)}
 .skill-card{display:flex;flex-direction:column;gap:var(--s3);padding:var(--s5);background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-m)}
 .skill-card h3{font-size:var(--text-l);letter-spacing:-.015em}
@@ -252,6 +263,7 @@ main:focus{outline:none}
 .alt-demo p{flex:1 1 22rem;color:var(--muted);font-size:var(--text-s)}
 .demo-panel{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-l);box-shadow:var(--shadow-m);overflow:hidden}
 .poster{display:grid;background:var(--media);border-right:1px solid var(--line)}
+.poster--surface{background:var(--bg-alt)}
 .poster img{width:100%;height:100%;object-fit:contain}
 .demo-copy{display:flex;flex-direction:column;justify-content:center;gap:var(--s3);padding:var(--s6)}
 .demo-copy .badge{align-self:flex-start}
@@ -339,6 +351,8 @@ main:focus{outline:none}
   .project-card--lead .project-visual{aspect-ratio:3/2;min-height:0;border-right:0;border-bottom:1px solid var(--line)}
   .project-card--lead .project-info{padding:var(--s5)}
   .split{grid-template-columns:minmax(0,1fr)}
+  .profile--inline{grid-template-columns:minmax(0,1fr)}
+  .profile--inline>div+div{border-left:0;border-top:1px solid var(--line)}
   .demo-panel{grid-template-columns:minmax(0,1fr)}
   .poster{border-right:0;border-bottom:1px solid var(--line);aspect-ratio:3/2}
   .contact-card{flex-direction:column;align-items:flex-start}
@@ -361,7 +375,7 @@ main:focus{outline:none}
   .section{padding-block:var(--s7) var(--s6)}
   .quick{padding:var(--s4)}
   .quick-item{grid-template-columns:5.5rem minmax(0,1fr);gap:var(--s2) var(--s3)}
-  .quick-item .btn{grid-column:2;justify-self:start}
+  .quick-actions{grid-column:2;flex-direction:row;flex-wrap:wrap;align-items:center;min-width:0}
   .quick-stack,.lead-more{display:none}
   .hero .actions{gap:var(--s2)}
   .hero .actions .btn-lg{padding-inline:.8rem;font-size:.875rem}
@@ -379,7 +393,6 @@ main:focus{outline:none}
   .site-header nav{flex-wrap:wrap;margin-inline:0}
   .site-header nav a{padding:.45rem .35rem;font-size:.8125rem}
 }
-.project-grid--compact .project-visual--benchmark{aspect-ratio:auto}
 @media(min-width:1700px){:root{--wrap:1320px}}
 
 /* 9. Motion — all non-essential animation lives here and is opt-in */

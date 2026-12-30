@@ -44,7 +44,9 @@ test("all localized pages have valid links, metadata and loaded assets", context
     assert.equal(await page.locator("main h1").count(), 1);
     if (route === "/" || route === "/en/") {
       assert.equal(await page.locator(".project-card").count(), featured.length);
-      assert.match(await page.locator(".quick-item .btn").first().getAttribute("href"), /\/servicedesk\/#walkthrough$/);
+      assert.equal(await page.locator(".quick-item .btn-primary").first().getAttribute("href"), projects.find(({ id }) => id === "servicedesk").demo);
+      assert.match(await page.locator(".quick-item").first().locator(".quick-video").getAttribute("href"), /\/servicedesk\/#walkthrough$/);
+      assert.match(await page.locator(".quick-item").nth(1).locator(".btn-secondary").getAttribute("href"), /\/mediavault\/#walkthrough$/);
       assert.equal(await page.locator('#research a[href="https://github.com/gems-uff/ping/pull/6"]').count(), 1);
       assert.equal(await page.locator('main a[href*="sessao-aberta"]').count(), 0);
       const resume = page.locator(".hero .actions .btn-primary");
@@ -203,8 +205,16 @@ test("redesign contracts: hierarchy, uncropped media, case structure, motion and
     const fits = await page.locator(".project-visual img, .quick-thumb img").evaluateAll((images) => images.map((image) => getComputedStyle(image).objectFit));
     assert.ok(fits.length >= 6 && fits.every((fit) => fit === "contain"), "screenshots use object-fit: contain");
     assert.equal(await page.locator("#skills .skill-card").count(), 4, "four resume-aligned skill categories");
+    assert.deepEqual(await page.locator("#skills .skill-card").evaluateAll((cards) => cards.map((card) => card.dataset.skillGroup)), ["backend", "database", "frontend", "testing-infra"], "exact four requested skill categories");
+    assert.equal(await page.locator('[data-skill-group="frontend"] a[href*="pingodot"]').count(), 0, "PinGODOT is never listed as Frontend proof");
     assert.ok(await page.locator("#skills .skill-card .proof a").count() >= 10, "skills link to evidence projects");
     assert.equal(await page.locator('.skill-card a[href*="sessao-aberta"]').count(), 0);
+    // Home visual & content contracts from Stage 6 revision
+    assert.equal(await page.locator('#banco-de-dados-ii .diagram-art--er svg[role="img"]').count(), 1, "Chinook ER SVG on BD II card");
+    assert.equal(await page.locator('#programacao-paralela .diagram-art--parallel svg[role="img"]').count(), 1, "Parallel arch SVG on Home card");
+    assert.equal(await page.locator('#programacao-paralela .evidence-table').count(), 0, "benchmark table removed from Home showcase");
+    assert.match(await page.locator('#mediavault').textContent(), /43.*89/, "MediaVault shows concrete 43 -> 89 Lighthouse metric");
+    assert.equal(await page.locator('#mediavault a[href*="#walkthrough"]').count(), 1, "MediaVault card highlights video beside Demo");
     // Stage 6 hierarchy contracts: Research precedes Additional projects, direct LinkedIn/Email in Hero, SBGames 2026 & B2 English visible.
     const researchBeforeMore = await page.evaluate(() =>
       document.querySelector("#research").getBoundingClientRect().top < document.querySelector("#more").getBoundingClientRect().top
@@ -271,12 +281,15 @@ test("redesign contracts: hierarchy, uncropped media, case structure, motion and
   await page.goto(origin + "/");
   assert.equal(await page.locator(".reveal.is-pending").count(), 0, "no pending reveals with reduced motion");
 
-  // Active section follows scrolling.
+  // Active section follows scrolling across all four navigation sections.
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto(origin + "/");
-  await page.locator("#research").scrollIntoViewIfNeeded();
-  await page.evaluate(() => document.querySelector("#research").scrollIntoView());
-  await page.waitForFunction(() => document.querySelector('header nav a[aria-current]')?.getAttribute("href").endsWith("#research"));
+  for (const sectionId of ["work", "research", "about"]) {
+    await page.evaluate((id) => document.getElementById(id).scrollIntoView({ behavior: "instant" }), sectionId);
+    await page.waitForFunction((id) => document.querySelector('header nav a[aria-current]')?.getAttribute("href").endsWith("#" + id), sectionId);
+  }
+  await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }));
+  await page.waitForFunction(() => document.querySelector('header nav a[aria-current]')?.getAttribute("href").endsWith("#contact"));
 
   // No sideways scrolling anywhere at the smallest and largest widths.
   for (const width of [320, 1920]) {
