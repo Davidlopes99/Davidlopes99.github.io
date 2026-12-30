@@ -9,11 +9,12 @@ const shot = (image, pt, en, size = [1280, 800]) => ({ image, size, pt: { alt: p
 export const serviceDesk = {
   id: "servicedesk", name: "ServiceDesk API", repo, release, releaseLabel: "v0.1.1",
   demo: "https://servicedesk-api-servicedesk-demo.up.railway.app/",
-  image: "servicedesk-dashboard.png", imageSize: [1360, 906], thumb: "servicedesk-dashboard.png",
+  image: { pt: "servicedesk-dashboard-pt.png", en: "servicedesk-dashboard-en.png" }, imageSize: [1360, 906],
+  thumb: { pt: "servicedesk-dashboard-pt.png", en: "servicedesk-dashboard-en.png" },
   video: "/videos/servicedesk-demo.webm",
   tags: ["Java 21", "Spring Boot", "PostgreSQL", "Spring Security", "React"],
   captures: [
-    shot("servicedesk-dashboard.png", "Painel de chamados com filtros e atendimento fictício em múltiplos estados.", "Ticket queue with filters and realistic sample tickets across lifecycle states.", [1360, 906]),
+    shot({ pt: "servicedesk-dashboard-pt.png", en: "servicedesk-dashboard-en.png" }, "Painel de chamados com filtros e atendimento fictício em múltiplos estados.", "Ticket queue with filters and realistic sample tickets across lifecycle states.", [1360, 906]),
     shot("servicedesk-assignment.png", "Administrador atribuindo um chamado a um técnico.", "Administrator assigning a ticket to a technician."),
     shot("servicedesk-closed.png", "Chamado encerrado com histórico de atendimento.", "Closed ticket with its activity history.")
   ],
@@ -59,8 +60,8 @@ export const serviceDesk = {
   pt: {
     category: "Projeto pessoal · Backend Java",
     intro: "Sistema de chamados com API REST em Java/Spring Boot e PostgreSQL, histórico auditável e demonstração sem cadastro para três perfis.",
-    differential: "Transações atômicas, locking otimista (@Version), controle de concorrência, autenticação/autorização por papel e isolamento por visitante.",
-    note: "Sem cadastro · hospedagem gratuita (1º acesso ~15–20 s). Vídeo também disponível ao lado.",
+    differential: "Transações atômicas, locking otimista (@Version), controle de concorrência, autenticação/autorização por papel e isolamento por schema PostgreSQL.",
+    note: "Sem cadastro · hospedagem gratuita (o 1º acesso após repouso leva ~15–20 s).",
     alt: "Lista de chamados do ServiceDesk com filtros por estado, prioridade e categoria e seis chamados fictícios em diferentes fases.",
     problem: "Equipes de suporte precisam acompanhar quem abriu, assumiu, comentou e encerrou cada chamado sem perda de consistência sob acesso simultâneo. O ServiceDesk modela esse ciclo em quatro estados (aberto, em andamento, resolvido e encerrado) com histórico imutável.",
     features: [
@@ -81,19 +82,19 @@ export const serviceDesk = {
   en: {
     category: "Personal project · Java backend",
     intro: "Ticketing system with a Java/Spring Boot REST API and PostgreSQL, auditable history, and a no-sign-up demo for all three roles.",
-    differential: "Atomic transactions, @Version optimistic locking, concurrency control, role-based auth/authz, and per-visitor schema isolation.",
-    note: "No sign-up · free hosting (first visit ~15–20 s). Walkthrough video also linked beside Demo.",
+    differential: "Atomic transactions, @Version optimistic locking, concurrency control, role-based access control, and per-visitor PostgreSQL schema isolation.",
+    note: "No sign-up · free hosting (first visit after sleep takes ~15–20 s).",
     alt: "ServiceDesk ticket queue showing status, priority, and category filters with six sample tickets across lifecycle states.",
     problem: "Support teams need to track who opened, claimed, commented on, and closed each ticket without losing consistency under concurrent access. ServiceDesk models this lifecycle across four states (open, in progress, resolved, closed) with an immutable event history.",
     features: [
       "HttpOnly/SameSite=Lax/Secure sessions, CSRF protection with session rotation, and standardized Problem Details error responses.",
       "Role- and resource-scoped authorization: Requester (open, track, close), Technician (claim queue, comment, resolve), and Administrator (search technicians and assign).",
       "Atomic transactions with rollback on audit failure, @Version optimistic locking (HTTP 409 on conflict), and read/write concurrency control.",
-      "No-sign-up public demo with isolated PostgreSQL schemas per visitor, quotas, automatic expiration, and single-query summary counts."
+      "No-sign-up public demo backed by isolated PostgreSQL schemas per visitor, usage quotas, automatic expiration, and single-query summary counts."
     ],
     flow: ["React and TypeScript", "Spring Security and REST API", "Services and JPA/Hibernate", "PostgreSQL and Flyway"],
     dataModel: "Foreign keys enforce relationships. The assignee can be null while a ticket is open. A composite foreign key ensures a comment event references a comment on the same ticket.",
-    decision: "React and the API share one HTTPS origin. Spring Security uses sessions, roles, and CSRF checks for writes, and the API scopes visibility per ticket. Hibernate uses @Version to detect concurrent updates and the API returns 409 on conflict. A failed event write rolls back the related change. In v0.1.1, the dashboard summary moved to a single SQL GROUP BY endpoint (/api/v1/tickets/summary) and isolated demo workspaces adopted ReentrantReadWriteLock for parallel read-only GET/HEAD requests while keeping writes, CSRF, reset, and cleanup exclusive. Docker Compose reproduces the local environment, and CI runs Testcontainers with a real PostgreSQL instance.",
+    decision: "React and the API share one HTTPS origin. Spring Security enforces sessions, roles, and CSRF checks on writes, while the API enforces per-ticket visibility. Hibernate uses @Version to detect concurrent updates and the API returns 409 on conflict. If recording an audit event fails, the entire ticket transaction rolls back. In v0.1.1, the dashboard summary moved to a single SQL GROUP BY endpoint (/api/v1/tickets/summary) and isolated demo workspaces adopted ReentrantReadWriteLock for parallel read-only GET/HEAD requests while keeping writes, CSRF, reset, and cleanup exclusive. Docker Compose reproduces the local environment, and CI runs Testcontainers with a real PostgreSQL instance.",
     credit: "I developed this personal project, defining its architecture, domain rules, role workflows, acceptance criteria, Railway/Neon hosting choices, and release approvals.",
     aiSupport: "Implementation, tests, and documentation were developed with AI assistance (Codex), recorded transparently in the development journal.",
     aiVerification: "The linked evidence includes the v0.1.1 main CI run, unit and integration tests, cross-browser checks, and measurements from the live deployment.",

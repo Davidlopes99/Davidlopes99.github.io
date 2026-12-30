@@ -26,7 +26,8 @@ const paths = {
   down: "M8 3v10M3.5 8.5 8 13l4.5-4.5",
   up: "M8 13V3M3.5 7.5 8 3l4.5 4.5",
   left: "M13 8H3M7.5 3.5 3 8l4.5 4.5",
-  right: "M3 8h10M8.5 3.5 13 8l-4.5 4.5"
+  right: "M3 8h10M8.5 3.5 13 8l-4.5 4.5",
+  expand: "M9.5 2.5h4v4M13.5 2.5 9 7M6.5 13.5h-4v-4M2.5 13.5 7 9"
 };
 const icon = (name) => name ? `<svg class="icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="${paths[name]}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>` : "";
 
@@ -96,21 +97,27 @@ ${header(lang, alternate, spy)}
 }
 
 /* ---------- verified technical SVG diagrams ---------- */
+function diagramDialog(lang) {
+  const t = copy[lang];
+  return `<dialog class="diagram-dialog" id="diagram-dialog" aria-labelledby="diagram-dialog-title">
+<div class="diagram-dialog-head"><h2 id="diagram-dialog-title">${escape(t.expandDiagram)}</h2><button type="button" class="btn btn-secondary btn-sm" data-diagram-close>${escape(t.closeDiagram)}</button></div>
+<p class="diagram-dialog-hint">${escape(t.diagramHint)}</p>
+<div class="diagram-dialog-stage" tabindex="0"></div></dialog>`;
+}
+
 function chinookErSvg(lang) {
   const t = copy[lang];
   const pt = lang === "pt";
-  const footer = pt
-    ? "Chinook · PostgreSQL 16 · pg_index · gerar_create_tables() · triggers & rollback"
-    : "Chinook · PostgreSQL 16 · pg_index · gerar_create_tables() · triggers & rollback";
+  const footer = "Chinook · PostgreSQL 16 · pg_index · gerar_create_tables() · triggers & rollback";
   const trigEmp = pt ? "trigger: datas válidas" : "trigger: valid dates";
   const procCust = pt ? "proc: email único" : "proc: unique email";
-  const trigInv = pt ? "trigger: SUM(unit_price × qty)" : "trigger: SUM(unit_price × qty)";
+  const trigInv = "trigger: SUM(unit_price × qty)";
+  const title = pt ? "Diagrama ER · Chinook (PostgreSQL 16)" : "ER Diagram · Chinook (PostgreSQL 16)";
   return `<div class="diagram-art diagram-art--er"><svg viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="${escape(t.schemaDiagramLabel)}" xmlns="http://www.w3.org/2000/svg">
 <rect width="640" height="360" fill="#0d192d"/>
-<text x="20" y="24" fill="#8fb8f0" font-family="'IBM Plex Mono',monospace" font-size="11" font-weight="500" letter-spacing="0.06em">ERD · CHINOOK (POSTGRESQL 16)</text>
-<text x="620" y="24" text-anchor="end" fill="#9fb2ce" font-family="'IBM Plex Mono',monospace" font-size="10">PK / FK · 1:N</text>
+<text x="20" y="24" fill="#8fb8f0" font-family="'IBM Plex Mono',monospace" font-size="11.5" font-weight="500" letter-spacing="0.06em">ERD · CHINOOK (POSTGRESQL 16)</text>
+<text x="620" y="24" text-anchor="end" fill="#9fb2ce" font-family="'IBM Plex Mono',monospace" font-size="10.5">PK / FK · 1:N</text>
 <line x1="20" y1="34" x2="620" y2="34" stroke="#22375a" stroke-width="1"/>
-<!-- Connectors (1:N orthogonal lines with crow's-foot markers) -->
 <!-- employee self-ref reports_to -->
 <path d="M102 58 V44 H196 V76 H184" fill="none" stroke="#52c7ff" stroke-width="1.3" stroke-dasharray="3 2"/>
 <rect x="116" y="37" width="76" height="13" rx="3" fill="#0d192d"/>
@@ -119,96 +126,96 @@ function chinookErSvg(lang) {
 <line x1="184" y1="102" x2="232" y2="102" stroke="#52c7ff" stroke-width="1.6"/>
 <line x1="191" y1="96" x2="191" y2="108" stroke="#52c7ff" stroke-width="1.5"/>
 <path d="M223 102 L232 96 M223 102 L232 108" fill="none" stroke="#52c7ff" stroke-width="1.5"/>
-<text x="208" y="94" text-anchor="middle" fill="#c7d8f2" font-family="'IBM Plex Mono',monospace" font-size="9">1 : N</text>
+<text x="208" y="94" text-anchor="middle" fill="#c7d8f2" font-family="'IBM Plex Mono',monospace" font-size="9.5">1 : N</text>
 <!-- customer (1) -> (N) invoice -->
 <line x1="406" y1="102" x2="454" y2="102" stroke="#52c7ff" stroke-width="1.6"/>
 <line x1="413" y1="96" x2="413" y2="108" stroke="#52c7ff" stroke-width="1.5"/>
 <path d="M445 102 L454 96 M445 102 L454 108" fill="none" stroke="#52c7ff" stroke-width="1.5"/>
-<text x="430" y="94" text-anchor="middle" fill="#c7d8f2" font-family="'IBM Plex Mono',monospace" font-size="9">1 : N</text>
+<text x="430" y="94" text-anchor="middle" fill="#c7d8f2" font-family="'IBM Plex Mono',monospace" font-size="9.5">1 : N</text>
 <!-- invoice (1) -> (N) invoice_line -->
 <line x1="536" y1="164" x2="536" y2="198" stroke="#52c7ff" stroke-width="1.6"/>
 <line x1="530" y1="171" x2="542" y2="171" stroke="#52c7ff" stroke-width="1.5"/>
 <path d="M536 189 L530 198 M536 189 L542 198" fill="none" stroke="#52c7ff" stroke-width="1.5"/>
-<text x="556" y="184" fill="#c7d8f2" font-family="'IBM Plex Mono',monospace" font-size="9">1 : N</text>
+<text x="556" y="184" fill="#c7d8f2" font-family="'IBM Plex Mono',monospace" font-size="9.5">1 : N</text>
 <!-- track (1) -> (N) invoice_line -->
 <line x1="296" y1="252" x2="380" y2="252" stroke="#52c7ff" stroke-width="1.6"/>
 <line x1="303" y1="246" x2="303" y2="258" stroke="#52c7ff" stroke-width="1.5"/>
 <path d="M371 252 L380 246 M371 252 L380 258" fill="none" stroke="#52c7ff" stroke-width="1.5"/>
-<text x="338" y="244" text-anchor="middle" fill="#c7d8f2" font-family="'IBM Plex Mono',monospace" font-size="9">1 : N</text>
+<text x="338" y="244" text-anchor="middle" fill="#c7d8f2" font-family="'IBM Plex Mono',monospace" font-size="9.5">1 : N</text>
 <!-- Table: employee -->
 <g transform="translate(20,58)">
 <rect width="164" height="106" rx="6" fill="#132642" stroke="#365583" stroke-width="1.4"/>
 <path d="M0 6 a6 6 0 0 1 6 -6 h152 a6 6 0 0 1 6 6 v20 h-164 z" fill="#1b3760"/>
-<text x="10" y="17" fill="#ffffff" font-family="'IBM Plex Mono',monospace" font-size="11.5" font-weight="600">employee</text>
-<text x="10" y="42" fill="#fbbf24" font-family="'IBM Plex Mono',monospace" font-size="10" font-weight="600">PK</text>
-<text x="30" y="42" fill="#e9eef9" font-family="'IBM Plex Mono',monospace" font-size="10.5">employee_id</text>
-<text x="10" y="59" fill="#52c7ff" font-family="'IBM Plex Mono',monospace" font-size="10" font-weight="600">FK</text>
-<text x="30" y="59" fill="#d3e0f4" font-family="'IBM Plex Mono',monospace" font-size="10.5">reports_to</text>
+<text x="10" y="17" fill="#ffffff" font-family="'IBM Plex Mono',monospace" font-size="12" font-weight="600">employee</text>
+<text x="10" y="42" fill="#fbbf24" font-family="'IBM Plex Mono',monospace" font-size="10.5" font-weight="600">PK</text>
+<text x="32" y="42" fill="#e9eef9" font-family="'IBM Plex Mono',monospace" font-size="11">employee_id</text>
+<text x="10" y="59" fill="#52c7ff" font-family="'IBM Plex Mono',monospace" font-size="10.5" font-weight="600">FK</text>
+<text x="32" y="59" fill="#d3e0f4" font-family="'IBM Plex Mono',monospace" font-size="11">reports_to</text>
 <text x="10" y="76" fill="#9fb2ce" font-family="'IBM Plex Mono',monospace" font-size="10">birth_date, hire_date</text>
-<text x="10" y="96" fill="#7dd3fc" font-family="'IBM Plex Sans',sans-serif" font-size="9.5">${escape(trigEmp)}</text>
+<text x="10" y="96" fill="#7dd3fc" font-family="'IBM Plex Sans',sans-serif" font-size="10">${escape(trigEmp)}</text>
 </g>
 <!-- Table: customer -->
 <g transform="translate(232,58)">
 <rect width="174" height="106" rx="6" fill="#132642" stroke="#365583" stroke-width="1.4"/>
 <path d="M0 6 a6 6 0 0 1 6 -6 h162 a6 6 0 0 1 6 6 v20 h-174 z" fill="#1b3760"/>
-<text x="10" y="17" fill="#ffffff" font-family="'IBM Plex Mono',monospace" font-size="11.5" font-weight="600">customer</text>
-<text x="10" y="42" fill="#fbbf24" font-family="'IBM Plex Mono',monospace" font-size="10" font-weight="600">PK</text>
-<text x="30" y="42" fill="#e9eef9" font-family="'IBM Plex Mono',monospace" font-size="10.5">customer_id</text>
-<text x="10" y="59" fill="#52c7ff" font-family="'IBM Plex Mono',monospace" font-size="10" font-weight="600">FK</text>
-<text x="30" y="59" fill="#d3e0f4" font-family="'IBM Plex Mono',monospace" font-size="10.5">support_rep_id</text>
+<text x="10" y="17" fill="#ffffff" font-family="'IBM Plex Mono',monospace" font-size="12" font-weight="600">customer</text>
+<text x="10" y="42" fill="#fbbf24" font-family="'IBM Plex Mono',monospace" font-size="10.5" font-weight="600">PK</text>
+<text x="32" y="42" fill="#e9eef9" font-family="'IBM Plex Mono',monospace" font-size="11">customer_id</text>
+<text x="10" y="59" fill="#52c7ff" font-family="'IBM Plex Mono',monospace" font-size="10.5" font-weight="600">FK</text>
+<text x="32" y="59" fill="#d3e0f4" font-family="'IBM Plex Mono',monospace" font-size="11">support_rep_id</text>
 <text x="10" y="76" fill="#9fb2ce" font-family="'IBM Plex Mono',monospace" font-size="10">email (UNIQUE, NOT NULL)</text>
-<text x="10" y="96" fill="#7dd3fc" font-family="'IBM Plex Sans',sans-serif" font-size="9.5">${escape(procCust)}</text>
+<text x="10" y="96" fill="#7dd3fc" font-family="'IBM Plex Sans',sans-serif" font-size="10">${escape(procCust)}</text>
 </g>
 <!-- Table: invoice -->
 <g transform="translate(454,58)">
 <rect width="166" height="106" rx="6" fill="#132642" stroke="#4f83cc" stroke-width="1.6"/>
 <path d="M0 6 a6 6 0 0 1 6 -6 h154 a6 6 0 0 1 6 6 v20 h-166 z" fill="#1f4275"/>
-<text x="10" y="17" fill="#ffffff" font-family="'IBM Plex Mono',monospace" font-size="11.5" font-weight="600">invoice</text>
-<text x="10" y="42" fill="#fbbf24" font-family="'IBM Plex Mono',monospace" font-size="10" font-weight="600">PK</text>
-<text x="30" y="42" fill="#e9eef9" font-family="'IBM Plex Mono',monospace" font-size="10.5">invoice_id</text>
-<text x="10" y="59" fill="#52c7ff" font-family="'IBM Plex Mono',monospace" font-size="10" font-weight="600">FK</text>
-<text x="30" y="59" fill="#d3e0f4" font-family="'IBM Plex Mono',monospace" font-size="10.5">customer_id</text>
+<text x="10" y="17" fill="#ffffff" font-family="'IBM Plex Mono',monospace" font-size="12" font-weight="600">invoice</text>
+<text x="10" y="42" fill="#fbbf24" font-family="'IBM Plex Mono',monospace" font-size="10.5" font-weight="600">PK</text>
+<text x="32" y="42" fill="#e9eef9" font-family="'IBM Plex Mono',monospace" font-size="11">invoice_id</text>
+<text x="10" y="59" fill="#52c7ff" font-family="'IBM Plex Mono',monospace" font-size="10.5" font-weight="600">FK</text>
+<text x="32" y="59" fill="#d3e0f4" font-family="'IBM Plex Mono',monospace" font-size="11">customer_id</text>
 <text x="10" y="76" fill="#e9eef9" font-family="'IBM Plex Mono',monospace" font-size="10">total (NUMERIC)</text>
-<text x="10" y="96" fill="#7dd3fc" font-family="'IBM Plex Sans',sans-serif" font-size="9.5">${escape(trigInv)}</text>
+<text x="10" y="96" fill="#7dd3fc" font-family="'IBM Plex Sans',sans-serif" font-size="10">${escape(trigInv)}</text>
 </g>
 <!-- Table: track -->
 <g transform="translate(150,208)">
 <rect width="146" height="84" rx="6" fill="#132642" stroke="#365583" stroke-width="1.4"/>
 <path d="M0 6 a6 6 0 0 1 6 -6 h134 a6 6 0 0 1 6 6 v20 h-146 z" fill="#1b3760"/>
-<text x="10" y="17" fill="#ffffff" font-family="'IBM Plex Mono',monospace" font-size="11.5" font-weight="600">track</text>
-<text x="10" y="44" fill="#fbbf24" font-family="'IBM Plex Mono',monospace" font-size="10" font-weight="600">PK</text>
-<text x="30" y="44" fill="#e9eef9" font-family="'IBM Plex Mono',monospace" font-size="10.5">track_id</text>
+<text x="10" y="17" fill="#ffffff" font-family="'IBM Plex Mono',monospace" font-size="12" font-weight="600">track</text>
+<text x="10" y="44" fill="#fbbf24" font-family="'IBM Plex Mono',monospace" font-size="10.5" font-weight="600">PK</text>
+<text x="32" y="44" fill="#e9eef9" font-family="'IBM Plex Mono',monospace" font-size="11">track_id</text>
 <text x="10" y="64" fill="#9fb2ce" font-family="'IBM Plex Mono',monospace" font-size="10">name, unit_price</text>
 </g>
 <!-- Table: invoice_line -->
 <g transform="translate(380,198)">
 <rect width="240" height="106" rx="6" fill="#132642" stroke="#4f83cc" stroke-width="1.6"/>
 <path d="M0 6 a6 6 0 0 1 6 -6 h228 a6 6 0 0 1 6 6 v20 h-240 z" fill="#1f4275"/>
-<text x="10" y="17" fill="#ffffff" font-family="'IBM Plex Mono',monospace" font-size="11.5" font-weight="600">invoice_line</text>
-<text x="10" y="42" fill="#fbbf24" font-family="'IBM Plex Mono',monospace" font-size="10" font-weight="600">PK</text>
-<text x="30" y="42" fill="#e9eef9" font-family="'IBM Plex Mono',monospace" font-size="10.5">invoice_line_id</text>
-<text x="10" y="59" fill="#52c7ff" font-family="'IBM Plex Mono',monospace" font-size="10" font-weight="600">FK</text>
-<text x="30" y="59" fill="#d3e0f4" font-family="'IBM Plex Mono',monospace" font-size="10.5">invoice_id → invoice</text>
-<text x="10" y="76" fill="#52c7ff" font-family="'IBM Plex Mono',monospace" font-size="10" font-weight="600">FK</text>
-<text x="30" y="76" fill="#d3e0f4" font-family="'IBM Plex Mono',monospace" font-size="10.5">track_id → track</text>
+<text x="10" y="17" fill="#ffffff" font-family="'IBM Plex Mono',monospace" font-size="12" font-weight="600">invoice_line</text>
+<text x="10" y="42" fill="#fbbf24" font-family="'IBM Plex Mono',monospace" font-size="10.5" font-weight="600">PK</text>
+<text x="32" y="42" fill="#e9eef9" font-family="'IBM Plex Mono',monospace" font-size="11">invoice_line_id</text>
+<text x="10" y="59" fill="#52c7ff" font-family="'IBM Plex Mono',monospace" font-size="10.5" font-weight="600">FK</text>
+<text x="32" y="59" fill="#d3e0f4" font-family="'IBM Plex Mono',monospace" font-size="11">invoice_id → invoice</text>
+<text x="10" y="76" fill="#52c7ff" font-family="'IBM Plex Mono',monospace" font-size="10.5" font-weight="600">FK</text>
+<text x="32" y="76" fill="#d3e0f4" font-family="'IBM Plex Mono',monospace" font-size="11">track_id → track</text>
 <text x="10" y="94" fill="#9fb2ce" font-family="'IBM Plex Mono',monospace" font-size="10">unit_price, quantity</text>
 </g>
 <!-- Catalog & DDL highlight badge -->
 <rect x="20" y="218" width="110" height="64" rx="6" fill="#0f213b" stroke="#2c4b78" stroke-width="1.2" stroke-dasharray="4 3"/>
 <text x="30" y="238" fill="#52c7ff" font-family="'IBM Plex Mono',monospace" font-size="9.5" font-weight="600">${pt ? "SQL · CATÁLOGO" : "SQL · CATALOG"}</text>
-<text x="30" y="255" fill="#d3e0f4" font-family="'IBM Plex Mono',monospace" font-size="9.5">pg_index</text>
-<text x="30" y="270" fill="#d3e0f4" font-family="'IBM Plex Mono',monospace" font-size="9.5">DDL generator</text>
+<text x="30" y="255" fill="#d3e0f4" font-family="'IBM Plex Mono',monospace" font-size="10">pg_index</text>
+<text x="30" y="271" fill="#d3e0f4" font-family="'IBM Plex Mono',monospace" font-size="10">DDL generator</text>
 <!-- Footer -->
 <line x1="20" y1="322" x2="620" y2="322" stroke="#22375a" stroke-width="1"/>
 <text x="20" y="343" fill="#b9c8e0" font-family="'IBM Plex Mono',monospace" font-size="10.5">${escape(footer)}</text>
-</svg></div>`;
+</svg><button type="button" class="diagram-expand" data-diagram-expand data-diagram-title="${escape(title)}">${escape(t.expandDiagram)}${icon("expand")}</button></div>`;
 }
 
 function parallelArchSvg(lang) {
   const t = copy[lang];
   const pt = lang === "pt";
   const header = pt ? "CONCORRÊNCIA EM C · OPENMP & MPI" : "CONCURRENCY IN C · OPENMP & MPI";
-  const ompTitle = pt ? "OpenMP · Odd-Even Sort" : "OpenMP · Odd-Even Sort";
+  const ompTitle = "OpenMP · Odd-Even Sort";
   const evenLbl = pt ? "Fase par · pares disjuntos" : "Even phase · disjoint pairs";
   const barLbl = pt ? "barreira de sincronização" : "synchronization barrier";
   const oddLbl = pt ? "Fase ímpar · pares deslocados" : "Odd phase · shifted pairs";
@@ -221,74 +228,68 @@ function parallelArchSvg(lang) {
   const footer = pt
     ? "Análise completa e medianas de 7 execuções no estudo de caso"
     : "Full benchmark table (medians of 7 trials) inside the case study";
+  const title = pt ? "Arquitetura · Programação Paralela (OpenMP & MPI)" : "Architecture · Parallel Programming Lab (OpenMP & MPI)";
   return `<div class="diagram-art diagram-art--parallel"><svg viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="${escape(t.parallelDiagramLabel)}" xmlns="http://www.w3.org/2000/svg">
 <rect width="640" height="360" fill="#0d192d"/>
-<text x="20" y="24" fill="#8fb8f0" font-family="'IBM Plex Mono',monospace" font-size="11" font-weight="500" letter-spacing="0.06em">${escape(header)}</text>
-<text x="620" y="24" text-anchor="end" fill="#9fb2ce" font-family="'IBM Plex Mono',monospace" font-size="10">C · GCC · CI</text>
+<text x="20" y="24" fill="#8fb8f0" font-family="'IBM Plex Mono',monospace" font-size="11.5" font-weight="500" letter-spacing="0.06em">${escape(header)}</text>
+<text x="620" y="24" text-anchor="end" fill="#9fb2ce" font-family="'IBM Plex Mono',monospace" font-size="10.5">C · GCC · CI</text>
 <line x1="20" y1="34" x2="620" y2="34" stroke="#22375a" stroke-width="1"/>
 <!-- Left card: OpenMP Odd-Even -->
 <rect x="20" y="48" width="290" height="258" rx="8" fill="#132642" stroke="#365583" stroke-width="1.4"/>
-<text x="36" y="72" fill="#ffffff" font-family="'IBM Plex Mono',monospace" font-size="12" font-weight="600">${escape(ompTitle)}</text>
-<text x="36" y="96" fill="#9fb2ce" font-family="'IBM Plex Sans',sans-serif" font-size="10.5">${escape(evenLbl)}</text>
-<!-- Even pairs -->
+<text x="36" y="72" fill="#ffffff" font-family="'IBM Plex Mono',monospace" font-size="12.5" font-weight="600">${escape(ompTitle)}</text>
+<text x="36" y="96" fill="#9fb2ce" font-family="'IBM Plex Sans',sans-serif" font-size="11">${escape(evenLbl)}</text>
 <g transform="translate(36,106)">
 <rect x="0" y="0" width="56" height="28" rx="4" fill="#1b3c6b" stroke="#52c7ff" stroke-width="1.2"/>
-<text x="28" y="18" text-anchor="middle" fill="#e9eef9" font-family="'IBM Plex Mono',monospace" font-size="10.5">(0, 1)</text>
+<text x="28" y="18" text-anchor="middle" fill="#e9eef9" font-family="'IBM Plex Mono',monospace" font-size="11">(0, 1)</text>
 <rect x="66" y="0" width="56" height="28" rx="4" fill="#1b3c6b" stroke="#52c7ff" stroke-width="1.2"/>
-<text x="94" y="18" text-anchor="middle" fill="#e9eef9" font-family="'IBM Plex Mono',monospace" font-size="10.5">(2, 3)</text>
+<text x="94" y="18" text-anchor="middle" fill="#e9eef9" font-family="'IBM Plex Mono',monospace" font-size="11">(2, 3)</text>
 <rect x="132" y="0" width="56" height="28" rx="4" fill="#1b3c6b" stroke="#52c7ff" stroke-width="1.2"/>
-<text x="160" y="18" text-anchor="middle" fill="#e9eef9" font-family="'IBM Plex Mono',monospace" font-size="10.5">(4, 5)</text>
+<text x="160" y="18" text-anchor="middle" fill="#e9eef9" font-family="'IBM Plex Mono',monospace" font-size="11">(4, 5)</text>
 <rect x="198" y="0" width="60" height="28" rx="4" fill="#1b3c6b" stroke="#52c7ff" stroke-width="1.2"/>
-<text x="228" y="18" text-anchor="middle" fill="#e9eef9" font-family="'IBM Plex Mono',monospace" font-size="10.5">(6, 7)</text>
+<text x="228" y="18" text-anchor="middle" fill="#e9eef9" font-family="'IBM Plex Mono',monospace" font-size="11">(6, 7)</text>
 </g>
-<!-- Barrier -->
 <line x1="36" y1="158" x2="294" y2="158" stroke="#fbbf24" stroke-width="1.4" stroke-dasharray="5 3"/>
-<rect x="82" y="148" width="166" height="20" rx="10" fill="#0d192d" stroke="#fbbf24" stroke-width="1"/>
-<text x="165" y="161.5" text-anchor="middle" fill="#fde68a" font-family="'IBM Plex Mono',monospace" font-size="9.5">${escape(barLbl)}</text>
-<!-- Odd pairs -->
-<text x="36" y="192" fill="#9fb2ce" font-family="'IBM Plex Sans',sans-serif" font-size="10.5">${escape(oddLbl)}</text>
+<rect x="78" y="148" width="174" height="20" rx="10" fill="#0d192d" stroke="#fbbf24" stroke-width="1"/>
+<text x="165" y="161.5" text-anchor="middle" fill="#fde68a" font-family="'IBM Plex Mono',monospace" font-size="10">${escape(barLbl)}</text>
+<text x="36" y="192" fill="#9fb2ce" font-family="'IBM Plex Sans',sans-serif" font-size="11">${escape(oddLbl)}</text>
 <g transform="translate(36,202)">
 <rect x="33" y="0" width="56" height="28" rx="4" fill="#19335c" stroke="#7dd3fc" stroke-width="1.2"/>
-<text x="61" y="18" text-anchor="middle" fill="#e9eef9" font-family="'IBM Plex Mono',monospace" font-size="10.5">(1, 2)</text>
+<text x="61" y="18" text-anchor="middle" fill="#e9eef9" font-family="'IBM Plex Mono',monospace" font-size="11">(1, 2)</text>
 <rect x="99" y="0" width="56" height="28" rx="4" fill="#19335c" stroke="#7dd3fc" stroke-width="1.2"/>
-<text x="127" y="18" text-anchor="middle" fill="#e9eef9" font-family="'IBM Plex Mono',monospace" font-size="10.5">(3, 4)</text>
+<text x="127" y="18" text-anchor="middle" fill="#e9eef9" font-family="'IBM Plex Mono',monospace" font-size="11">(3, 4)</text>
 <rect x="165" y="0" width="56" height="28" rx="4" fill="#19335c" stroke="#7dd3fc" stroke-width="1.2"/>
-<text x="193" y="18" text-anchor="middle" fill="#e9eef9" font-family="'IBM Plex Mono',monospace" font-size="10.5">(5, 6)</text>
+<text x="193" y="18" text-anchor="middle" fill="#e9eef9" font-family="'IBM Plex Mono',monospace" font-size="11">(5, 6)</text>
 </g>
 <rect x="36" y="252" width="258" height="36" rx="5" fill="#0f213b" stroke="#2c4b78" stroke-width="1"/>
-<text x="165" y="274" text-anchor="middle" fill="#c7d8f2" font-family="'IBM Plex Sans',sans-serif" font-size="10.5">${escape(ompNote)}</text>
+<text x="165" y="274" text-anchor="middle" fill="#c7d8f2" font-family="'IBM Plex Sans',sans-serif" font-size="11">${escape(ompNote)}</text>
 <!-- Right card: MPI Coordinator & Workers -->
 <rect x="330" y="48" width="290" height="258" rx="8" fill="#132642" stroke="#365583" stroke-width="1.4"/>
-<text x="346" y="72" fill="#ffffff" font-family="'IBM Plex Mono',monospace" font-size="12" font-weight="600">${escape(mpiTitle)}</text>
-<!-- Coordinator -->
+<text x="346" y="72" fill="#ffffff" font-family="'IBM Plex Mono',monospace" font-size="12.5" font-weight="600">${escape(mpiTitle)}</text>
 <rect x="382" y="90" width="186" height="34" rx="6" fill="#1f4275" stroke="#52c7ff" stroke-width="1.4"/>
-<text x="475" y="111" text-anchor="middle" fill="#ffffff" font-family="'IBM Plex Mono',monospace" font-size="11" font-weight="600">${escape(rank0)}</text>
-<!-- Message arrows -->
+<text x="475" y="111" text-anchor="middle" fill="#ffffff" font-family="'IBM Plex Mono',monospace" font-size="11.5" font-weight="600">${escape(rank0)}</text>
 <path d="M430 124 V148 H386 V174" fill="none" stroke="#52c7ff" stroke-width="1.5"/>
 <path d="M475 124 V174" fill="none" stroke="#52c7ff" stroke-width="1.5"/>
 <path d="M520 124 V148 H564 V174" fill="none" stroke="#52c7ff" stroke-width="1.5"/>
 <rect x="352" y="138" width="108" height="18" rx="4" fill="#0d192d" stroke="#2c4b78"/>
-<text x="406" y="150.5" text-anchor="middle" fill="#8ecaff" font-family="'IBM Plex Mono',monospace" font-size="9">${escape(staticLbl)}</text>
+<text x="406" y="150.5" text-anchor="middle" fill="#8ecaff" font-family="'IBM Plex Mono',monospace" font-size="9.5">${escape(staticLbl)}</text>
 <rect x="490" y="138" width="108" height="18" rx="4" fill="#0d192d" stroke="#2c4b78"/>
-<text x="544" y="150.5" text-anchor="middle" fill="#fde68a" font-family="'IBM Plex Mono',monospace" font-size="9">${escape(dynLbl)}</text>
-<!-- Worker ranks -->
+<text x="544" y="150.5" text-anchor="middle" fill="#fde68a" font-family="'IBM Plex Mono',monospace" font-size="9.5">${escape(dynLbl)}</text>
 <g transform="translate(346,174)">
 <rect x="0" y="0" width="76" height="54" rx="5" fill="#19335c" stroke="#4f83cc" stroke-width="1.2"/>
-<text x="38" y="23" text-anchor="middle" fill="#ffffff" font-family="'IBM Plex Mono',monospace" font-size="10.5" font-weight="600">Rank 1</text>
-<text x="38" y="40" text-anchor="middle" fill="#9fb2ce" font-family="'IBM Plex Mono',monospace" font-size="9.5">Send/Recv</text>
+<text x="38" y="23" text-anchor="middle" fill="#ffffff" font-family="'IBM Plex Mono',monospace" font-size="11" font-weight="600">Rank 1</text>
+<text x="38" y="40" text-anchor="middle" fill="#9fb2ce" font-family="'IBM Plex Mono',monospace" font-size="10">Send/Recv</text>
 <rect x="91" y="0" width="76" height="54" rx="5" fill="#19335c" stroke="#4f83cc" stroke-width="1.2"/>
-<text x="129" y="23" text-anchor="middle" fill="#ffffff" font-family="'IBM Plex Mono',monospace" font-size="10.5" font-weight="600">Rank 2</text>
-<text x="129" y="40" text-anchor="middle" fill="#9fb2ce" font-family="'IBM Plex Mono',monospace" font-size="9.5">Rsend/Ssend</text>
+<text x="129" y="23" text-anchor="middle" fill="#ffffff" font-family="'IBM Plex Mono',monospace" font-size="11" font-weight="600">Rank 2</text>
+<text x="129" y="40" text-anchor="middle" fill="#9fb2ce" font-family="'IBM Plex Mono',monospace" font-size="10">Rsend/Ssend</text>
 <rect x="182" y="0" width="76" height="54" rx="5" fill="#19335c" stroke="#4f83cc" stroke-width="1.2"/>
-<text x="220" y="23" text-anchor="middle" fill="#ffffff" font-family="'IBM Plex Mono',monospace" font-size="10.5" font-weight="600">Rank 3</text>
-<text x="220" y="40" text-anchor="middle" fill="#9fb2ce" font-family="'IBM Plex Mono',monospace" font-size="9.5">Isend/Bsend</text>
+<text x="220" y="23" text-anchor="middle" fill="#ffffff" font-family="'IBM Plex Mono',monospace" font-size="11" font-weight="600">Rank 3</text>
+<text x="220" y="40" text-anchor="middle" fill="#9fb2ce" font-family="'IBM Plex Mono',monospace" font-size="10">Isend/Bsend</text>
 </g>
 <rect x="346" y="252" width="258" height="36" rx="5" fill="#0f213b" stroke="#2c4b78" stroke-width="1"/>
-<text x="475" y="274" text-anchor="middle" fill="#7dd3fc" font-family="'IBM Plex Sans',sans-serif" font-size="10.5" font-weight="500">${escape(mpiNote)}</text>
-<!-- Footer -->
+<text x="475" y="274" text-anchor="middle" fill="#7dd3fc" font-family="'IBM Plex Sans',sans-serif" font-size="11" font-weight="500">${escape(mpiNote)}</text>
 <line x1="20" y1="322" x2="620" y2="322" stroke="#22375a" stroke-width="1"/>
 <text x="20" y="343" fill="#b9c8e0" font-family="'IBM Plex Mono',monospace" font-size="10.5">${escape(footer)}</text>
-</svg></div>`;
+</svg><button type="button" class="diagram-expand" data-diagram-expand data-diagram-title="${escape(title)}">${escape(t.expandDiagram)}${icon("expand")}</button></div>`;
 }
 
 /* ---------- project visuals and cards ---------- */
@@ -296,7 +297,7 @@ function illustration(project, lang, eager = false, context = "card") { // eager
   const t = copy[lang];
   if (project.image) {
     const [width, height] = project.imageSize ?? [1050, 650];
-    return image(project.image, project[lang].alt, width, height, eager ? "high" : "lazy");
+    return image(pick(project.image, lang), project[lang].alt, width, height, eager ? "high" : "lazy");
   }
   if (project.visual === "benchmark") {
     if (context === "card") return parallelArchSvg(lang);
@@ -320,9 +321,7 @@ function projectCard(project, lang, variant) {
     : `<div class="project-visual project-visual--diagram">${illustration(project, lang, false, "card")}</div>`;
   const compact = variant === "compact";
   const videoLink = project.video
-    ? (project.id === "mediavault"
-      ? link(t.watchVideo, url + "#walkthrough", "btn btn-secondary", labelled(t.demoVideo, name))
-      : link(t.watchVideo, url + "#walkthrough", "text-link", labelled(t.demoVideo, name)))
+    ? link(t.watchVideo, url + "#walkthrough", "btn btn-secondary", labelled(t.demoVideo, name))
     : "";
   return `<article class="project-card project-card--${variant} reveal" id="${project.id}">
 ${visual}
@@ -330,7 +329,7 @@ ${visual}
 <h3>${link(name, url)}</h3><p class="project-intro">${escape(data.intro)}</p>
 <div class="differential"><p class="label">${t.differential}</p><p>${escape(data.differential)}</p></div>
 ${!compact && data.note ? `<p class="hint">${escape(data.note)}</p>` : ""}${tagList(project)}
-<div class="project-links">${project.demo ? link(t.demo, demoUrl(project, lang), "btn btn-primary", labelled(t.demo, name), "ext") : ""}${project.id === "mediavault" ? videoLink : ""}${link(t.details, url, "btn btn-secondary", labelled(t.details, name))}${project.id !== "mediavault" ? videoLink : ""}${project.repo ? link(t.source, project.repo, "text-link", labelled(t.source, name), "ext") : ""}</div></div></article>`;
+<div class="project-links">${project.demo ? link(t.demo, demoUrl(project, lang), "btn btn-primary", labelled(t.demo, name), "ext") : ""}${videoLink}${link(t.details, url, "btn btn-secondary", labelled(t.details, name))}${project.repo ? link(t.source, project.repo, "text-link", labelled(t.source, name), "ext") : ""}</div></div></article>`;
 }
 
 function quickItem(project, lang) {
@@ -338,14 +337,12 @@ function quickItem(project, lang) {
   const name = titleFor(project, lang);
   const url = caseUrl(project, lang);
   const [width, height] = project.imageSize ?? [360, 240];
-  const preview = project.thumb ? image(project.thumb, "", 360, Math.round(360 * height / width), "auto") : `<span>${escape(project.tags[0])}</span>`;
+  const preview = project.thumb ? image(pick(project.thumb, lang), "", 360, Math.round(360 * height / width), "auto") : `<span>${escape(project.tags[0])}</span>`;
   const primaryBtn = project.demo
     ? link(t.quickDemo, demoUrl(project, lang), "btn btn-primary btn-sm", labelled(t.demo, name), "ext")
     : link("SQL", url, "btn btn-primary btn-sm", labelled("SQL", name));
   const secondaryAction = project.video
-    ? (project.id === "mediavault"
-      ? link(t.quickVideo, url + "#walkthrough", "btn btn-secondary btn-sm", labelled(t.demoVideo, name))
-      : link(t.quickVideo, url + "#walkthrough", "text-link quick-video", labelled(t.demoVideo, name)))
+    ? link(t.quickVideo, url + "#walkthrough", "btn btn-secondary btn-sm", labelled(t.demoVideo, name))
     : "";
   return `<li class="quick-item"><a class="quick-thumb${project.id === "servicedesk" ? " quick-thumb--surface" : ""}" href="${url}" tabindex="-1" aria-hidden="true">${preview}</a>
 <div class="quick-text"><p class="quick-name">${link(name, url)}</p><p class="quick-category">${escape(project[lang].category)}</p><p class="quick-stack">${project.tags.slice(0, 3).map(escape).join(" · ")}</p></div>
@@ -379,7 +376,6 @@ export function landing(lang) {
 <div><h1 id="hero-title">David Lopes</h1><p class="hero-role">${t.role}</p></div></div>
 <p class="availability">${t.availability}</p>
 <ul class="hero-credentials" aria-label="${t.credentialsLabel}">${t.credentials.map((item) => `<li>${escape(item)}</li>`).join("")}</ul>
-<ul class="focus" aria-label="${t.focusLabel}">${t.focus.map((item) => `<li>${escape(item)}</li>`).join("")}</ul>
 <p class="lead">${t.intro}</p>
 <div class="actions">${link(t.resume, site.resumeByLang[lang], "btn btn-primary btn-lg", `download hreflang="${t.html}"`, "down")}${link(t.explore, "#work", "btn btn-secondary btn-lg")}${link("GitHub", github, "btn btn-secondary btn-lg", "", "ext")}</div>
 <div class="hero-direct">${link("LinkedIn", linkedin, "text-link", "", "ext")}<span aria-hidden="true">·</span>${link(site.email, "mailto:" + site.email, "text-link")}</div></div>
@@ -391,13 +387,14 @@ export function landing(lang) {
 <div class="reveal"><p class="kicker">${t.researchKicker}</p><h2 id="research-title">${t.research}</h2><p class="section-lead">${t.university}</p></div>
 <div class="reveal"><p>${t.researchText}</p><p class="research-pub">${t.researchPublication}</p>
 <ul class="text-links"><li>${link(t.pingaDoi, pingaDoi, "", "", "ext")}</li><li>${link(t.pingaPaper, pingaPaper, "", "", "ext")}</li><li>${link(t.merged, merged, "", "", "ext")}</li><li>${link(t.researchRecord, researchRecord, "", "", "ext")}</li><li>${link(t.institution, institutional, "", "", "ext")}</li><li>${link(t.paper, paper, "", "", "ext")}</li></ul></div></div></section>
-<section class="wrap section rule section--tight" id="more" aria-labelledby="more-title">${sectionHead("more", t.moreKicker, t.more, t.moreLead)}
+<section class="wrap section rule section--tight" id="more" data-nav-section="work" aria-labelledby="more-title">${sectionHead("more", t.moreKicker, t.more, t.moreLead)}
 <div class="project-grid project-grid--compact">${secondary.map((project) => projectCard(project, lang, "compact")).join("")}</div></section>
 <section class="wrap section rule" id="about" aria-labelledby="about-title">${sectionHead("about", t.aboutKicker, t.about, t.aboutLead)}
 <dl class="profile profile--inline reveal">${t.profile.map(([label, value]) => `<div><dt>${escape(label)}</dt><dd>${escape(value)}</dd></div>`).join("")}</dl>
 <div class="skills" id="skills"><div class="skill-grid">${skillGroups.map((group) => skillCard(group, lang)).join("")}</div></div></section>
 <section class="wrap contact-wrap" id="contact" aria-labelledby="contact-title"><div class="contact-card reveal"><div><p class="kicker">${t.contactKicker}</p><h2 id="contact-title">${t.contact}</h2><p>${t.contactText}</p></div>
-<div class="contact-actions">${link(site.email, "mailto:" + site.email, "btn btn-accent btn-lg")}${link("LinkedIn", linkedin, "btn btn-outline btn-lg", "", "ext")}${link(t.resume, site.resumeByLang[lang], "btn btn-outline btn-lg", `download hreflang="${t.html}"`, "down")}</div></div></section>`
+<div class="contact-actions">${link(site.email, "mailto:" + site.email, "btn btn-accent btn-lg")}${link("LinkedIn", linkedin, "btn btn-outline btn-lg", "", "ext")}${link(t.resume, site.resumeByLang[lang], "btn btn-outline btn-lg", `download hreflang="${t.html}"`, "down")}</div></div></section>
+${diagramDialog(lang)}`
   };
 }
 
@@ -439,7 +436,7 @@ ${project.webAdaptation ? `<div class="alt-demo"><p>${t.adaptNote}</p>${link(t.a
   } else if (project.demo && shots[0]) {
     const [width, height] = shots[0].size;
     media = `<section class="case-block demo-panel" id="demo" aria-labelledby="demo-title">
-<a class="poster${project.id === "servicedesk" ? " poster--surface" : ""}" href="${escape(demoUrl(project, lang))}" tabindex="-1" aria-hidden="true">${image(shots[0].image, shots[0][lang].alt, width, height, "high")}</a>
+<a class="poster${project.id === "servicedesk" ? " poster--surface" : ""}" href="${escape(demoUrl(project, lang))}" tabindex="-1" aria-hidden="true">${image(pick(shots[0].image, lang), shots[0][lang].alt, width, height, "high")}</a>
 <div class="demo-copy"><p class="badge">${t.interactive}</p><h2 id="demo-title">${t.demoPanelTitle}</h2><p>${t.demoPanelText}</p>${data.note ? `<p class="hint">${escape(data.note)}</p>` : ""}
 <div class="actions">${link(t.demo, demoUrl(project, lang), "btn btn-primary btn-lg", labelled(t.demo, name), "ext")}${project.video ? link(t.watchVideo, "#walkthrough", "btn btn-secondary btn-lg") : ""}${project.repo ? link(t.source, project.repo, "btn btn-secondary btn-lg", "", "ext") : ""}</div></div></section>`;
   } else {
@@ -447,7 +444,7 @@ ${project.webAdaptation ? `<div class="alt-demo"><p>${t.adaptNote}</p>${link(t.a
   }
 
   const gallery = extraShots.length ? `<section class="case-block" id="captures" aria-labelledby="captures-title"><h2 id="captures-title" class="block-title">${t.sections.captures}</h2>
-<div class="gallery gallery--${extraShots.length}">${extraShots.map((shot) => `<figure class="shot">${image(shot.image, shot[lang].alt, shot.size[0], shot.size[1])}${shot[lang].caption ? `<figcaption>${escape(shot[lang].caption)}</figcaption>` : ""}</figure>`).join("")}</div></section>` : "";
+<div class="gallery gallery--${extraShots.length}">${extraShots.map((shot) => `<figure class="shot">${image(pick(shot.image, lang), shot[lang].alt, shot.size[0], shot.size[1])}${shot[lang].caption ? `<figcaption>${escape(shot[lang].caption)}</figcaption>` : ""}</figure>`).join("")}</div></section>` : "";
 
   const backend = project.backend ? `<div class="case-evidence">
 <h3>${t.dataModel}</h3><ul class="relations">${project.backend.relations.map(([owner, child, key]) => `<li><code>${escape(owner)}</code><span>1 → N</span><code>${escape(child)}</code><small>${escape(key)}</small></li>`).join("")}</ul>
@@ -456,9 +453,10 @@ ${project.webAdaptation ? `<div class="alt-demo"><p>${t.adaptNote}</p>${link(t.a
 </div>` : "";
   const references = project.references ? `<div class="case-evidence"><h3>${t.references}</h3><ul class="points points--plain">${project.references.map(([url, pt, en]) => `<li>${link(lang === "pt" ? pt : en, url, "", "", "ext")}</li>`).join("")}</ul></div>` : "";
   const video = project.video ? `<section class="case-block" id="walkthrough" aria-labelledby="walkthrough-title"><h2 class="block-title" id="walkthrough-title">${t.demoVideo}</h2>
-<video class="case-video" controls playsinline preload="none" poster="/images/${escape(project.image)}" aria-describedby="walkthrough-description"><source src="${escape(project.video)}" type="video/webm">${link(t.demoVideo, project.video)}</video>
+<video class="case-video" controls playsinline preload="none" poster="/images/${escape(pick(project.image, lang))}" aria-describedby="walkthrough-description"><source src="${escape(project.video)}" type="video/webm">${link(t.demoVideo, project.video)}</video>
 <p id="walkthrough-description" class="hint">${escape(data.videoDescription)}</p></section>` : "";
   const featuresBlock = data.features?.length ? `<div class="case-features"><h3>${t.featuresHeading}</h3>${list(data.features)}</div>` : "";
+  const needsDialog = project.visual === "schema";
 
   return `<article class="wrap case"><header class="case-hero"><div class="case-intro">${link(t.back, home(lang) + "#work", "back", "", "left")}
 <p class="eyebrow">${escape(data.category)}</p><h1>${escape(name)}</h1><p class="lead">${escape(data.intro)}</p>
@@ -478,7 +476,7 @@ ${media}${video}${gallery}
 ${data.nextStep ? `<div class="case-next"><h3>${t.nextSteps}</h3><p>${escape(data.nextStep)}</p></div>` : ""}</section>
 </div></div>
 ${neighbours.length ? `<nav class="pager" aria-label="${t.pager}">${neighbours.map(([rel, target, label, ico]) => `<a class="pager-link pager-link--${rel}" rel="${rel}" href="${caseUrl(target, lang)}"><span class="pager-label">${rel === "prev" ? icon(ico) : ""}${label}${rel === "next" ? icon(ico) : ""}</span><span class="pager-name">${escape(titleFor(target, lang))}</span></a>`).join("")}</nav>` : ""}
-</article>`;
+${needsDialog ? diagramDialog(lang) : ""}</article>`;
 }
 
 export function notFound(lang) {

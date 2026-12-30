@@ -52,10 +52,10 @@ export const projects = [
     },
     en: {
       category: "Applied research · PIBIC/CNPq · UFF",
-      differential: "Live PinGODOT Manager inside Godot (loaded on demand) + zero-WebGL browser trace explorer.", alt: "Coin Rush session showing the ship, coins, and hazards in the arena",
-      note: "Bilingual (PT/EN), on-demand loading, and automatic WebGL 2 fallback.",
-      intro: "Scientific research tool (PIBIC/CNPq UFF · SBGames 2026 first author) linking gameplay actions, signals, and state changes into directed PROV-DM graphs.",
-      problem: "A chronological log shows that a player collected a coin. Provenance links the event to its object (Agent), executed signal or handler (Activity), and resulting state (Entity) via directed causal edges, helping investigate gameplay outcomes and verify instrumentation coverage.",
+      differential: "Live PinGODOT Manager inside Godot (loaded on demand) and a browser trace explorer that works without WebGL.", alt: "Coin Rush session showing the ship, coins, and hazards in the arena",
+      note: "Bilingual (PT/EN), loaded on demand, with automatic fallback when WebGL 2 is unavailable.",
+      intro: "Undergraduate research tool (PIBIC/CNPq at UFF · SBGames 2026 first author) that turns gameplay actions, signals, and state changes into directed PROV-DM graphs.",
+      problem: "A chronological log only records that a player collected a coin. Provenance links that event to the object (Agent), triggered signal or method (Activity), and resulting state (Entity) through directed causal edges, making it easier to debug sessions and verify instrumentation coverage.",
       features: [
         "Configurable capture of Godot 4 signals, methods, and properties via AutoCollector and typed PROV-DM graph construction via ProvenanceController.",
         "Integrated PinGODOT Manager below Coin Rush (AutoCollector, Graph, and Statistics tabs, timeline scrubbing, grouping, and JSON export).",
@@ -89,7 +89,7 @@ export const projects = [
     pt: {
       category: "Full-stack · Trabalho em equipe (repositório privado)",
       differential: "Backend Java/Spring Boot (sessões, CSRF, JPA/TiDB Cloud); otimização em produção elevou o Lighthouse mobile de 43 para 89 (desktop 95, CLS 0).",
-      note: "Hospedagem gratuita no Render (1º acesso após repouso pode levar ~1 min) — use o vídeo ao lado para uma prévia imediata.",
+      note: "Hospedagem gratuita no Render (o 1º acesso após repouso pode levar ~1 min).",
       alt: "Captura da demonstração MediaVault com a pesquisa de Matrix e o painel de elenco aberto",
       intro: "Catálogo full-stack de filmes e séries (TMDB) no qual desenvolvi carrinho, API de favoritos, administração de usuários, cadastro, login e persistência relacional.",
       problem: "O MediaVault reúne busca e detalhes de filmes e séries (elenco, temporadas e provedores) com persistência individual de favoritos e carrinho por conta autenticada.",
@@ -111,10 +111,10 @@ export const projects = [
     },
     en: {
       category: "Full-stack · Team project (private repository)",
-      differential: "Java/Spring Boot backend (sessions, CSRF, JPA/TiDB Cloud); live tuning lifted mobile Lighthouse from 43 to 89 (desktop 95, CLS 0).",
-      note: "Free Render hosting (first visit after sleep may take ~1 min) — use the video beside Demo for an immediate walkthrough.",
+      differential: "Java/Spring Boot backend (sessions, CSRF, JPA/TiDB Cloud); performance tuning raised mobile Lighthouse from 43 to 89 (desktop 95, CLS 0).",
+      note: "Free Render hosting (first visit after sleep may take ~1 min).",
       alt: "Live MediaVault capture showing Matrix search and the cast details dialog",
-      intro: "Full-stack film and TV catalog (TMDB) where I built the shopping cart, favorites API, user administration, sign-up, login, and relational persistence.",
+      intro: "Full-stack film and TV catalog (TMDB) where I built the shopping cart, favorites API, user administration, registration, sign-in, and relational persistence.",
       problem: "MediaVault combines search and rich title metadata (cast, seasons, and streaming providers) with per-account favorites and cart persistence.",
       features: [
         "Registration, sign-in, and sign-out backed by server-side sessions (HttpOnly, Secure, SameSite=Lax), session rotation, and CSRF checks.",
@@ -166,13 +166,13 @@ export const projects = [
     id: "modelador-geometrico", name: { pt: "Modelador Geométrico", en: "Geometric Modeler" },
     repo: git + "Modelador_Geometrico", webAdaptation: pages + "Modelador_Geometrico/",
     demo: "https://modelador-geometrico.onrender.com/", demoPt: "https://modelador-geometrico.onrender.com/?lang=pt",
-    image: "modelador-academico.webp", imageSize: [820, 600], tags: ["Python", "PyQt5", "OpenGL", "Half-edge"],
+    image: "modelador-academico.webp", imageSize: [960, 540], tags: ["Python", "PyQt5", "OpenGL", "Half-edge"],
     evidence: { url: git + "Modelador_Geometrico/tree/6c9763608d7acafc4e5b581fc739ca917607aa55", pt: "Código da versão acadêmica em execução", en: "Source of the running academic version" },
     pt: {
       category: "Geometria computacional · UFF",
-      differential: "Topologia half-edge com teste de paridade por raios para decidir quais pontos da grade pertencem ao polígono e gerar a malha.", alt: "Interface acadêmica do Modelador, com uma malha azul dentro de um polígono côncavo renderizado em OpenGL",
+      differential: "Topologia half-edge com teste de paridade por raios para decidir quais pontos da grade pertencem ao polígono e gerar a malha.", alt: "Canvas OpenGL da aplicação acadêmica com um polígono côncavo de cinco lados e a malha azul de pontos internos",
       nativeDemo: { title: "Aplicação original em Python e OpenGL", note: "Inicie uma sessão, desenhe um contorno fechado e gere uma malha. O programa roda em um servidor Linux e recebe seus comandos de mouse e teclado. Cada sessão dura até três minutos. O primeiro acesso após um período sem uso pode demorar." },
-      captureCaption: "Interface acadêmica em execução no Windows, com um contorno côncavo desenhado na própria aplicação.",
+      captureCaption: "Canvas OpenGL original da aplicação acadêmica, com um polígono côncavo de cinco lados e a malha interna gerada.",
       intro: "Projeto acadêmico de modelagem planar em Python, com desenho de contornos, topologia half-edge e renderização OpenGL.",
       problem: "Visualizar como um contorno se transforma em uma malha torna mais fácil inspecionar a topologia e verificar a geometria exportada.",
       features: [
@@ -190,9 +190,9 @@ export const projects = [
     },
     en: {
       category: "Computational geometry · UFF",
-      differential: "Half-edge topology with an odd-even ray test to decide which grid points fall inside the polygon and generate the mesh.", alt: "Academic user interface showing an OpenGL-rendered concave polygon with blue mesh nodes",
+      differential: "Half-edge topology with an odd-even ray-casting test to identify interior grid points and generate planar meshes.", alt: "Original academic OpenGL canvas showing a five-sided concave polygon and its blue interior mesh points",
       nativeDemo: { title: "Original Python and OpenGL application", note: "Start a session, draw a closed outline, and generate a mesh. The application runs on a Linux server and accepts mouse and keyboard input. Each session lasts up to three minutes. The first visit after a period of inactivity can take longer." },
-      captureCaption: "Academic interface running on Windows, with a concave outline drawn in the application.",
+      captureCaption: "Original academic OpenGL canvas showing a five-sided concave polygon and its generated interior mesh.",
       intro: "A coursework project for planar modeling in Python, with contour editing, half-edge topology, and OpenGL rendering.",
       problem: "Seeing how an outline becomes a mesh makes it easier to inspect topology and verify the exported geometry.",
       features: [
@@ -232,7 +232,7 @@ export const projects = [
     },
     en: {
       category: "Python and networking",
-      differential: "The viewer is passive: it validates the report in the browser (up to 1 MiB) and performs no probes.", alt: "NetAudit viewer showing port and rule-based risk breakdowns",
+      differential: "Passive browser viewer: validates imported reports locally (up to 1 MiB) without sending network probes.", alt: "NetAudit viewer showing port and rule-based risk breakdowns",
       note: "The CLI is the original team project. The Web viewer is an AI-assisted companion.",
       intro: "A Python CLI for authorized TCP inventory and a passive viewer that imports reports locally.",
       problem: "A service review needs to document the scope, connection outcomes, and the difference between an observed response and an inconclusive result.",
@@ -274,10 +274,10 @@ export const projects = [
     },
     en: {
       category: "Systems and concurrency",
-      differential: "Reproducible timing (medians of seven trials) and CI that verifies 19 MPI modes.",
+      differential: "Reproducible timing (medians of seven trials) and CI verifying 19 MPI communication modes.",
       benchmarkFinding: "At 2,000 elements, phase synchronization outweighs the benefit. At 10,000, two threads reached 1.04× in this run.",
       nextStep: "I would test more input sizes between 2,000 and 10,000 and report the spread to see when gains become consistent.",
-      intro: "C experiments in parallel sorting, message passing, and reproducible benchmarking.",
+      intro: "C experiments in parallel sorting, message passing, and reproducible performance measurement.",
       problem: "The lab explores the cost of coordinating work across threads and processes using sorting and prime counting as reference problems.",
       features: [
         "C implementations of OpenMP odd-even sorting and MPI static vs. dynamic work distribution.",
@@ -321,7 +321,7 @@ export const projects = [
     },
     en: {
       category: "Data & backend · Team project",
-      differential: "My SQL contributions: PostgreSQL index catalog inspection (pg_index) and dynamic CREATE TABLE DDL generation, plus triggers tested on PostgreSQL 16.",
+      differential: "My SQL contributions: PostgreSQL index catalog queries (pg_index) and dynamic CREATE TABLE DDL generation, alongside triggers tested on PostgreSQL 16.",
       intro: "Team project on the Chinook PostgreSQL schema where I implemented index catalog queries and automated DDL generation, alongside integrity triggers and rollback tests.",
       problem: "Invoice line changes must preserve totals and relationships. The project uses the Chinook sample database to enforce business rules and query schema metadata directly from PostgreSQL system catalogs.",
       features: [
