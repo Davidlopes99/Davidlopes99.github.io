@@ -1,4 +1,4 @@
-import { projects, github, institutional, merged, paper, researchRecord, pingaPaper } from "./projects.mjs";
+import { projects, github, institutional, merged, paper, researchRecord, pingaPaper, pingaDoi } from "./projects.mjs";
 import { copy, site } from "./copy.mjs";
 import { skillGroups } from "./profile.mjs";
 
@@ -119,12 +119,13 @@ function projectCard(project, lang, variant) {
   const visual = project.image
     ? `<a class="project-visual" href="${url}" tabindex="-1" aria-hidden="true">${illustration(project, lang)}</a>`
     : `<div class="project-visual${project.visual === "benchmark" ? " project-visual--benchmark" : ""}">${illustration(project, lang)}</div>`;
+  const compact = variant === "compact";
   return `<article class="project-card project-card--${variant} reveal" id="${project.id}">
 ${visual}
 <div class="project-info"><div class="project-meta"><p class="category">${escape(data.category)}</p>${project.demo ? `<p class="badge">${t.interactive}</p>` : ""}</div>
 <h3>${link(name, url)}</h3><p class="project-intro">${escape(data.intro)}</p>
 <div class="differential"><p class="label">${t.differential}</p><p>${escape(data.differential)}</p></div>
-${data.note ? `<p class="hint">${escape(data.note)}</p>` : ""}${tagList(project)}
+${!compact && data.note ? `<p class="hint">${escape(data.note)}</p>` : ""}${tagList(project)}
 <div class="project-links">${project.demo ? link(t.demo, demoUrl(project, lang), "btn btn-primary", labelled(t.demo, name), "ext") : ""}${link(t.details, url, "btn btn-secondary", labelled(t.details, name))}${project.repo ? link(t.source, project.repo, "text-link", labelled(t.source, name), "ext") : ""}</div></div></article>`;
 }
 
@@ -170,27 +171,29 @@ export function landing(lang) {
 <p class="eyebrow"><span class="dot" aria-hidden="true"></span>${t.eyebrow}</p>
 <div class="hero-identity"><img class="hero-portrait" src="${escape(site.portrait)}" alt="" width="72" height="72" decoding="async">
 <div><h1 id="hero-title">David Lopes</h1><p class="hero-role">${t.role}</p></div></div>
-<p class="availability">${t.availability} · Rio de Janeiro</p>
+<p class="availability">${t.availability}</p>
+<ul class="hero-credentials" aria-label="${t.credentialsLabel}">${t.credentials.map((item) => `<li>${escape(item)}</li>`).join("")}</ul>
 <ul class="focus" aria-label="${t.focusLabel}">${t.focus.map((item) => `<li>${escape(item)}</li>`).join("")}</ul>
-<p class="lead">${t.intro}</p><p class="lead lead-more">${t.introMore}</p>
-<div class="actions">${link(t.resume, site.resumeByLang[lang], "btn btn-primary btn-lg", `download hreflang="${t.html}"`, "down")}${link(t.explore, "#work", "btn btn-secondary btn-lg")}${link("GitHub", github, "btn btn-secondary btn-lg", "", "ext")}</div></div>
+<p class="lead">${t.intro}</p>
+<div class="actions">${link(t.resume, site.resumeByLang[lang], "btn btn-primary btn-lg", `download hreflang="${t.html}"`, "down")}${link(t.explore, "#work", "btn btn-secondary btn-lg")}${link("GitHub", github, "btn btn-secondary btn-lg", "", "ext")}</div>
+<div class="hero-direct">${link("LinkedIn", linkedin, "text-link", "", "ext")}<span aria-hidden="true">·</span>${link(site.email, "mailto:" + site.email, "text-link")}</div></div>
 <aside class="quick" aria-labelledby="quick-title"><div class="quick-head"><h2 id="quick-title">${t.quick}</h2><p>${t.quickHint}</p></div>
 <ol class="quick-list">${primary.map((project) => quickItem(project, lang)).join("")}</ol></aside></section></div>
 <section class="wrap section section--first" id="work" aria-labelledby="work-title">${sectionHead("work", t.workKicker, t.work, t.workLead)}
 <div class="project-grid project-grid--primary">${primary.map((project, i) => projectCard(project, lang, i === 0 ? "lead" : "primary")).join("")}</div></section>
-<section class="wrap section section--tight" id="more" aria-labelledby="more-title">${sectionHead("more", t.moreKicker, t.more, t.moreLead)}
-<div class="project-grid project-grid--compact">${secondary.map((project) => projectCard(project, lang, "compact")).join("")}</div></section>
 <section class="wrap section rule" id="research" aria-labelledby="research-title"><div class="split">
 <div class="reveal"><p class="kicker">${t.researchKicker}</p><h2 id="research-title">${t.research}</h2><p class="section-lead">${t.university}</p></div>
-<div class="reveal"><p>${t.researchText}</p><p>${t.researchPublication}</p>
-<ul class="text-links"><li>${link(t.merged, merged, "", "", "ext")}</li><li>${link(t.pingaPaper, pingaPaper, "", "", "ext")}</li><li>${link(t.researchRecord, researchRecord, "", "", "ext")}</li><li>${link(t.institution, institutional, "", "", "ext")}</li><li>${link(t.paper, paper, "", "", "ext")}</li></ul></div></div></section>
+<div class="reveal"><p>${t.researchText}</p><p class="research-pub">${t.researchPublication}</p>
+<ul class="text-links"><li>${link(t.pingaDoi, pingaDoi, "", "", "ext")}</li><li>${link(t.pingaPaper, pingaPaper, "", "", "ext")}</li><li>${link(t.merged, merged, "", "", "ext")}</li><li>${link(t.researchRecord, researchRecord, "", "", "ext")}</li><li>${link(t.institution, institutional, "", "", "ext")}</li><li>${link(t.paper, paper, "", "", "ext")}</li></ul></div></div></section>
+<section class="wrap section rule section--tight" id="more" aria-labelledby="more-title">${sectionHead("more", t.moreKicker, t.more, t.moreLead)}
+<div class="project-grid project-grid--compact">${secondary.map((project) => projectCard(project, lang, "compact")).join("")}</div></section>
 <section class="wrap section rule" id="about" aria-labelledby="about-title"><div class="split">
 <div class="reveal"><p class="kicker">${t.aboutKicker}</p><h2 id="about-title">${t.about}</h2><p class="section-lead">${t.aboutText}</p></div>
 <dl class="profile reveal">${t.profile.map(([label, value]) => `<div><dt>${escape(label)}</dt><dd>${escape(value)}</dd></div>`).join("")}</dl></div>
 <div class="skills" id="skills" aria-labelledby="skills-title"><div class="section-head reveal"><p class="kicker">${t.skillsKicker}</p><h3 id="skills-title" class="h2">${t.skills}</h3><p class="section-lead">${t.skillsLead}</p></div>
 <div class="skill-grid">${skillGroups.map((group) => skillCard(group, lang)).join("")}</div></div></section>
 <section class="wrap contact-wrap" id="contact" aria-labelledby="contact-title"><div class="contact-card reveal"><div><p class="kicker">${t.contactKicker}</p><h2 id="contact-title">${t.contact}</h2><p>${t.contactText}</p></div>
-<div class="contact-actions">${link(site.email, "mailto:" + site.email, "btn btn-accent btn-lg")}${link("LinkedIn", linkedin, "btn btn-outline btn-lg", "", "ext")}</div></div></section>`
+<div class="contact-actions">${link(site.email, "mailto:" + site.email, "btn btn-accent btn-lg")}${link("LinkedIn", linkedin, "btn btn-outline btn-lg", "", "ext")}${link(t.resume, site.resumeByLang[lang], "btn btn-outline btn-lg", `download hreflang="${t.html}"`, "down")}</div></div></section>`
   };
 }
 
@@ -211,12 +214,13 @@ export function caseStudy(project, lang) {
     ["contributions", t.sections.contributions], ["results", t.sections.results]
   ].filter(Boolean);
 
+  const releaseLabel = project.releaseLabel ?? (project.release ? project.release.split("/").pop() : "");
   const facts = [
     [t.facts.category, escape(data.category)],
     [t.facts.stack, `<span class="mono">${project.tags.map(escape).join(" · ")}</span>`],
     project.demo && [t.facts.demo, link(t.demo, demoUrl(project, lang), "", "", "ext")],
     project.repo && [t.facts.code, link(t.source, project.repo, "", "", "ext")],
-    project.release && ["Release", link("v0.1.0", project.release, "", "", "ext")],
+    project.release && ["Release", link(releaseLabel, project.release, "", "", "ext")],
     project.webAdaptation && [t.facts.alt, link(t.adaptation, project.webAdaptation, "", "", "ext")]
   ].filter(Boolean);
 
@@ -250,6 +254,7 @@ ${project.webAdaptation ? `<div class="alt-demo"><p>${t.adaptNote}</p>${link(t.a
   const video = project.video ? `<section class="case-block" id="walkthrough" aria-labelledby="walkthrough-title"><h2 class="block-title" id="walkthrough-title">${t.demoVideo}</h2>
 <video class="case-video" controls playsinline preload="none" poster="/images/${escape(project.image)}" aria-describedby="walkthrough-description"><source src="${escape(project.video)}" type="video/webm">${link(t.demoVideo, project.video)}</video>
 <p id="walkthrough-description" class="hint">${escape(data.videoDescription)}</p></section>` : "";
+  const featuresBlock = data.features?.length ? `<div class="case-features"><h3>${t.featuresHeading}</h3>${list(data.features)}</div>` : "";
 
   return `<article class="wrap case"><header class="case-hero"><div class="case-intro">${link(t.back, home(lang) + "#work", "back", "", "left")}
 <p class="eyebrow">${escape(data.category)}</p><h1>${escape(name)}</h1><p class="lead">${escape(data.intro)}</p>
@@ -259,7 +264,7 @@ ${tagList(project)}<div class="actions">${project.demo ? link(t.demo, demoUrl(pr
 ${media}${video}${gallery}
 <div class="case-layout"><nav class="toc" aria-label="${t.tocLabel}" data-spy="toc"><p class="toc-title">${t.toc}</p><ol>${toc.map(([id, label]) => `<li>${link(label, "#" + id)}</li>`).join("")}</ol></nav>
 <div class="case-body">
-<section class="case-section reveal" id="problem" aria-labelledby="problem-title"><h2 id="problem-title">${t.sections.problem}</h2><p>${escape(data.problem)}</p></section>
+<section class="case-section reveal" id="problem" aria-labelledby="problem-title"><h2 id="problem-title">${t.sections.problem}</h2><p>${escape(data.problem)}</p>${featuresBlock}</section>
 <section class="case-section reveal" id="architecture" aria-labelledby="architecture-title"><h2 id="architecture-title">${t.sections.architecture}</h2>
 <ol class="flow" aria-label="${t.flow}">${data.flow.map((label) => `<li>${escape(label)}</li>`).join("")}</ol>${backend}</section>
 <section class="case-section reveal" id="decisions" aria-labelledby="decisions-title"><h2 id="decisions-title">${t.sections.decisions}</h2>${list(sentences(data.decision))}${references}</section>

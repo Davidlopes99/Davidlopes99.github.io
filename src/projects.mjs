@@ -32,10 +32,16 @@ export const projects = [
     ],
     pt: {
       category: "Pesquisa aplicada · PIBIC/CNPq · UFF",
-      differential: "O Manager roda dentro do próprio Godot no navegador (carregado sob demanda) com grafo PROV-DM ao vivo, linha do tempo, exportação JSON e explorador independente sem WebGL.", alt: "Partida de Coin Rush com a nave, as moedas e os obstáculos na arena",
-      note: "Bilíngue (PT/EN), carregamento sob demanda (~140 KB iniciais) e contingência automática sem WebGL 2.",
-      intro: "Ferramenta de pesquisa científica (PIBIC/CNPq UFF · primeiro autor no SBGames 2026) que conecta ações, sinais e mudanças de estado a grafos PROV-DM gerados durante o jogo.",
+      differential: "PinGODOT Manager ao vivo no Godot (carregado sob demanda) + explorador independente sem WebGL.", alt: "Partida de Coin Rush com a nave, as moedas e os obstáculos na arena",
+      note: "Bilíngue (PT/EN), carregamento sob demanda e contingência automática sem WebGL 2.",
+      intro: "Ferramenta de pesquisa científica (PIBIC/CNPq UFF · primeiro autor no SBGames 2026) que conecta ações, sinais e estados de jogo a grafos PROV-DM.",
       problem: "Um registro cronológico informa que o jogador coletou uma moeda. A proveniência conecta o evento ao objeto (Agent), ao sinal ou método (Activity) e ao estado produzido (Entity) por meio de arestas causais direcionadas, permitindo depurar partidas e verificar a cobertura da instrumentação.",
+      features: [
+        "Coleta configurável de sinais, métodos e propriedades no Godot 4 via AutoCollector e grafo tipado PROV-DM via ProvenanceController.",
+        "PinGODOT Manager integrado abaixo do Coin Rush (abas AutoCollector, Grafo e Estatísticas, linha do tempo, agrupamento e exportação JSON).",
+        "Vitrine Web bilíngue (PT/EN) com carregamento sob demanda (Opção A), progresso por bytes, recuperação após falhas e contingência automática sem WebGL 2.",
+        "Explorador de grafos independente no navegador (até 5.000 vértices e 20.000 relações) com zoom/pan preservados ao redimensionar a janela."
+      ],
       flow: ["Cena Godot", "AutoCollector", "Grafo PROV-DM", "JSON, Manager e Web"],
       decision: "No Coin Rush, o AutoCollector observa sinais de jogabilidade e propriedades selecionadas, enquanto o ProvenanceController constrói o grafo direcionado e o ProvenanceExporter serializa o JSON. O PinGODOT Manager roda no painel inferior dentro do mesmo runtime Godot, e a vitrine Web carrega o motor sob demanda (Opção A), exibe progresso por bytes, oferece recuperação após falha e direciona navegadores sem WebGL 2 ao Explorador de Grafos independente com preservação de zoom e posição ao redimensionar.",
       credit: "Como bolsista PIBIC/CNPq na UFF (set/2024–out/2025) sob orientação do Prof. Troy Costa Kohwalter, co-iniciei a implementação em Godot 4, desenvolvi o núcleo em GDScript, o addon editor PinGODOT_manager e o exemplo integrados pelo PR gems-uff/ping#6, e assinei como primeiro autor o artigo no SBGames 2026 (DOI 10.5753/\u200Bsbgames.2026.25552). O PinG é um projeto institucional coletivo da UFF.",
@@ -46,10 +52,16 @@ export const projects = [
     },
     en: {
       category: "Applied research · PIBIC/CNPq · UFF",
-      differential: "The Manager runs inside Godot in the browser (loaded on demand) with a live PROV-DM graph, timeline, JSON export, and a zero-WebGL fallback explorer.", alt: "Coin Rush session showing the ship, coins, and hazards in the arena",
-      note: "Bilingual (PT/EN), on-demand loading (~140 KB initial), and automatic WebGL 2 fallback.",
-      intro: "Scientific research tool (PIBIC/CNPq UFF · SBGames 2026 first author) linking gameplay actions, signals, and state changes into directed PROV-DM graphs captured during play.",
+      differential: "Live PinGODOT Manager inside Godot (loaded on demand) + zero-WebGL browser trace explorer.", alt: "Coin Rush session showing the ship, coins, and hazards in the arena",
+      note: "Bilingual (PT/EN), on-demand loading, and automatic WebGL 2 fallback.",
+      intro: "Scientific research tool (PIBIC/CNPq UFF · SBGames 2026 first author) linking gameplay actions, signals, and state changes into directed PROV-DM graphs.",
       problem: "A chronological log shows that a player collected a coin. Provenance links the event to its object (Agent), executed signal or handler (Activity), and resulting state (Entity) via directed causal edges, helping investigate gameplay outcomes and verify instrumentation coverage.",
+      features: [
+        "Configurable capture of Godot 4 signals, methods, and properties via AutoCollector and typed PROV-DM graph construction via ProvenanceController.",
+        "Integrated PinGODOT Manager below Coin Rush (AutoCollector, Graph, and Statistics tabs, timeline scrubbing, grouping, and JSON export).",
+        "Bilingual (PT/EN) Web showcase with on-demand loading (Option A), byte-level progress, error retry, and automatic fallback when WebGL 2 is unavailable.",
+        "Standalone browser Trace Explorer (up to 5,000 vertices and 20,000 edges) preserving user zoom and pan across viewport resizes."
+      ],
       flow: ["Godot scene", "AutoCollector", "PROV-DM graph", "JSON, Manager & Web"],
       decision: "In Coin Rush, AutoCollector observes selected gameplay signals and properties while ProvenanceController builds the directed graph and ProvenanceExporter serializes PinGODOT JSON. PinGODOT Manager runs in the lower panel inside the same Godot runtime, and the Web showcase loads the engine on demand (Option A), shows byte-level progress with error retry, and directs browsers without WebGL 2 to the independent Trace Explorer with resize-safe pan and zoom.",
       credit: "As a PIBIC/CNPq undergraduate research scholar at UFF (Sep 2024 – Oct 2025) advised by Prof. Troy Costa Kohwalter, I co-initiated the Godot 4 implementation, built the GDScript provenance core, PinGODOT_manager editor addon, and sample merged via PR gems-uff/ping#6, and served as first author of the SBGames 2026 paper (DOI 10.5753/\u200Bsbgames.2026.25552). PinG is a collaborative institutional research project at UFF.",
@@ -61,7 +73,7 @@ export const projects = [
   },
   {
     id: "mediavault", name: "MediaVault", demo: "https://mediavault-x9ay.onrender.com/",
-    image: "mediavault.webp", imageSize: [1440, 980], thumb: "mediavault-sm.webp", tags: ["React", "TypeScript", "Java", "Spring Boot", "TiDB"],
+    image: "mediavault.webp", imageSize: [1440, 980], thumb: "mediavault-sm.webp", tags: ["Java", "Spring Boot", "React", "TypeScript", "TiDB"],
     video: "/videos/mediavault-demo.webm",
     backend: {
       relations: [["usuario", "favoritos", "usuario_id"], ["usuario", "carrinho", "usuario_id"]],
@@ -75,36 +87,48 @@ export const projects = [
       ]
     },
     pt: {
-      category: "Desenvolvimento full-stack",
-      differential: "O Nginx serve a interface e encaminha a API na mesma origem HTTPS; o Spring Boot protege as sessões e persiste os dados via JPA.",
+      category: "Full-stack · Trabalho em equipe (repositório privado)",
+      differential: "Backend Java/Spring Boot com sessões, CSRF, JPA/TiDB Cloud e otimização real de desempenho mobile em produção.",
+      note: "Hospedagem gratuita (o 1º acesso pode levar ~1 min). Vídeo disponível no estudo de caso.",
       alt: "Captura da demonstração MediaVault com a pesquisa de Matrix e o painel de elenco aberto",
-      note: "A primeira visita após um período de inatividade pode demorar.",
-      intro: "Catálogo de filmes e séries com dados da TMDB, pesquisa, favoritos e carrinho por conta.",
-      problem: "O MediaVault reúne detalhes de títulos, elenco, episódios e disponibilidade por provedor e permite organizar uma lista pessoal.",
+      intro: "Aplicação full-stack de catálogo de filmes e séries com integração TMDB, contas isoladas, favoritos, carrinho e administração.",
+      problem: "O MediaVault reúne busca e detalhes de filmes e séries (elenco, temporadas e provedores) com persistência individual de favoritos e carrinho por conta autenticada.",
+      features: [
+        "Cadastro, login e logout com sessões no servidor (HttpOnly, Secure, SameSite=Lax), rotação de sessão e proteção CSRF.",
+        "Favoritos e carrinho por conta autenticada com suporte a filmes e séries, controle de quantidades e persistência relacional via JPA.",
+        "Catálogo ao vivo via proxy backend para a API da TMDB com cache seguro e otimização de imagens e carregamento por rotas.",
+        "Administração de usuários (bloqueada na instância pública) e layout responsivo verificado de 320 a 1920 px."
+      ],
       flow: ["React", "Nginx e Spring Boot", "TMDB e seu CDN", "TiDB Cloud"],
-      decision: "O Nginx entrega o React e encaminha /api na mesma origem HTTPS, simplificando cookies e evitando CORS entre interface e API. Sessões no servidor permitem invalidar o login no logout sem manter um JWT no navegador. O login renova o identificador de sessão. O navegador envia o token CSRF em um cabeçalho nas operações de escrita e o Spring valida o token da sessão. A configuração pública usa cookie Secure, HttpOnly e SameSite=Lax. O Docker Compose reúne Nginx, Spring Boot e MySQL 8.4 em ambiente local. A demonstração usa TiDB Cloud e mantém o Swagger restrito ao ambiente de desenvolvimento.",
+      decision: "O Nginx entrega o React e encaminha /api na mesma origem HTTPS, simplificando cookies e evitando CORS. Sessões no servidor permitem invalidar o login no logout com rotação de identificador e validação CSRF em escritas. O backend encapsula a API da TMDB com cache em memória com expiração e proteção de concorrência, enquanto o frontend usa divisão de código por rotas, dimensões estáveis para imagens/carrosséis (CLS 0) e validação responsiva. Docker Compose reproduz Nginx, Spring Boot e MySQL 8.4 localmente, e a produção roda no Render Free com TiDB Cloud.",
       dataModel: "Uma conta pode ter vários favoritos e itens de carrinho. As duas tabelas usam uma chave estrangeira para o usuário e uma restrição única com usuario_id, tmdb_id e media_type. Os detalhes dos títulos vêm da TMDB.",
-      credit: "Na versão original, construí a navegação do catálogo em React e a base Java com cadastro, login e persistência MySQL via JPA. Implementei o carrinho em React e Spring Boot, incluindo quantidades e suporte a filmes e séries. Implementei a API de favoritos e trabalhei na lista pessoal, com contribuição de outro colaborador na primeira versão da página de usuário. Desenvolvi a tela e a API de administração de usuários. Hoje mantenho o MediaVault, priorizei a recuperação da interface original e configurei os serviços da primeira implantação pública no Render com TiDB Cloud.",
-      aiSupport: "Usei apoio de IA para recuperar a integração real com a TMDB pelo backend, reforçar sessões e CSRF, preparar Docker e CI e adaptar a aplicação à hospedagem com TiDB. Essas mudanças vieram depois da implementação original.",
-      aiVerification: "A recuperação preservou a interface original. A CI e a homologação verificaram o login, a proteção CSRF e a persistência após reiniciar o backend e o banco.",
-      result: "A suíte Java 21 da recuperação da interface passou com cinco testes, cobrindo o contexto da aplicação e o serviço de catálogo. Verificações de integração separadas cobriram login, CSRF, logout, isolamento de contas e persistência após reiniciar os serviços. A demonstração serve o catálogo real da TMDB e a disponibilidade por provedor via JustWatch. O carrinho simula compras sem pagamentos.",
+      credit: "Na implementação original em equipe, desenvolvi a navegação do catálogo em React e a base backend em Java/Spring Boot com cadastro, login e persistência MySQL/JPA, além das funcionalidades completas de carrinho, favoritos e administração de usuários (com contribuição de colega na primeira versão da página de usuário). Hoje mantenho a aplicação, conduzi a recuperação da interface original, a otimização de desempenho/acessibilidade e o deploy no Render Free com TiDB Cloud (repositório preservado privado).",
+      aiSupport: "Usei apoio posterior de IA para recuperar a integração TMDB pelo backend, reforçar sessões/CSRF, configurar Docker/CI, otimizar o frontend/JVM e ampliar a suíte de regressão cross-browser.",
+      aiVerification: "Validação na CI (5/5 jobs aprovados incluindo MySQL 8.4 e TiDB 8.5.3), Playwright em Chromium, Firefox e WebKit (28/28 execuções) e auditoria na URL pública do Render Free.",
+      result: "Produção no Render Free + TiDB Cloud (revisão bb318c1): Lighthouse Mobile evoluiu de 43 para 89 e Desktop para 95, com Acessibilidade 100, SEO 100, CLS 0,000 e 0 px de overflow nas 42 combinações (7 rotas × 6 larguras de 320 a 1920 px) com 20 itens reais da TMDB. O tempo de inicialização após inatividade reduziu cerca de 31% (138–143 s para 84–94 s) preservando autenticação, CSRF e isolamento entre contas. O carrinho simula compras sem pagamentos.",
       nextStep: "Adicionaria métricas de latência por rota e por dependência para separar a inicialização a frio do tempo de resposta da TMDB e do banco.",
       videoDescription: "Gravação do catálogo público. O vídeo percorre a página de filmes, pesquisa Matrix e abre os detalhes e o elenco. Sem áudio."
     },
     en: {
-      category: "Full-stack development",
-      differential: "Nginx serves the interface and proxies the API on the same HTTPS origin; Spring Boot secures sessions and persists data through JPA.",
+      category: "Full-stack · Team project (private repository)",
+      differential: "Java/Spring Boot backend with sessions, CSRF, JPA/TiDB Cloud, and verified live mobile performance tuning.",
+      note: "Free hosting (first visit after sleep may take ~1 min). Walkthrough video available in the case study.",
       alt: "Live MediaVault capture showing Matrix search and the cast details dialog",
-      note: "The first visit after inactivity can take longer.",
-      intro: "A film and TV catalog with live TMDB data, search, favorites, and account-specific carts.",
-      problem: "MediaVault brings together title details, cast, episodes, and streaming availability so visitors can find and organize titles.",
+      intro: "Full-stack film and TV catalog with live TMDB integration, isolated accounts, favorites, shopping cart, and user administration.",
+      problem: "MediaVault combines search and rich title metadata (cast, seasons, and streaming providers) with per-account favorites and cart persistence.",
+      features: [
+        "Registration, sign-in, and sign-out backed by server-side sessions (HttpOnly, Secure, SameSite=Lax), session rotation, and CSRF checks.",
+        "Per-account favorites and cart supporting movies and TV series, quantity limits, and relational persistence via JPA.",
+        "Live TMDB catalog proxied through Spring Boot with bounded caching, route-based code splitting, and zero-shift image layout.",
+        "User administration (restricted in the public demo) and responsive layout verified from 320 to 1920 px."
+      ],
       flow: ["React", "Nginx and Spring Boot", "TMDB and its CDN", "TiDB Cloud"],
-      decision: "Nginx serves React and proxies /api on one HTTPS origin, simplifying cookies and eliminating the need for CORS between the interface and API. Server-side sessions let logout invalidate the login without keeping a JWT in the browser. Login rotates the session ID. The browser sends a CSRF token in a header on write requests, and Spring checks it against the session token. The public deployment uses a Secure, HttpOnly, SameSite=Lax cookie. Docker Compose runs Nginx, Spring Boot, and MySQL 8.4 locally. The demo uses TiDB Cloud and restricts Swagger to development.",
+      decision: "Nginx serves React and proxies /api on one HTTPS origin, simplifying cookies and avoiding CORS. Server-side sessions invalidate login on sign-out with session ID rotation and CSRF checks on writes. The backend proxies TMDB with bounded expiration caching, while the frontend applies route code splitting and fixed image/carousel dimensions (CLS 0). Docker Compose reproduces Nginx, Spring Boot, and MySQL 8.4 locally, and production runs on Render Free with TiDB Cloud.",
       dataModel: "An account can have many favorites and cart items. Both tables have a foreign key to the user and a unique constraint on usuario_id, tmdb_id, and media_type. Title details come from TMDB.",
-      credit: "In the original version, I built the React catalog navigation and the Java foundation for registration, sign-in, and MySQL persistence with JPA. I implemented the cart in React and Spring Boot, including quantities and support for films and TV shows. I implemented the favorites API and worked on the personal list, with another contributor helping build the first user page. I developed the user administration screen and API. I now maintain MediaVault, prioritized restoring the original interface, and configured the services for its first public deployment on Render with TiDB Cloud.",
-      aiSupport: "I used AI assistance to restore the live TMDB integration through the backend, harden sessions and CSRF protection, set up Docker and CI, and adapt the application for TiDB hosting. These changes followed the original implementation.",
-      aiVerification: "The recovery preserved the original interface. CI and deployment checks covered login, CSRF protection, and persistence after restarting the backend and database.",
-      result: "The Java 21 suite for the restored interface passed five tests covering the application context and catalog service. Separate integration checks covered login, CSRF, logout, account isolation, and persistence after a restart. TMDB supplies the live catalog and JustWatch supplies provider availability. The cart simulates checkout without payments.",
+      credit: "In the original team project, I built the React catalog navigation and the Java/Spring Boot backend foundation for registration, login, and MySQL/JPA persistence, plus the full cart, favorites, and user administration features (with a teammate contributing to the initial user page). I maintain MediaVault, led the original UI recovery, performance/accessibility optimization, and Render Free + TiDB Cloud deployment (keeping the repository private).",
+      aiSupport: "I used later AI assistance to restore the backend TMDB integration, harden sessions/CSRF, configure Docker/CI, optimize frontend/JVM performance, and expand cross-browser regression tests.",
+      aiVerification: "Verified on CI (5/5 jobs green including MySQL 8.4 and TiDB 8.5.3), Playwright across Chromium, Firefox, and WebKit (28/28 runs), and live Render Free audits.",
+      result: "Live Render Free + TiDB Cloud deployment (commit bb318c1): Lighthouse Mobile rose from 43 to 89 and Desktop reached 95, with Accessibility 100, SEO 100, CLS 0.000, and 0 px horizontal overflow across all 42 checks (7 routes × 6 widths from 320 to 1920 px) with 20 live TMDB items. Cold-start time after sleep dropped by ~31% (138–143 s to 84–94 s) while preserving authentication, CSRF, and cross-account isolation. The cart simulates checkout without real payments.",
       nextStep: "I would add per-route and dependency latency metrics to distinguish cold starts from TMDB and database delays.",
       videoDescription: "Recording of the public catalog. It opens the movies page, searches for Matrix, and opens its details and cast. No audio."
     }
@@ -151,6 +175,11 @@ export const projects = [
       captureCaption: "Interface acadêmica em execução no Windows, com um contorno côncavo desenhado na própria aplicação.",
       intro: "Projeto acadêmico de modelagem planar em Python, com desenho de contornos, topologia half-edge e renderização OpenGL.",
       problem: "Visualizar como um contorno se transforma em uma malha torna mais fácil inspecionar a topologia e verificar a geometria exportada.",
+      features: [
+        "Edição interativa de polígonos planos (côncavos e convexos) com estrutura de dados topológica half-edge.",
+        "Geração automática de malha interna por teste de paridade por raios com densidade configurável e exportação JSON da conectividade.",
+        "Renderização em OpenGL via PyQt5 acessível tanto em execução local quanto em janela remota isolada (Render Free) + adaptação secundária em JavaScript."
+      ],
       flow: ["Contorno", "Topologia half-edge", "Amostragem da face", "OpenGL e JSON"],
       decision: "O controlador half-edge insere segmentos e conecta as metades orientadas às faces. O teste de paridade por raios decide quais posições da grade pertencem ao polígono. Os pontos internos e suas ligações são exportados em JSON. A janela PyQt5 desenha a face triangulada e a malha com OpenGL.",
       credit: "Desenvolvi o Modelador como trabalho de Programação Científica na UFF. A aplicação acadêmica em Python, PyQt5 e OpenGL permite desenhar contornos, gerar malhas e exportar a conectividade. O histórico do repositório registra as contribuições.",
@@ -166,6 +195,11 @@ export const projects = [
       captureCaption: "Academic interface running on Windows, with a concave outline drawn in the application.",
       intro: "A coursework project for planar modeling in Python, with contour editing, half-edge topology, and OpenGL rendering.",
       problem: "Seeing how an outline becomes a mesh makes it easier to inspect topology and verify the exported geometry.",
+      features: [
+        "Interactive planar polygon editing (concave and convex contours) backed by half-edge topological data structures.",
+        "Automatic interior mesh generation via odd-even ray parity testing with configurable grid density and JSON connectivity export.",
+        "PyQt5 + OpenGL rendering available locally and via an isolated remote window (Render Free), plus a labelled secondary JavaScript adaptation."
+      ],
       flow: ["Outline", "Half-edge topology", "Face sampling", "OpenGL and JSON"],
       decision: "The half-edge controller inserts segments and connects directed half-edges to faces. An odd-even ray test decides which grid positions fall inside the polygon. Interior points and their connections are exported as JSON. The PyQt5 window uses OpenGL to draw the triangulated face and its mesh.",
       credit: "I developed the modeler for Scientific Programming coursework at UFF. The original Python, PyQt5, and OpenGL application supports drawing contours, generating meshes, and exporting connectivity. The repository history records the contributions.",
@@ -184,6 +218,11 @@ export const projects = [
       note: "A CLI é o projeto original em equipe. O visualizador Web é um complemento assistido por IA.",
       intro: "CLI Python para inventário TCP autorizado e visualizador passivo que importa relatórios localmente.",
       problem: "Uma revisão de serviços precisa registrar o escopo, os resultados de conexão e a diferença entre uma resposta observada e um resultado inconclusivo.",
+      features: [
+        "CLI Python configurável para inventário TCP autorizado com registro estruturado em relatório TXT.",
+        "Visualizador Web passivo que valida e importa relatórios localmente no navegador (até 1 MiB) sem disparar sondagens.",
+        "Filtros por porta/estado, classificação heurística e exportação do relatório filtrado em JSON."
+      ],
       flow: ["CLI Python", "Observações TCP", "Relatório TXT", "Visualizador passivo"],
       decision: "A CLI grava um TXT com os resultados do teste. O visualizador valida o arquivo no navegador e oferece filtros e download de JSON. Os exemplos da página são fictícios e estão identificados.",
       credit: "Implementei a primeira CLI em Python e ampliei suas opções de configuração. Lucas Levy refatorou a coleta e a formatação dos relatórios.",
@@ -197,6 +236,11 @@ export const projects = [
       note: "The CLI is the original team project. The Web viewer is an AI-assisted companion.",
       intro: "A Python CLI for authorized TCP inventory and a passive viewer that imports reports locally.",
       problem: "A service review needs to document the scope, connection outcomes, and the difference between an observed response and an inconclusive result.",
+      features: [
+        "Configurable Python CLI for authorized TCP inventory outputting structured TXT reports.",
+        "Passive browser viewer validating and importing reports locally (up to 1 MiB) without sending network probes.",
+        "Port/status filtering, heuristic risk breakdowns, and filtered JSON export."
+      ],
       flow: ["Python CLI", "TCP observations", "TXT report", "Passive viewer"],
       decision: "The CLI writes observations to a text report. The viewer validates the file in the browser and offers filtering and JSON export. Its examples are clearly labeled as fictional.",
       credit: "I implemented the first Python CLI and expanded its configuration options. Lucas Levy refactored data collection and report formatting.",
@@ -217,6 +261,11 @@ export const projects = [
       nextStep: "Mediria mais tamanhos entre 2.000 e 10.000 e registraria a dispersão para estimar onde o ganho passa a ser consistente.",
       intro: "Experimentos em C com ordenação paralela, troca de mensagens e medições reproduzíveis.",
       problem: "O laboratório explora o custo de coordenar trabalho entre threads e processos, usando ordenação e contagem de primos como problemas de referência.",
+      features: [
+        "Implementação em C de ordenação paralela odd-even com OpenMP e comparação entre distribuição estática e dinâmica em MPI.",
+        "Suíte automatizada na CI validando 19 modos de comunicação MPI contra saídas de referência.",
+        "Benchmark reproduzível com medianas de 7 execuções por configuração registradas em CSV."
+      ],
       flow: ["C", "OpenMP e MPI", "Resultados de referência", "Medição por configuração"],
       decision: "A ordenação odd-even mantém pares disjuntos dentro de cada fase. O MPI compara distribuição estática e atribuição dinâmica de lotes. Os envios prontos exigem que a recepção correspondente já esteja registrada.",
       credit: "Publiquei os exercícios originais de ordenação, MPI/OpenMP e SIMD. O repositório reúne os experimentos que apresentei no laboratório de programação paralela.",
@@ -230,6 +279,11 @@ export const projects = [
       nextStep: "I would test more input sizes between 2,000 and 10,000 and report the spread to see when gains become consistent.",
       intro: "C experiments in parallel sorting, message passing, and reproducible benchmarking.",
       problem: "The lab explores the cost of coordinating work across threads and processes using sorting and prime counting as reference problems.",
+      features: [
+        "C implementations of OpenMP odd-even sorting and MPI static vs. dynamic work distribution.",
+        "Automated CI validating 19 MPI communication modes against reference outputs.",
+        "Reproducible timing benchmarks reporting medians of 7 trials per configuration in CSV."
+      ],
       flow: ["C", "OpenMP and MPI", "Reference results", "Per-configuration timing"],
       decision: "Odd-even sorting uses disjoint pairs in each phase. The MPI exercise compares static distribution with dynamic work allocation. Ready sends require a matching receive to be posted first.",
       credit: "I published the original sorting, MPI/OpenMP, and SIMD exercises from my parallel programming lab.",
@@ -246,6 +300,11 @@ export const projects = [
       differential: "Regras de integridade com triggers, testadas em um PostgreSQL 16 descartável com rollback.",
       intro: "Trabalho em equipe sobre modelagem relacional, metadados, regras de integridade e transações no PostgreSQL.",
       problem: "Alterações em itens de fatura precisam preservar totais e relações. O trabalho usa o banco de exemplo Chinook para testar regras e consultar metadados de esquema.",
+      features: [
+        "Consultas ao catálogo interno do PostgreSQL para listagem de índices e geração automatizada de scripts DDL (CREATE TABLE).",
+        "Triggers e stored procedures em PL/pgSQL garantindo recálculo de totais de fatura e transições válidas.",
+        "Testes automatizados em PostgreSQL 16 descartável com verificação de permissões, integridade referencial e rollback."
+      ],
       flow: ["Chinook", "Chaves e consultas", "Triggers e procedures", "Verificação e rollback"],
       decision: "Chaves estrangeiras protegem referências. Restrições garantem unicidade, e triggers atualizam totais e validam transições. A suíte executa em um PostgreSQL descartável e usa rollback.",
       credit: "Fiquei responsável pela configuração inicial, pela consulta aos índices e pela geração de DDL. Os colegas contribuíram com procedures e triggers no trabalho em equipe.",
@@ -258,6 +317,11 @@ export const projects = [
       differential: "Integrity rules built with triggers, tested on a disposable PostgreSQL 16 instance with rollback.",
       intro: "A team project on relational modeling, metadata, integrity rules, and transactions in PostgreSQL.",
       problem: "Invoice line changes must preserve totals and relationships. The project uses the Chinook sample database to test business rules and query schema metadata.",
+      features: [
+        "PostgreSQL system catalog queries for index inspection and automated DDL (CREATE TABLE) script generation.",
+        "PL/pgSQL triggers and procedures enforcing invoice total recalculation and valid state transitions.",
+        "Automated CI verification on disposable PostgreSQL 16 covering permissions, referential integrity, and transaction rollback."
+      ],
       flow: ["Chinook", "Keys and queries", "Triggers and procedures", "Checks and rollback"],
       decision: "Foreign keys protect references. Constraints enforce uniqueness, and triggers maintain totals and validate state transitions. The checks run in a disposable PostgreSQL instance and roll back their changes.",
       credit: "I handled the initial setup, index queries, and DDL generation. My teammates contributed procedures and triggers.",

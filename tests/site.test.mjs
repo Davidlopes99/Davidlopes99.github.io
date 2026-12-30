@@ -202,9 +202,18 @@ test("redesign contracts: hierarchy, uncropped media, case structure, motion and
     // Real screenshots must never be cropped.
     const fits = await page.locator(".project-visual img, .quick-thumb img").evaluateAll((images) => images.map((image) => getComputedStyle(image).objectFit));
     assert.ok(fits.length >= 6 && fits.every((fit) => fit === "contain"), "screenshots use object-fit: contain");
-    assert.equal(await page.locator("#skills .skill-card").count(), 6, "six skill categories");
+    assert.equal(await page.locator("#skills .skill-card").count(), 4, "four resume-aligned skill categories");
     assert.ok(await page.locator("#skills .skill-card .proof a").count() >= 10, "skills link to evidence projects");
     assert.equal(await page.locator('.skill-card a[href*="sessao-aberta"]').count(), 0);
+    // Stage 6 hierarchy contracts: Research precedes Additional projects, direct LinkedIn/Email in Hero, SBGames 2026 & B2 English visible.
+    const researchBeforeMore = await page.evaluate(() =>
+      document.querySelector("#research").getBoundingClientRect().top < document.querySelector("#more").getBoundingClientRect().top
+    );
+    assert.equal(researchBeforeMore, true, "Research section precedes additional projects");
+    assert.equal(await page.locator(".hero-direct a[href^='mailto:']").count(), 1, "direct email link in hero");
+    assert.equal(await page.locator(".hero-direct a[href*='linkedin.com']").count(), 1, "direct LinkedIn link in hero");
+    assert.match(await page.locator(".hero-credentials").textContent(), /SBGames 2026/);
+    assert.match(await page.locator(".hero-credentials").textContent(), /B2/);
   }
 
   // Case studies: required structure, original/AI separation and the secondary-alternative labelling.
@@ -233,6 +242,7 @@ test("redesign contracts: hierarchy, uncropped media, case structure, motion and
   assert.equal(await page.locator(".api-routes dt").count(), 6);
   assert.ok(await page.locator("video source").getAttribute("src"));
   await page.goto(origin + "/projetos/servicedesk/");
+  assert.match(await page.locator(".facts").textContent(), /v0\.1\.1/, "ServiceDesk case study shows release v0.1.1");
   const walkthrough = page.locator("#walkthrough video");
   await walkthrough.evaluate((video) => video.load());
   await page.waitForFunction(() => document.querySelector("#walkthrough video").readyState >= 1);
