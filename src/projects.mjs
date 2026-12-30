@@ -8,6 +8,7 @@ export const merged = "https://github.com/gems-uff/ping/pull/6";
 export const paper = "https://profs.ic.uff.br/~troy/papers/2012_SBGames_PinG.pdf";
 export const researchRecord = "https://profs.ic.uff.br/~troy/people/projects.html";
 export const pingaPaper = "https://sol.sbc.org.br/index.php/sbgames/article/view/45409";
+export const pingaDoi = "https://doi.org/10.5753/sbgames.2026.25552";
 
 export const projects = [
   serviceDesk,
@@ -22,35 +23,40 @@ export const projects = [
         pt: { alt: "Grafo nativo do PinGODOT Manager gerado durante uma partida do Coin Rush", caption: "Grafo nativo do PinGODOT Manager gerado durante uma partida do Coin Rush." },
         en: { alt: "Native provenance graph from a Coin Rush session in PinGODOT Manager", caption: "Native provenance graph from a Coin Rush session in PinGODOT Manager." } }
     ],
-    evidence: { url: merged, pt: "Contribuição incorporada pela UFF", en: "Merged UFF contribution" },
-    references: [[pingaPaper, "Artigo sobre PinGA e PinGODOT · SBGames 2026", "Paper on PinGA and PinGODOT · SBGames 2026"]],
+    evidence: { url: merged, pt: "Contribuição incorporada pela UFF (gems-uff/ping#6)", en: "Merged UFF contribution (gems-uff/ping#6)" },
+    references: [
+      [pingaDoi, "Artigo SBGames 2026 (primeiro autor) · DOI 10.5753/\u200Bsbgames.2026.25552", "SBGames 2026 paper (first author) · DOI 10.5753/\u200Bsbgames.2026.25552"],
+      [pingaPaper, "PinGA: Semi-Automated Provenance Instrumentation for Digital Games · SBC OpenLib", "PinGA: Semi-Automated Provenance Instrumentation for Digital Games · SBC OpenLib"],
+      [merged, "Pull request incorporado no repositório institucional da UFF (gems-uff/ping#6)", "Pull request merged into UFF's institutional repository (gems-uff/ping#6)"],
+      [pages + "PinGODOT-Showcase/#explorer", "Explorador de grafos no navegador (sem WebGL)", "Browser trace explorer (no WebGL required)"]
+    ],
     pt: {
-      category: "Pesquisa aplicada · UFF",
-      differential: "O Manager roda dentro do próprio Godot, no navegador: organiza o grafo, navega pela linha do tempo e exporta o JSON da sessão.", alt: "Partida de Coin Rush com a nave, as moedas e os obstáculos na arena",
-      note: "Jogue Coin Rush e inspecione a sessão no Manager abaixo da arena.",
-      intro: "Ferramenta de pesquisa que conecta ações, sinais e mudanças de estado a um grafo gerado durante o jogo.",
-      problem: "Um registro cronológico informa que o jogador coletou uma moeda. A proveniência conecta o evento ao objeto, ao sinal e ao método envolvidos. Isso ajuda a investigar o resultado de uma sessão e a conferir a cobertura da instrumentação.",
-      flow: ["Cena Godot", "Coleta configurável", "Grafo tipado", "JSON e inspeção"],
-      decision: "No Coin Rush, o AutoCollector observa sinais de jogabilidade e propriedades selecionadas. O Manager no próprio Godot organiza o grafo, permite navegar pela linha do tempo e exporta o JSON da sessão. O Inspector e a instrumentação de scripts ficam no editor desktop.",
-      credit: "Na iniciação científica da UFF, iniciei a implementação para Godot com o Prof. Troy Costa Kohwalter. Desenvolvi o núcleo em GDScript, o addon de editor e a integração do exemplo, incorporados pelo meu pull request. O PinG é um projeto de pesquisa coletivo.",
-      aiSupport: "Usei apoio de IA para integrar o Coin Rush ao Manager na versão Web e automatizar testes da vitrine.",
-      aiVerification: "A integração Web foi verificada por partidas reais no teclado e por toque, com exportação e conferência do grafo gerado.",
-      nextStep: "Mediria o custo da coleta em sessões mais longas e criaria um teste de regressão para instrumentação de sinais e mudanças de estado.",
-      result: "A demonstração usa seus próprios eventos de jogo. Testei a coleta por teclado e toque e conferi o JSON baixado, incluindo a ligação entre a coleta da moeda e o jogador. O navegador precisa de WebGL 2 e WebAssembly."
+      category: "Pesquisa aplicada · PIBIC/CNPq · UFF",
+      differential: "O Manager roda dentro do próprio Godot no navegador (carregado sob demanda) com grafo PROV-DM ao vivo, linha do tempo, exportação JSON e explorador independente sem WebGL.", alt: "Partida de Coin Rush com a nave, as moedas e os obstáculos na arena",
+      note: "Bilíngue (PT/EN), carregamento sob demanda (~140 KB iniciais) e contingência automática sem WebGL 2.",
+      intro: "Ferramenta de pesquisa científica (PIBIC/CNPq UFF · primeiro autor no SBGames 2026) que conecta ações, sinais e mudanças de estado a grafos PROV-DM gerados durante o jogo.",
+      problem: "Um registro cronológico informa que o jogador coletou uma moeda. A proveniência conecta o evento ao objeto (Agent), ao sinal ou método (Activity) e ao estado produzido (Entity) por meio de arestas causais direcionadas, permitindo depurar partidas e verificar a cobertura da instrumentação.",
+      flow: ["Cena Godot", "AutoCollector", "Grafo PROV-DM", "JSON, Manager e Web"],
+      decision: "No Coin Rush, o AutoCollector observa sinais de jogabilidade e propriedades selecionadas, enquanto o ProvenanceController constrói o grafo direcionado e o ProvenanceExporter serializa o JSON. O PinGODOT Manager roda no painel inferior dentro do mesmo runtime Godot, e a vitrine Web carrega o motor sob demanda (Opção A), exibe progresso por bytes, oferece recuperação após falha e direciona navegadores sem WebGL 2 ao Explorador de Grafos independente com preservação de zoom e posição ao redimensionar.",
+      credit: "Como bolsista PIBIC/CNPq na UFF (set/2024–out/2025) sob orientação do Prof. Troy Costa Kohwalter, co-iniciei a implementação em Godot 4, desenvolvi o núcleo em GDScript, o addon editor PinGODOT_manager e o exemplo integrados pelo PR gems-uff/ping#6, e assinei como primeiro autor o artigo no SBGames 2026 (DOI 10.5753/\u200Bsbgames.2026.25552). O PinG é um projeto institucional coletivo da UFF.",
+      aiSupport: "O empacotamento Web do PinGODOT-Showcase — separação em SubViewport, controles por toque, carregamento sob demanda, fallback WebGL 2, tradução PT/EN e testes Playwright — recebeu apoio posterior de IA, preservando integralmente o jogo original, o núcleo de proveniência, o formato JSON e as licenças.",
+      aiVerification: "Validado na CI Linux (#52650633958: 4 unitários + 19 Playwright), nos 3 motores (Chromium, Firefox e WebKit), 6 larguras (320–1920 px), axe-core (0 violações) e partidas reais com exportação JSON na URL pública.",
+      nextStep: "Mediria o custo da coleta em sessões mais longas e ampliaria os testes de regressão nativos no editor Godot para instrumentação automática de sinais.",
+      result: "Publicação no GitHub Pages (30/12/2026): carregamento inicial de /coin-rush/ reduzido de 9,83 MB para 140,7 KB (-98,6%, 0 B de WebAssembly antes do clique); Lighthouse Mobile subiu de 64 para 97 e Desktop de 66 para 99 (CLS 0, Acessibilidade e SEO 100), com a página principal preservando 100/100/100/100. Após o clique, o motor real Godot 4.6 inicia em 3,28 s frio (2,38 s aquecido), registra eventos reais (dash_used, coin_collected, score_changed) e exporta JSON PinGODOT com integridade SHA-256 comprovada nos binários originais."
     },
     en: {
-      category: "Applied research · UFF",
-      differential: "The Manager runs inside Godot, in the browser: it lays out the graph, provides a timeline, and exports the session as JSON.", alt: "Coin Rush session showing the ship, coins, and hazards in the arena",
-      note: "Play Coin Rush and inspect the session in the Manager beneath the arena.",
-      intro: "A research tool that links gameplay actions, signals, and state changes in a graph captured during play.",
-      problem: "A chronological log can show that a player collected a coin. Provenance links the event to its object, signal, and method, helping researchers investigate the session and inspect what their instrumentation covers.",
-      flow: ["Godot scene", "Configured capture", "Typed graph", "JSON and inspection"],
-      decision: "In Coin Rush, AutoCollector observes selected gameplay signals and properties. The Manager runs inside Godot, lays out the graph, provides a timeline, and exports session data as JSON. The Inspector and source instrumentation tools run in the desktop editor.",
-      credit: "I started the Godot implementation with Prof. Troy Costa Kohwalter during my undergraduate research at UFF. I developed the GDScript core, the editor addon, and the sample integration that were merged through my pull request. PinG is a collaborative research project.",
-      aiSupport: "I used AI support to integrate Coin Rush with the Manager on the Web and automate showcase tests.",
-      aiVerification: "The Web integration was verified through actual keyboard and touch play sessions, with the resulting graph exported and checked.",
-      nextStep: "I would measure capture overhead in longer sessions and add a regression test for signal and state instrumentation.",
-      result: "The demo captures your own gameplay events. I tested keyboard and touch input and verified the JSON download, including the relationship between a coin collection and the player. The browser needs WebGL 2 and WebAssembly."
+      category: "Applied research · PIBIC/CNPq · UFF",
+      differential: "The Manager runs inside Godot in the browser (loaded on demand) with a live PROV-DM graph, timeline, JSON export, and a zero-WebGL fallback explorer.", alt: "Coin Rush session showing the ship, coins, and hazards in the arena",
+      note: "Bilingual (PT/EN), on-demand loading (~140 KB initial), and automatic WebGL 2 fallback.",
+      intro: "Scientific research tool (PIBIC/CNPq UFF · SBGames 2026 first author) linking gameplay actions, signals, and state changes into directed PROV-DM graphs captured during play.",
+      problem: "A chronological log shows that a player collected a coin. Provenance links the event to its object (Agent), executed signal or handler (Activity), and resulting state (Entity) via directed causal edges, helping investigate gameplay outcomes and verify instrumentation coverage.",
+      flow: ["Godot scene", "AutoCollector", "PROV-DM graph", "JSON, Manager & Web"],
+      decision: "In Coin Rush, AutoCollector observes selected gameplay signals and properties while ProvenanceController builds the directed graph and ProvenanceExporter serializes PinGODOT JSON. PinGODOT Manager runs in the lower panel inside the same Godot runtime, and the Web showcase loads the engine on demand (Option A), shows byte-level progress with error retry, and directs browsers without WebGL 2 to the independent Trace Explorer with resize-safe pan and zoom.",
+      credit: "As a PIBIC/CNPq undergraduate research scholar at UFF (Sep 2024 – Oct 2025) advised by Prof. Troy Costa Kohwalter, I co-initiated the Godot 4 implementation, built the GDScript provenance core, PinGODOT_manager editor addon, and sample merged via PR gems-uff/ping#6, and served as first author of the SBGames 2026 paper (DOI 10.5753/\u200Bsbgames.2026.25552). PinG is a collaborative institutional research project at UFF.",
+      aiSupport: "The Web packaging in PinGODOT-Showcase—SubViewport layout, touch controls, on-demand launcher, WebGL 2 fallback, PT/EN localization, and Playwright tests—received later AI assistance while preserving the original game, provenance core, JSON format, and licenses.",
+      aiVerification: "Verified on Linux CI (#52650633958: 4 unit + 19 Playwright tests), across 3 browser engines (Chromium, Firefox, WebKit), 6 widths (320–1920 px), axe-core (0 violations), and live gameplay sessions with JSON export on GitHub Pages.",
+      nextStep: "I would measure capture overhead in longer sessions and expand native Godot editor regression tests for automated signal instrumentation.",
+      result: "Live GitHub Pages deployment (Dec 30, 2026): initial /coin-rush/ transfer dropped from 9.83 MB to 140.7 KB (-98.6%, 0 B WebAssembly before click); Lighthouse Mobile jumped from 64 to 97 and Desktop from 66 to 99 (CLS 0, Accessibility and SEO 100), while the root page maintained 100/100/100/100. After clicking launch, the real Godot 4.6 runtime starts in 3.28 s cold (2.38 s warm), captures live events (dash_used, coin_collected, score_changed), and exports PinGODOT JSON with SHA-256 verified unchanged original binaries."
     }
   },
   {
